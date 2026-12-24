@@ -1,0 +1,48 @@
+name: Auto-merge
+
+on:
+  status:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: automerge-${{ inputs.pr || github.event.sha || github.event.workflow_run.head_sha }}
+
+jobs:
+  automerge:
+    if: github.event_name != 'status' || github.event.context == 'code-review' || github.event.context == 'verifier'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+      checks: read
+      statuses: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - name: Merge the PR at this commit if every rule holds
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ inputs.pr }}
+          SHA: ${{ github.event.sha || github.event.workflow_run.head_sha }}
+        run: |
+          if [ -n "$PR" ]; then
+            [[ "$PR" =~ ^[0-9]+$ ]]
+            prs=$PR
+          else
+            [[ "$SHA" =~ ^[0-9a-f]{40}$ ]]
+            prs=$(gh pr list -R "$GITHUB_REPOSITORY" --state open --limit 200 --json number,headRefOid | jq -r --arg sha "$SHA" '.[] | select(.headRefOid == $sha) | .number')
+          fi
+          [ -n "$prs" ] || { echo "no open PR at $SHA" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; }
+          for pr in $prs; do .github/automerge.sh "$pr"; done
