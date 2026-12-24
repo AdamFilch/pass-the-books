@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pass The Books mockups</title>
+<meta name="claude:search" content="Clickable phone mockup of a book lending app for a book club, with a board of every screen and state below it. Tap through borrowing, lending, adding a book, meetups and admin tasks on a sand-coloured bookshelf. Also known as an app prototype or UI mockup board.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top"><div class="in">
+<div class="txt">
+<h1>Pass The Books mockups</h1>
+<p>Tap through the phone. Every screen is on the board further down, and tapping a screen’s name opens it in the phone. Members, loans and meetups are samples, and covers are drawn.</p>
+<h2>Start with</h2>
+<div class="row0"><button type="button" class="ob" data-flow="borrow">Borrow a book</button><button type="button" class="ob" data-flow="lend">Lend a book</button><button type="button" class="ob" data-flow="add">Add a book</button><button type="button" class="ob" data-flow="meet">Host a meetup</button><button type="button" class="ob" data-flow="join">Sign in</button></div>
+<h2>Use the app as</h2>
+<div class="row0"><button type="button" class="ob" data-role="member" aria-pressed="true">Member</button><button type="button" class="ob" data-role="admin" aria-pressed="false">Admin</button></div>
+<h2>Play the other person</h2>
+<div class="row0" id="other"></div>
+<h2>Start over</h2>
+<div class="row0"><button type="button" class="ob" id="reset">Reset the phone</button></div>
+</div>
+<div class="shell"><div style="position:relative"><div class="ph" id="phone"></div><div class="toast" id="toast" role="status"></div></div></div>
+</div></header>
+<main class="board"><h2>Every screen</h2><nav id="links" aria-label="Screen groups"></nav><div id="groups"></div></main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="act.js"></script>
+</body>
+</html>
