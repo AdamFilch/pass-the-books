@@ -51,6 +51,11 @@ Settled with Adam on 2026-12-24 in a question round. "Interpreted and confirmed"
 | D45 | First admin | Adam, who is on the PTS team | User |
 | D46 | Updates | Over-the-air updates for small fixes, new builds for native changes | User |
 | D47 | Repository | Public on GitHub, including these documents | User |
+| D48 | SDK versions | Expo SDK 57 with Gluestack UI v5 and NativeWind v5, a release candidate pinned to an exact version. SDK 57 is the only one NativeWind v5 is tested on | Claude, approved by user |
+| D49 | Merging | A PR merges by itself once CI, Code Review and Verifier pass on its latest commit | User |
+| D50 | Docs-only PRs | Need CI only. Docs are `README.md`, `docs/`, `.claude/context/` and `.claude/prds/`. `CLAUDE.md` and other `.claude/` files need review | User |
+| D51 | Sensitive files | PRs touching workflows, `supabase/`, secret-scan config, or Claude settings and hooks wait for Adam | User |
+| D52 | API security checks | Access-rule tests, database lint, Supabase security advisors and CodeQL. No OWASP ZAP scan | User |
 
 ## Details filled in while writing
 
