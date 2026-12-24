@@ -38,7 +38,7 @@ Version 1 behaviour. Tables and states are defined in [data-model.md](data-model
 **Tables:** `books`
 
 - Required: title, author, genre, condition, language and a photo of the actual book.
-- Genre comes from a short fixed list. Condition is new, good or worn.
+- Genre comes from the fixed list in [decisions.md](decisions.md) (D42). Condition is new, good or worn.
 - After the title and author are typed, the app suggests covers from an online source. Choosing one is optional. Without one, the member's photo is used.
 - The lender sets the loan period, with 14 days filled in.
 - Each physical copy is its own record.
@@ -97,7 +97,7 @@ Version 1 behaviour. Tables and states are defined in [data-model.md](data-model
 
 **Handover**
 - The lender starts a handover with someone whose request they accepted. The borrower confirms receipt.
-- The loan starts at that confirmation. The due date is that day plus the book's loan period.
+- The loan starts at that confirmation. The due date is that day plus the book's loan period, in the club's time zone.
 - Other open requests then close, with an offer to be alerted later.
 - Only one handover per book can await confirmation. The lender can cancel it, and the borrower can refuse it. It expires after 7 days.
 

@@ -50,7 +50,7 @@ The planned version 1 database in Supabase Postgres. Names and types are a start
 |---|---|
 | `notifications` | `id`, `profile_id`, `type`, related record ids, `created_at`, `read_at` |
 | `push_tokens` | `profile_id`, `token` |
-| `app_settings` | One row: `borrow_limit` (default 3) |
+| `app_settings` | One row: `borrow_limit` (default 3), `time_zone` |
 
 ## Loan states
 
@@ -116,4 +116,4 @@ The proposed timing is a reminder on day 5 for requests and handovers, 3 days be
 
 ## Setup note
 
-The first admin is set by hand in the Supabase dashboard. After that, admins approve members and promote other admins in the app.
+The first admin (Adam) is set by hand in the Supabase dashboard. After that, admins approve members and promote other admins in the app.

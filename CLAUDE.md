@@ -2,9 +2,9 @@
 
 A mobile app for the book club Pass The Story (PTS). Members lend and borrow books directly from each other, so the club does not have to store every book. The app shows what is available, who has each book and when it is due back.
 
-**Status (2026-12-24):** planning. The context documents exist. There is no app code, Git repository or Supabase project yet.
+**Status (2026-12-24):** planning. The context documents exist. There is no app code or Supabase project yet.
 
-**Stack:** React Native with Expo and TypeScript, Supabase backend, Android and iPhone.
+**Stack:** React Native with Expo and TypeScript, Gluestack UI, Supabase backend, Android and iPhone.
 
 ## Read before working
 
@@ -26,4 +26,5 @@ If two documents disagree, `decisions.md` wins. Fix the other document in the sa
 - Availability is worked out from the loans table. Never store it on the book.
 - Loan, request, transfer, donation and approval changes go through Postgres functions that check the caller. The app never writes those rows directly.
 - Row Level Security is on for every table. WhatsApp numbers stay in `member_contacts`, never in `profiles`.
+- This repository is public. Never commit keys, `.env` files, member data or real phone numbers.
 - Meetups and groups are not part of version 1.

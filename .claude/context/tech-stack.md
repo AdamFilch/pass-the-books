@@ -7,7 +7,8 @@ Checked on 2026-12-24. Prices and limits change, so confirm them before relying 
 | Area | Choice | Why |
 |---|---|---|
 | App | React Native with Expo, TypeScript, Expo Router | One codebase for Android and iPhone, and already used in earlier projects |
-| Styling | NativeWind | Already used in shuttle-calculator and trader-calculator-app |
+| UI library | Gluestack UI v5 | Ready-made accessible components, already used in earlier projects in older versions |
+| Styling | NativeWind v5, through Gluestack | Gluestack v5 is built on it |
 | Backend | Supabase: Postgres, Auth, Storage, Edge Functions | Login, database, photos and access rules in one service |
 | Server data in the app | `supabase-js` with TanStack Query | Handles loading, caching and refreshing |
 | Sign-in | Google, Apple, email and password through Supabase Auth | Covers all members with no fee per message |
@@ -15,9 +16,15 @@ Checked on 2026-12-24. Prices and limits change, so confirm them before relying 
 | Covers | Open Library first, Google Books as fallback | Both offer free access |
 | WhatsApp | `wa.me` link with a prefilled message | Needs no WhatsApp API or fee |
 | Scheduled work | Postgres cron | Runs reminders and expiry inside Supabase |
-| Builds | EAS, to TestFlight and Google Play testing | Builds both platforms from one setup |
+| Builds | Expo's build service (EAS), to TestFlight and Google Play testing | Builds both platforms from one setup |
+| Small fixes | Expo over-the-air updates | Testers get fixes without a new build. Native changes still need one |
 
 There is no separate server, state management library or admin website in version 1.
+
+## Environments
+
+- **Development:** Supabase running locally, which needs Docker or a compatible tool. Database changes are kept as migration files in the repository.
+- **Live:** one online Supabase project for members. It is changed only through those migrations.
 
 ## Costs
 
@@ -25,6 +32,7 @@ There is no separate server, state management library or admin website in versio
 |---|---|
 | Apple Developer account | About $99 a year |
 | Google Play account | $25 once |
+| Expo | Free to start |
 | Supabase | Free to start. Pro is from [$25 a month](https://supabase.com/pricing) |
 
 ## Limits that affect the design
@@ -41,6 +49,9 @@ There is no separate server, state management library or admin website in versio
 **Android**
 - A personal Google Play account created after 13 November 2023 needs [12 testers for 14 continuous days](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en) before a public release. Private testing does not depend on this, but running a closed test with 12 or more members would meet it early.
 
+**Expo free plan** ([pricing](https://expo.dev/pricing))
+- 15 Android and 15 iOS builds a month, and over-the-air updates for up to 1,000 monthly users.
+
 **Covers**
 - Open Library limits lookups by ISBN and similar identifiers to [100 per 5 minutes per IP address](https://openlibrary.org/dev/docs/api/covers), and says its covers are for display, not bulk download.
 - Look up a cover only when a member adds or edits a book, and save the chosen one.
@@ -52,11 +63,12 @@ There is no separate server, state management library or admin website in versio
 - [ ] Google Books daily quota for a new project
 - [ ] Supabase's built-in email limits, and whether sign-up and password reset emails need a separate mail provider
 - [ ] Whether a daily scheduled job counts as activity on the Supabase free plan
-- [ ] EAS free plan build limits
+- [ ] Which Expo SDK version Gluestack UI v5 and NativeWind v5 support, before creating the project. If they conflict, use Gluestack with NativeWind v4
 - [ ] TestFlight and Google Play tester limits against the expected number of members
 
 ## Security basics
 
+- The repository is public. Never commit keys, `.env` files, member data or real phone numbers, including in test data.
 - The app contains only Supabase's public key. The service key stays in Edge Functions.
 - Row Level Security is on for every table. See [data-model.md](data-model.md).
 - Access rules and loan functions need automated tests, because a mistake there exposes phone numbers or corrupts loan records.

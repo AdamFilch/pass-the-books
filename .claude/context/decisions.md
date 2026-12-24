@@ -41,6 +41,16 @@ Settled with Adam on 2026-12-24 in a question round. "Interpreted and confirmed"
 | D35 | Passwords | Held by Supabase Auth | Claude, straightforward |
 | D36 | Copies | One record per physical book | Claude, straightforward |
 | D37 | WhatsApp number | Required before requesting or listing; typed in, not verified | Claude, straightforward |
+| D38 | UI library | Gluestack UI | User |
+| D39 | Development and deployment | Expo | User |
+| D40 | Databases | Local Supabase for development, one online project for members | User |
+| D41 | Time zone | One club time zone for all due dates and reminders | User |
+| D42 | Genres | Fixed list: Fiction, Fantasy and Sci-Fi, Mystery and Thriller, Romance, Biography, History, Self-Help, Business, Children and Young Adult, Comics, Religion, Other | User |
+| D43 | Dark mode | Light only in version 1, with colours set up so dark can be added | User |
+| D44 | Account ownership | Adam owns the Apple, Google Play, Expo and Supabase accounts | User |
+| D45 | First admin | Adam, who is on the PTS team | User |
+| D46 | Updates | Over-the-air updates for small fixes, new builds for native changes | User |
+| D47 | Repository | Public on GitHub, including these documents | User |
 
 ## Details filled in while writing
 
@@ -58,7 +68,6 @@ These follow from the decisions above but were not asked about directly. Change 
 
 ## Open questions
 
-- Which genres should be on the list?
-- Which time zone decides when a loan becomes overdue?
-- Who will be the first admins?
+- Which city sets the club time zone?
+- Who are the other admins, besides Adam?
 - Does the PTS team agree with the proposed success measures in [product.md](product.md)?

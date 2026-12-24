@@ -82,7 +82,7 @@ These are suggestions for the team to confirm after the private test begins.
 
 ## Look and feel
 
-A warm community bookshelf: cosy, friendly and led by book covers, like a neighbourhood library. The design system will get its own document in the design step.
+A warm community bookshelf: cosy, friendly and led by book covers, like a neighbourhood library. Version 1 has a light theme only. The design system will get its own document in the design step.
 
 ## Risks
 
