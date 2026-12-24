@@ -1,0 +1,62 @@
+# Tech stack
+
+Checked on 2026-12-24. Prices and limits change, so confirm them before relying on them.
+
+## Choices
+
+| Area | Choice | Why |
+|---|---|---|
+| App | React Native with Expo, TypeScript, Expo Router | One codebase for Android and iPhone, and already used in earlier projects |
+| Styling | NativeWind | Already used in shuttle-calculator and trader-calculator-app |
+| Backend | Supabase: Postgres, Auth, Storage, Edge Functions | Login, database, photos and access rules in one service |
+| Server data in the app | `supabase-js` with TanStack Query | Handles loading, caching and refreshing |
+| Sign-in | Google, Apple, email and password through Supabase Auth | Covers all members with no fee per message |
+| Push | Expo push notifications, sent from an Edge Function | One service for both platforms |
+| Covers | Open Library first, Google Books as fallback | Both offer free access |
+| WhatsApp | `wa.me` link with a prefilled message | Needs no WhatsApp API or fee |
+| Scheduled work | Postgres cron | Runs reminders and expiry inside Supabase |
+| Builds | EAS, to TestFlight and Google Play testing | Builds both platforms from one setup |
+
+There is no separate server, state management library or admin website in version 1.
+
+## Costs
+
+| Item | Cost |
+|---|---|
+| Apple Developer account | About $99 a year |
+| Google Play account | $25 once |
+| Supabase | Free to start. Pro is from [$25 a month](https://supabase.com/pricing) |
+
+## Limits that affect the design
+
+**Supabase free plan** ([pricing](https://supabase.com/pricing))
+- Projects pause after one week without activity.
+- File storage is 1 GB. At about 200 KB a photo, that is roughly 5,000 photos, so photos must be compressed on the phone.
+- Move to Pro when storage is nearly full, or if a pause ever affects members.
+
+**iPhone**
+- Offering Google sign-in means also offering an [equivalent option that protects privacy](https://developer.apple.com/forums/thread/760132). Sign in with Apple is known to satisfy this.
+- TestFlight builds expire after 90 days, so testers need a new build before then.
+
+**Android**
+- A personal Google Play account created after 13 November 2023 needs [12 testers for 14 continuous days](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en) before a public release. Private testing does not depend on this, but running a closed test with 12 or more members would meet it early.
+
+**Covers**
+- Open Library limits lookups by ISBN and similar identifiers to [100 per 5 minutes per IP address](https://openlibrary.org/dev/docs/api/covers), and says its covers are for display, not bulk download.
+- Look up a cover only when a member adds or edits a book, and save the chosen one.
+
+## Verify before building
+
+- [ ] Current Apple guideline text on sign-in options (4.8) and in-app account deletion (5.1.1)
+- [ ] Whether saving a chosen cover is allowed under the Open Library and Google Books terms. If not, store the link instead
+- [ ] Google Books daily quota for a new project
+- [ ] Supabase's built-in email limits, and whether sign-up and password reset emails need a separate mail provider
+- [ ] Whether a daily scheduled job counts as activity on the Supabase free plan
+- [ ] EAS free plan build limits
+- [ ] TestFlight and Google Play tester limits against the expected number of members
+
+## Security basics
+
+- The app contains only Supabase's public key. The service key stays in Edge Functions.
+- Row Level Security is on for every table. See [data-model.md](data-model.md).
+- Access rules and loan functions need automated tests, because a mistake there exposes phone numbers or corrupts loan records.
