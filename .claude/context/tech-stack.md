@@ -17,6 +17,7 @@ Checked on 2026-12-24. Prices and limits change, so confirm them before relying 
 | WhatsApp | `wa.me` link with a prefilled message | Needs no WhatsApp API or fee |
 | Scheduled work | Postgres cron | Runs reminders and expiry inside Supabase |
 | Builds | Expo's build service (EAS), to TestFlight and Google Play testing | Builds both platforms from one setup |
+| Checks | GitHub Actions on every PR, with automatic merging | Catches leaked secrets, unsafe packages and broken code before they reach `main` |
 | Small fixes | Expo over-the-air updates | Testers get fixes without a new build. Native changes still need one |
 
 There is no separate server, state management library or admin website in version 1.
@@ -63,7 +64,7 @@ There is no separate server, state management library or admin website in versio
 - [ ] Google Books daily quota for a new project
 - [ ] Supabase's built-in email limits, and whether sign-up and password reset emails need a separate mail provider
 - [ ] Whether a daily scheduled job counts as activity on the Supabase free plan
-- [ ] Which Expo SDK version Gluestack UI v5 and NativeWind v5 support, before creating the project. If they conflict, use Gluestack with NativeWind v4
+- [x] Which Expo SDK version Gluestack UI v5 and NativeWind v5 support: SDK 57. NativeWind v5 is still a release candidate, so check for a stable version before the first release to testers
 - [ ] TestFlight and Google Play tester limits against the expected number of members
 
 ## Security basics
