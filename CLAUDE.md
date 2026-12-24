@@ -2,7 +2,7 @@
 
 A mobile app for the book club Pass The Story (PTS). Members lend and borrow books directly from each other, so the club does not have to store every book. The app shows what is available, who has each book and when it is due back.
 
-**Status (2026-12-24):** planning. The context documents exist. There is no app code or Supabase project yet.
+**Status (2026-12-24):** the Expo app is an empty shell with one placeholder screen. There is no Supabase project yet.
 
 **Stack:** React Native with Expo and TypeScript, Gluestack UI, Supabase backend, Android and iPhone.
 
@@ -17,6 +17,28 @@ A mobile app for the book club Pass The Story (PTS). Members lend and borrow boo
 | [decisions.md](.claude/context/decisions.md) | What was decided and by whom, plus open questions |
 
 If two documents disagree, `decisions.md` wins. Fix the other document in the same change.
+
+## Commands
+
+| Command | Does |
+|---|---|
+| `npm run lint` | ESLint, warnings fail |
+| `npm run typecheck` | TypeScript |
+| `npm test` | Jest |
+| `npm run build:check` | Bundles the app for iOS and Android |
+| `.github/automerge.test.sh` | Tests the auto-merge rules |
+
+- Add a UI component with `npx gluestack-ui@latest add <name> -y --use-npm`. It lands in `src/components/ui/`. Delete its `index.web.tsx`: the app has no web version.
+- Add packages with `npx expo install <name>`, so versions match the Expo SDK.
+- Keep `nativewind` and `react-native-css` pinned to an exact tested pair, and upgrade them together.
+
+## Pull requests
+
+- CI must pass on every PR. The `gate` job sums up all the others.
+- A PR merges by itself once `gate`, `code-review` and `verifier` all succeed on its latest commit.
+- A docs-only PR needs `gate` alone. Docs are `README.md`, `docs/`, `.claude/context/` and `.claude/prds/`. This file is not docs.
+- A PR that touches `.github/`, `supabase/`, gitleaks config, or Claude settings and hooks gets the `needs human` label. Adam merges it.
+- Keep a PR as a draft to stop it from merging.
 
 ## Core rules
 
