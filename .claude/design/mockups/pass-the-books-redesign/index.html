@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pass The Books redesign</title>
+<meta name="claude:search" content="Clickable phone mockup of a book lending app for a book club, with a board of every screen and state below it. Each book has a library checkout card with ink date stamps. Tap through borrowing, lending, adding a book, meetups and admin tasks on sand-coloured shelves. Also known as an app prototype or UI mockup board.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top"><div class="in">
+<div class="txt">
+<h1>Every book keeps its card</h1>
+<p>Tap through the phone. Drag sheets down to close them, and swipe from the left edge to go back. Every screen is on the board further down, and tapping a screen’s name opens it in the phone. Members, loans and meetups are samples, and covers are drawn.</p>
+<div id="panel"></div>
+</div>
+<div class="shell"><div class="hold"><div class="ph" id="phone"></div><div class="toast" id="toast" role="status"></div></div></div>
+</div></header>
+<main class="board"><h2>Every screen</h2><nav id="links" aria-label="Screen groups"></nav><div id="groups"></div></main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="kit.js"></script>
+<script src="native.js"></script>
+</body>
+</html>
