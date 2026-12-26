@@ -6,17 +6,25 @@ A mobile app for the book club Pass The Story (PTS). Members lend and borrow boo
 
 **Stack:** React Native with Expo and TypeScript, Gluestack UI, Supabase backend, Android and iPhone.
 
-## Read before working
+## What to read
 
-| Document | Read it for |
+Read only the row that fits. Do not load the whole context folder. [.claude/context/README.md](.claude/context/README.md) says what every file holds. Paths below are in `.claude/context/`.
+
+| Working on | Read |
 |---|---|
-| [product.md](.claude/context/product.md) | Problem, roles, version 1 scope, non-goals, roadmap |
-| [features.md](.claude/context/features.md) | Behaviour, edge cases and acceptance criteria |
-| [data-model.md](.claude/context/data-model.md) | Tables, states, access rules, scheduled jobs |
-| [tech-stack.md](.claude/context/tech-stack.md) | Libraries, services, limits, items to verify |
-| [decisions.md](.claude/context/decisions.md) | What was decided and by whom, plus open questions |
+| A ticket | The files in its "Read first" list. Open others only when blocked |
+| Database | `data-model.md`, `backend.md`, the feature file |
+| Screens | `app.md`, `design.md`, the feature file, its [design spec](.claude/design/specs/README.md) |
+| Setup, builds, packages | `tech-stack.md` |
+| Planning or splitting tickets | `product.md`, `features.md`, `roadmap.md`, `risks.md`, then the Database or Screens row for each ticket you write |
+| Architecture for something new | `product.md`, `features.md`, `risks.md`, `data-model.md`, `backend.md`, `app.md`, `scaling.md`, and the feature files it touches |
+| A decision number (D, F or A) | Search for it in `decisions.md` |
 
-If two documents disagree, `decisions.md` wins. Fix the other document in the same change.
+- `features.md` is the index. Each feature has its own file in `features/`.
+- Every PRD must have a **Read first** section under its intro, whichever agent or command writes it. It names the exact files, and the headings to read in a long spec. Build it from the table above and the Tickets column in `features.md`.
+- A change in behaviour updates the feature file in the same PR. Each fact lives in one file, and others link to it.
+- `.claude/architecture/` holds only proposals for new features. Once a proposal is approved and split into tickets, move its content into the context files and delete it.
+- If two documents disagree, `decisions.md` wins. Fix the other document in the same change.
 
 ## Commands
 
@@ -46,7 +54,9 @@ If two documents disagree, `decisions.md` wins. Fix the other document in the sa
 - A book stays available until both people confirm the handover.
 - Only the lender's confirmation (the owner, or the keeper of a club book) closes a return. An admin can close a stuck loan.
 - Availability is worked out from the loans table. Never store it on the book.
-- Loan, request, transfer, donation and approval changes go through Postgres functions that check the caller. The app never writes those rows directly.
+- Every change goes through a Postgres function that checks the caller. The app has no write permission on any table.
 - Row Level Security is on for every table. WhatsApp numbers stay in `member_contacts`, never in `profiles`.
+- Every club-owned row carries a club id, and access rules check it. Version 1 has one club.
+- Admin, member and book limits are checked in the database, not only in the app.
 - This repository is public. Never commit keys, `.env` files, member data or real phone numbers.
-- Meetups and groups are not part of version 1.
+- Groups, the club subscription and creating more clubs are not part of version 1. Meetups and the club notice are.

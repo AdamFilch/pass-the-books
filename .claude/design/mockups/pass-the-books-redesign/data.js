@@ -56,6 +56,7 @@ Wild|Cheryl Strayed|4|me||peak,3,0
 Beartown|Fredrik Backman|0|me||house,8,1
 The Overstory|Richard Powers|0|me||leaf,11,2`
 const LANG={Persepolis:'French',Sapiens:'Spanish'}
+const FREE=3
 const PAL=[['#E9B94E','#B4472E','#F8E6B8','#4A1B10'],['#1E3A5C','#E8B65A','#7FA6C4','#FFFFFF'],['#AE382D','#F3DFC0','#7A1F1A','#FFF6E6'],['#F1D5C8','#B65A41','#E39E7E','#3B1A10'],['#F3EBDC','#C9903B','#1F4E3D','#22211D'],['#6B1D2C','#D4626A','#F0B9A8','#FFFFFF'],['#2B3033','#D9A441','#8B989D','#FFFFFF'],['#CFE3DC','#1F6F64','#E8A98A','#123A34'],['#16263A','#E08A4B','#4C6C8C','#FFFFFF'],['#4F3A78','#F0A6A0','#8C73BC','#FFFFFF'],['#D5E4EC','#3F7C9E','#F2C46D','#17384A'],['#214F3C','#E7C66B','#6FA386','#FFFFFF'],['#D88C4A','#7A3B1E','#F5D7A6','#2B1509'],['#E9958F','#8E2F2A','#FBE3D4','#3F0F12'],['#97A052','#2F3A17','#EDE6B6','#1D240C'],['#F7F5EF','#1C1C1E','#C86B4A','#1C1C1E']]
 const CLOTH=['#1F4E3D','#8A4A33','#34526A','#5B4A7A']
 const a_='fill="var(--a)"',b_='fill="var(--b)"',g_='fill="var(--bg)"'
@@ -104,7 +105,7 @@ const mkBooks=()=>{
  for(const rows of Object.values(PAST))for(const [w,o,b] of rows)SLOTS.forEach((s,i)=>{if(o<s+18&&b>=s)load[i][w]=(load[i][w]||0)+1})
  return RAW.split('\n').map((l,i)=>{
   const [t,au,g,own,loan,look]=l.split('|'),club=own.startsWith('pts'),by=club?own.split(' ')[1]:own,[sc,p,ty]=look.split(',')
-  const b={id:i,t,au,g:+g,lang:LANG[t]||'English',cond:['Good','New','Worn'][i%3],days:14,by,club,art:[sc,+p,+ty],reqs:[],hist:[],rev:[]}
+  const b={id:i,t,au,g:+g,lang:LANG[t]||'English',days:14,by,club,art:[sc,+p,+ty],reqs:[],hist:[],rev:[]}
   const add=(who,out,back,n,say)=>{b.hist.push({who,out,back});if(n)b.rev.unshift([who,n,say])}
   if(PAST[t])PAST[t].forEach(r=>add(...r))
   else SLOTS.forEach((s,j)=>{
@@ -122,10 +123,10 @@ const fresh=()=>{const books=mkBooks(),B=t=>books.find(b=>b.t===t)
  B('Normal People').reqs=[{who:'omar',st:'accepted'}]
  B('Rebecca').reqs=[{who:'me',st:'pending'}]
  B('Atomic Habits').tr={from:'ana',to:'me',ok:['ana']}
- return {books,wa:true,seen:true,glow:null,flt:{av:false,g:null,l:null},mtab:'loans',wtab:'bor',limit:3,push:{all:true,due:true,req:true,meet:true},
+ return {books,wa:true,seen:true,glow:null,flt:{av:false,g:null,l:null},mtab:'loans',wtab:'bor',limit:3,sub:false,push:{all:true,due:true,req:true,meet:true},
   meets:[{id:1,t:'January shelf swap',d:16,time:'3:00 pm',p:'Rosewood Cafe',note:'Bring one book you loved and take one home.',host:'mira',go:['mira','theo','ana','sam','june','omar','leo','me']},{id:2,t:'Quiet reading morning',d:24,time:'9:30 am',p:'Riverside Park, east gate',note:'Bring a blanket. We read for an hour, then get coffee.',host:'theo',go:['theo','ana','leo','june','omar']}],
   notice:{t:'The January shelf swap is on. Bring one book you loved and take one home.',who:'Adam',when:'22 December'},
   joins:[{n:'Priya Nair',u:'priya',w:'Signed up today'},{n:'Ben Carter',u:'benc',w:'Signed up yesterday'}],
-  dons:[{t:'Matilda',who:'sam'}],mem:Object.keys(PEOPLE).filter(k=>k!=='me').map(k=>({k,role:k==='omar'?'Admin':'Member',st:'Approved'})),
+  dons:[{t:'Matilda',who:'sam'}],mem:Object.keys(PEOPLE).filter(k=>k!=='me').map(k=>({k,role:['omar','june'].includes(k)?'Admin':'Member',st:'Approved'})),
   alerts:[['due','Dune is due tomorrow','Return it to Theo','Dune',1],['ask','Sam wants to borrow Educated','Answer by 29 December','Educated',1],['shelf','Take over Atomic Habits from Ana','Confirm once you have it','Atomic Habits',1],['meet','January shelf swap moved to 3:00 pm','Rosewood Cafe','m1',0],['ok','Leo has Kindred','Due 30 December','Kindred',0],['shelf','The Lion King is back','You asked to be told','The Lion King',0]]}}
 const CANDS=t=>{const s=(t||'').trim();if(s.length<3||/^(my|the club|xx)/i.test(s))return [];const h=[...s.toLowerCase()].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),n=Object.keys(ART);return [0,1,2,3].map(i=>[n[(h+i*5)%n.length],(h+i*3)%16,(h+i)%4])}

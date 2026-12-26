@@ -1,6 +1,6 @@
 # Decisions
 
-Settled with Adam on 2026-12-24 in a question round. "Interpreted and confirmed" means two answers were combined into one rule, which Adam then approved. "Claude, straightforward" marks a conventional choice that Adam can overturn.
+Settled with Adam on 2026-12-24 in a question round. "Interpreted and confirmed" means two answers were combined into one rule, which Adam then approved. "Claude, straightforward" marks a conventional choice that Adam can overturn. Look up a number here instead of reading the whole file.
 
 | # | Decision | Choice | Decided by |
 |---|---|---|---|
@@ -56,6 +56,16 @@ Settled with Adam on 2026-12-24 in a question round. "Interpreted and confirmed"
 | D50 | Docs-only PRs | Need CI only. Docs are `README.md`, `docs/`, `.claude/context/` and `.claude/prds/`. `CLAUDE.md` and other `.claude/` files need review | User |
 | D51 | Sensitive files | PRs touching workflows, `supabase/`, secret-scan config, or Claude settings and hooks wait for Adam | User |
 | D52 | API security checks | Access-rule tests, database lint, Supabase security advisors and CodeQL. No OWASP ZAP scan | User |
+| D53 | Redesign mockup | The approved design. Where it differs from an earlier decision, the mockup wins | User |
+| D54 | Meetups and notice | In version 1, as drawn in the redesign: members host and join, admins post one club notice. Replaces D5. Groups stay in version 3 | User |
+| D55 | Subscription | Built in a later phase. Version 1 has the Owner role and the limits, enforced on the server | User |
+| D56 | Club limits | Free: 3 admins, 30 members, 100 books. Subscribed: 100 members, 500 books | User |
+| D57 | Many clubs | One club for now. The database is ready for many clubs from the start | User |
+| D58 | Roles | Owner, Admin, Member. One owner per club, who alone gives and takes admin slots. Changes D28 | User, through the mockup |
+| D59 | Covers | Looked up, or a plain binding. No book photo and no condition field. Replaces D9 and changes D8 | User, through the mockup |
+| D60 | Profile photo | None. Members have an initial on a colour | User, through the mockup |
+
+Settled on 2026-12-26: D53 to D60.
 
 ## Details filled in while writing
 
@@ -69,10 +79,31 @@ These follow from the decisions above but were not asked about directly. Change 
 | F4 | An admin can close a stuck loan, but must give a reason |
 | F5 | A member who keeps a club book must hand it to another keeper before deleting their account |
 | F6 | Admins can read members' WhatsApp numbers |
-| F7 | Reminder timing is proposed in [data-model.md](data-model.md) |
+| F7 | Reminder timing is proposed in [notifications.md](features/notifications.md#hourly-job) |
+| F8 | The member limit counts approved and paused people. The book limit counts listed books, not lost or removed ones |
+| F9 | The keeper of a club book can change its cover and loan period only |
+| F10 | The borrower who had a lost book can still open its page and read the note |
+| F11 | "Not yet" on a return clears the borrower's "I returned it". The borrower is not notified |
+| F12 | A keeper needs a WhatsApp number |
+| F13 | A paused member's books stay listed, and requests for them are refused |
+| F14 | When someone deletes their account, lost club books they kept move to the club's owner, and future meetups they host are cancelled |
+| F15 | An extension on an overdue book is counted from today |
 
-## Open questions
+F8 to F15 were added on 2026-12-26 with the design specs and the architecture.
 
-- Which city sets the club time zone?
-- Who are the other admins, besides Adam?
-- Does the PTS team agree with the proposed success measures in [product.md](product.md)?
+## Architecture decisions
+
+The choices that shape the rest of the design, made on 2026-12-26.
+
+| # | Decision | Why |
+|---|---|---|
+| A1 | Role and status live on a **membership**, one per person per club | They describe a person in a club, not a person |
+| A2 | Username and WhatsApp number belong to the **person** and are the same in every club | One phone, one number. Access to the number is still decided per club |
+| A3 | The app has **no write permission on any table** | One rule to test, one error path, and no way around a check |
+| A4 | The app loads **all of the club's books** into memory. Search, shelves, filters and counts run on the phone | 100 to 500 rows is small, and "Shelf C, row 1, book 2" needs the whole order anyway |
+| A5 | One pure TypeScript function works out a book's state, for the book page **and** the task cards | They read the same cached row through the same function, so they cannot disagree |
+| A6 | No realtime. Push, refresh on return, and a short poll on two screens | Two waiting moments do not justify a live connection |
+| A7 | `lost_at` and `removed_at` are separate columns | A lost book can be seen by some people and relisted. A removed one cannot |
+| A8 | Cover images are stored as a **link** in one column | A saved copy later only changes what the link points to |
+
+Open questions are in [risks.md](risks.md#open-questions).

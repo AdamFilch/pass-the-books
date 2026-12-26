@@ -24,7 +24,8 @@ Members of the PTS community, with fewer than 200 expected in the first year (D4
 | Pending | Has signed up, not yet approved | Sees only a waiting screen and their own profile |
 | Member | Approved by an admin | Browse, list, request, borrow, lend, review, offer donations |
 | Keeper | A member who stores a club-owned book | Acts as the lender for that book |
-| Admin | PTS team | Everything a member can do, plus approve members, manage club books, keepers and donations, close stuck loans and set the borrow limit |
+| Admin | PTS team, up to 3 in a free club | Everything a member can do, plus approve and pause members, manage club books, keepers and donations, close stuck loans, set the borrow limit and post the club notice |
+| Owner | One person per club | Everything an admin can do, plus give and take admin slots |
 
 "Lender" means the owner of a member-owned book, or the keeper of a club-owned book.
 
@@ -46,10 +47,13 @@ Members of the PTS community, with fewer than 200 expected in the first year (D4
 7. Book history and reviews
 8. Lost or damaged books
 9. Club books: keeper changes and donations
-10. Push alerts and an in-app list
-11. Admin section
+10. Push notifications and an in-app list
+11. Club desk for the owner and admins
+12. Meetups that any member can host or join
+13. One club notice
+14. Limits on admins, members and books (D56)
 
-Details are in [features.md](features.md).
+Each feature is described in its own file, listed in [features.md](features.md).
 
 ## Not in version 1
 
@@ -62,14 +66,17 @@ Details are in [features.md](features.md).
 - Translations
 - A separate admin website
 - Public App Store and Google Play listings (D31)
-- Meetups and groups
+- Groups
+- The club subscription and store payments (D55)
+- Creating or choosing a club. There is one club, but the database is ready for more (D57)
+- Book photos, book condition and profile photos (D59, D60)
 
 ## Roadmap
 
 | Version | Focus |
 |---|---|
-| 1 | Book lending |
-| 2 | Open meetups that any member can create or join |
+| 1 | Book lending, simple meetups and a club notice |
+| 2 | Club subscription, and more than one club |
 | 3 | Groups with their own members and outings, so the PTS team does not have to plan every outing |
 
 ## Proposed success measures
@@ -82,15 +89,6 @@ These are suggestions for the team to confirm after the private test begins.
 
 ## Look and feel
 
-A warm community bookshelf: cosy, friendly and led by book covers, like a neighbourhood library. Version 1 has a light theme only. The design system will get its own document in the design step.
+A warm community bookshelf: cosy, friendly and led by book covers, like a neighbourhood library. Version 1 has a light theme only. The design system is in [design.md](design.md) and the screens are in the [design specs](../design/specs/README.md).
 
-## Risks
-
-| Risk | How version 1 handles it |
-|---|---|
-| Members do not record handovers, so the data becomes wrong | Few taps, reminders, and an admin who can close stuck loans |
-| A book is lost or damaged | The lender records it with a note, and the people involved settle it privately |
-| WhatsApp numbers are misused | Admin approval, and numbers are shared only after a request is accepted. A number already seen cannot be taken back |
-| Some members dislike others seeing what they borrow | The app states before the first request that approved members can see borrowing history (D23) |
-| Borrowers request a book held far away, because the app shows no location | Members ask on WhatsApp before agreeing. Revisit if it happens often |
-| Test builds expire and members lose access | Regular new builds. See [tech-stack.md](tech-stack.md) |
+Risks and open questions are in [risks.md](risks.md).

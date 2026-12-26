@@ -1,119 +1,178 @@
 # Data model
 
-The planned version 1 database in Supabase Postgres. Names and types are a starting point for the architecture step. Behaviour is in [features.md](features.md).
+Every table in the version 1 database (Supabase Postgres). Who can read each one is in [backend.md](backend.md#read-rules-for-every-table).
 
-## Changes from the first draft
+## Main ideas
 
-- There is no `password` column. Supabase Auth stores passwords (D35).
-- A book's owner and the person storing it are separate, so the club can own a book that a member keeps (D7).
+- Every club-owned row has a `club_id`, and links between rows include it, so the database refuses to mix clubs. Version 1 has one club (D57).
+- Role and status belong to a **membership**, which is one person in one club. Username and WhatsApp number belong to the person.
+- A book's owner and its keeper are separate, so the club can own a book that a member keeps (D7).
 - Requests are separate from loans, because several people can be in contact about one available book (D10).
 - WhatsApp numbers are in their own table, because access rules apply to whole rows.
-- Availability is not stored. It is worked out from loans.
+- Availability is worked out from loans and never stored.
+- Supabase Auth stores passwords (D35). There are no uploaded files (D59, D60).
 
-## Tables
+## Conventions
 
-### People
+- Primary keys are `uuid`, default `gen_random_uuid()`, unless a table says otherwise. Card numbers are for people, never used as keys.
+- Moments are `timestamptz`. Due dates and meetup dates are plain `date`, in the club's time zone.
+- Fixed lists are Postgres enums, so the generated TypeScript types carry the allowed values.
+- "Open" loan means `awaiting_borrower` or `active`. "Open" request means `pending` or `accepted`.
+- Every club-owned table has `club_id not null`, and links between club-owned rows include it:
 
-| Table | Columns |
-|---|---|
-| `profiles` | `id`, `auth_user_id` (empty after deletion), `username` (unique), `name`, `photo_path`, `role` (member, admin), `status` (pending, approved, rejected, suspended, deleted), `joined_at` |
-| `member_contacts` | `profile_id`, `whatsapp_number` in international format |
+```
+clubs ─┬─► memberships (club_id, profile_id) ◄─── every "who" column on club-owned rows
+       └─► books (id, club_id) ─► loans (id, club_id) ─► loan_notes, loan_extensions, reviews
+                               ├► contact_requests
+                               ├► keeper_transfers, donations, book_alerts
+```
 
-`profiles.id` is separate from the login id, so deleting a login does not delete loan history.
+A foreign key such as `(club_id, borrower_id) → memberships (club_id, profile_id)` means the database itself refuses a loan between people or books of different clubs.
 
-### Books
+## People and clubs
 
-| Table | Columns |
-|---|---|
-| `books` | `id`, `title`, `author`, `genre`, `language`, `condition` (new, good, worn), `photo_path`, `cover_path`, `owner_type` (member, club), `owner_id` (empty for club books), `keeper_id`, `loan_days` (default 14), `added_at`, `removed_at` |
-| `keeper_transfers` | `id`, `book_id`, `from_id`, `to_id`, `from_confirmed_at`, `to_confirmed_at`, `status` (pending, completed, cancelled), `created_by`, `admin_reason` |
-| `donations` | `id`, `book_id`, `donor_id`, `status` (offered, accepted, declined, withdrawn), `reviewed_by`, `created_at` |
-| `book_alerts` | `book_id`, `profile_id` |
+**`clubs`**
 
-`keeper_id` is always the lender. For a member-owned book it equals `owner_id`.
-
-### Lending
-
-| Table | Columns |
-|---|---|
-| `contact_requests` | `id`, `book_id`, `requester_id`, `lender_id`, `status` (pending, accepted, declined, cancelled, expired, closed), `created_at`, `answered_at` |
-| `loans` | `id`, `book_id`, `lender_id`, `borrower_id`, `status` (awaiting_borrower, active, returned, lost, damaged, cancelled, expired), `created_at`, `handed_over_at`, `due_on`, `borrower_returned_at`, `closed_at`, `closed_by` |
-| `loan_notes` | `loan_id`, `note`, `author_id`, `created_at` |
-| `loan_extensions` | `id`, `loan_id`, `requested_due_on`, `status` (pending, approved, declined, cancelled) |
-| `reviews` | `id`, `loan_id` (unique), `stars` (1 to 5), `comment`, `created_at` |
-
-`loan_notes` is separate because loan history is visible to all approved members, while notes about loss, damage or an admin's reason are not.
-
-### System
-
-| Table | Columns |
-|---|---|
-| `notifications` | `id`, `profile_id`, `type`, related record ids, `created_at`, `read_at` |
-| `push_tokens` | `profile_id`, `token` |
-| `app_settings` | One row: `borrow_limit` (default 3), `time_zone` |
-
-## Loan states
-
-| From | To | Who |
+| Column | Type | Notes |
 |---|---|---|
-| (none) | `awaiting_borrower` | Lender, for a requester they accepted |
-| `awaiting_borrower` | `active` | Borrower confirms receipt |
-| `awaiting_borrower` | `cancelled` | Lender cancels, borrower refuses, or an admin closes it |
-| `awaiting_borrower` | `expired` | Scheduled job, after 7 days |
-| `active` | `returned` | Lender, or an admin with a reason |
-| `active` | `lost` or `damaged` | Lender with a note, or an admin with a reason |
+| `id` | uuid, key | |
+| `name`, `short_name` | text | "Pass The Story", "PTS" |
+| `time_zone` | text | IANA name. Seeded as `UTC` until the city is decided |
+| `borrow_limit` | smallint, default 3 | Check 1 to 10 |
+| `admin_limit`, `member_limit`, `book_limit` | integer, default 3, 30, 100 | Raising a club's limits, by hand or by a later subscription, is an update of this row |
+| `next_card_no` | integer, default 1 | The next checkout card number |
+| `created_at` | timestamptz | |
 
-An open loan is `awaiting_borrower` or `active`. "Overdue" is not a state: it means an active loan whose `due_on` has passed.
+The first migration inserts the one club.
 
-## Request states
+**`profiles`**, one row per person
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | uuid, key | Separate from the login id, so history survives deletion |
+| `auth_user_id` | uuid, unique, null | References `auth.users`, on delete set null |
+| `username` | text, unique, null | Check `^[a-z0-9_]{3,20}$`. Null after deletion |
+| `name` | text | 1 to 60 characters. "Former member" after deletion |
+| `push_enabled`, `push_due`, `push_requests`, `push_meetups` | boolean, default true | The four switches |
+| `created_at`, `deleted_at` | timestamptz | |
+
+The app may select only `id`, `username`, `name` and `deleted_at` (column permissions). A person's own settings come from `get_me`.
+
+**`member_contacts`**: `profile_id` (key), `whatsapp_number` (check `^\+[1-9][0-9]{7,14}$`), `updated_at`. No row means no number.
+
+**`memberships`**, key `(club_id, profile_id)`
+
+| Column | Type | Notes |
+|---|---|---|
+| `role` | enum `owner`, `admin`, `member` | |
+| `status` | enum `pending`, `approved`, `rejected`, `paused`, `left` | `left` is set when an account is deleted |
+| `asked_at`, `joined_at` | timestamptz | `joined_at` is the moment of approval |
+| `decided_by` | uuid, null | Who approved or rejected, for "June already let Priya in" |
+
+- Unique partial index on `club_id` where `role = 'owner'`: one owner per club.
+- Check: an owner is always `approved`, so an owner cannot be paused.
+- Index on `(profile_id)`.
+
+## Books
+
+**`books`**
+
+| Column | Type | Notes |
+|---|---|---|
+| `id`, `club_id` | uuid | Unique `(id, club_id)` as a target for links |
+| `card_no` | integer | Unique `(club_id, card_no)`. Never changes |
+| `title`, `author` | text | Up to 200 and 120 characters |
+| `genre` | enum | The twelve values in D42 |
+| `language` | text | Trimmed and capitalised on save |
+| `loan_days` | smallint, default 14 | Check 1 to 90 |
+| `cover_url` | text, null | Null means a plain binding. See [covers](features/books.md#covers) |
+| `cloth` | smallint | 0 to 3. Always set, so a broken cover still has a binding |
+| `owner_id` | uuid, null | Null means the club owns it. No separate owner type is needed |
+| `keeper_id` | uuid | Always the lender. Check: `owner_id is null or owner_id = keeper_id` |
+| `added_at`, `lost_at`, `removed_at` | timestamptz | Listed means both `lost_at` and `removed_at` are null |
+
+Damage is not a book state. It is the ending of a loan, and the book stays listed. Availability is never stored.
+
+**`keeper_transfers`**: `id`, `club_id`, `book_id`, `from_id`, `to_id`, `from_confirmed_at`, `to_confirmed_at`, `status` (`pending`, `completed`, `cancelled`), `created_by`, `admin_reason`, `created_at`. One pending per book (partial unique index).
+
+**`donations`**: `id`, `club_id`, `book_id`, `donor_id`, `status` (`offered`, `accepted`, `declined`, `withdrawn`), `reviewed_by`, `created_at`. One offered per book.
+
+**`book_alerts`**: key `(book_id, profile_id)`, plus `club_id`.
+
+`keeper_id` is always the lender. For a member-owned book it equals `owner_id`. A book is **listed** when `lost_at` and `removed_at` are both empty.
+
+## Lending
+
+**`contact_requests`**: `id`, `club_id`, `book_id`, `requester_id`, `lender_id`, `status` (`pending`, `accepted`, `declined`, `cancelled`, `expired`, `closed`), `created_at`, `answered_at`, `expires_at`.
+- `expires_at` is seven days after creation, and is set again to seven days after acceptance.
+- One open request per person per book (partial unique index on `(book_id, requester_id)`).
+
+**`loans`**: `id`, `club_id`, `book_id`, `lender_id`, `borrower_id`, `status`, `created_at`, `handed_over_at`, `due_on` (date), `borrower_returned_at`, `closed_at`, `closed_by`.
+- One open loan per book (partial unique index on `book_id`).
+- Index on `(borrower_id)` for open loans.
+
+### Loan states
+
+| Loan from | To | Who |
+|---|---|---|
+| (none) | `awaiting_borrower` | Lender, for someone whose request they accepted |
+| `awaiting_borrower` | `active` | Borrower |
+| `awaiting_borrower` | `cancelled` | Lender or borrower |
+| `awaiting_borrower` | `expired` | Hourly job, after 7 days |
+| `active` | `returned` | Lender |
+| `active` | `lost`, `damaged` | Lender, with a note |
+| `active` | `closed` | Admin, with a reason |
+
+An admin's close is stored as `closed`, not `returned`, because the checkout card needs a CLOSED stamp and only a `returned` loan can be reviewed.
+
+An open loan is `awaiting_borrower` or `active`. "Overdue" is not a state: it means an active loan whose `due_on` has passed. Only a `returned` loan can be reviewed.
+
+### Request states
 
 | From | To | Who |
 |---|---|---|
 | `pending` | `accepted` or `declined` | Lender |
 | `pending` or `accepted` | `cancelled` | Requester |
 | `pending` or `accepted` | `closed` | System, when a handover is confirmed, the book is removed or its keeper changes |
-| `pending` or `accepted` | `expired` | Scheduled job, 7 days after creation or acceptance |
+| `pending` or `accepted` | `expired` | Hourly job, 7 days after creation or acceptance |
 
 An accepted request does not expire while its own handover awaits confirmation.
 
-## Rules enforced in the database
+### Notes, extensions and reviews
 
-1. **One open loan per book:** a partial unique index on `loans.book_id` for open states.
-2. **One open request per member per book:** a partial unique index for pending and accepted states.
-3. **Borrow limit:** checked when a handover starts and again when it is confirmed, with the borrower's row locked so two handovers cannot both pass.
-4. **Availability:** a book is available when `removed_at` is empty and it has no active loan.
-5. **State changes:** requests, loans, extensions, transfers, donations, approvals and roles change only through Postgres functions. Each checks the caller and the current state.
-6. **Confirming a handover** starts the loan, sets the due date and closes the book's other requests in one transaction.
-7. **Marking a book lost** closes the loan and sets `books.removed_at` in one transaction.
-8. **Transfers and donations** cannot start or complete while the book has an open loan. A handover cannot start while a transfer is pending.
-9. **Account deletion** runs on the server. It refuses while the member has an open loan or keeps a club book. Otherwise it removes their own books from browsing, closes their open requests, withdraws open donation offers, deletes their contact, tokens, alerts, notifications and profile photo, replaces their name and username, and deletes the login.
+**`loan_notes`**: `loan_id` (key), `club_id`, `note`, `author_id`, `created_at`. One per loan. Holds loss and damage notes and the admin's reason.
 
-## Access rules
+`loan_notes` is separate because loan history is visible to all approved members, while notes about loss, damage or an admin's reason are not.
 
-Row Level Security is on for every table. "Approved" means `profiles.status = approved`.
+**`loan_extensions`**: `id`, `club_id`, `loan_id`, `requested_due_on`, `status` (`pending`, `approved`, `declined`, `cancelled`), `created_at`. One pending per loan.
 
-| Data | Who can read it |
+**`reviews`**: `loan_id` (key), `club_id`, `stars` (1 to 5), `comment` (up to 1,000), `created_at`, `updated_at`. The reviewer and the book come from the loan.
+
+## Meetups, notice, notifications
+
+**`meetups`**: `id`, `club_id`, `host_id`, `title`, `place`, `meets_on` (date), `meets_at` (time), `note`, `created_at`. Date and time are stored as the host typed them and always mean the club's time zone, so nothing is converted for display. Cancelling deletes the row.
+
+**`meetup_guests`**: key `(meetup_id, profile_id)`, plus `club_id`. The host is **not** in this table. "8 going" is guests plus one, and "4 guests get a notification" is the number of rows.
+
+**`club_notices`**: `club_id` (key), `message` (up to 280), `posted_by`, `posted_at`. The key makes a second notice impossible.
+
+**`notifications`**
+
+| Column | Notes |
 |---|---|
-| Own profile | The person, in any status |
-| Other profiles, books, loans, reviews | Approved members |
-| `member_contacts` | The person, admins, and the other person in an accepted request or an open loan |
-| `contact_requests` | Requester, lender, admins |
-| `loan_notes`, `loan_extensions` | Lender, borrower, admins |
-| `keeper_transfers`, `donations` | People involved, admins |
-| `notifications`, `push_tokens`, `book_alerts` | The person only |
-| `app_settings` | Approved members read, admins change |
+| `id`, `club_id`, `profile_id` | `profile_id` is who receives it |
+| `type` | Enum, listed in [notifications.md](features/notifications.md#types) |
+| `title`, `body` | Written once by the database, used by both the list and the push |
+| `actor_id`, `book_id`, `loan_id`, `meetup_id` | Null when not relevant. `meetup_id` is set to null when the meetup is deleted |
+| `dedupe_key` | Unique with `profile_id`. Stops a repeated reminder |
+| `created_at`, `read_at` | Index on `(profile_id, created_at desc)` |
 
-Book photos and profile photos are in private storage buckets that approved members can read. A member can upload only to their own folder.
+**`push_tokens`**: `token` (key), `profile_id`, `last_seen_at`. The token is the key, so a phone that changes hands moves to the new account.
 
-## Scheduled jobs
+## Availability
 
-One daily job, safe to run twice, does the following:
+A book is available when it is listed and has no active loan.
 
-- Reminds people about requests and handovers close to expiry, then expires them at 7 days.
-- Sends due-soon and overdue reminders.
+## Storage
 
-The proposed timing is a reminder on day 5 for requests and handovers, 3 days before and on the due date for loans, then every 3 days while overdue. The PTS team can adjust this before launch.
-
-## Setup note
-
-The first admin (Adam) is set by hand in the Supabase dashboard. After that, admins approve members and promote other admins in the app.
+None. There are no photo uploads (D59, D60), so version 1 has no storage bucket.
