@@ -56,6 +56,16 @@ Settled with Adam on 2026-12-24 in a question round. "Interpreted and confirmed"
 | D50 | Docs-only PRs | Need CI only. Docs are `README.md`, `docs/`, `.claude/context/` and `.claude/prds/`. `CLAUDE.md` and other `.claude/` files need review | User |
 | D51 | Sensitive files | PRs touching workflows, `supabase/`, secret-scan config, or Claude settings and hooks wait for Adam | User |
 | D52 | API security checks | Access-rule tests, database lint, Supabase security advisors and CodeQL. No OWASP ZAP scan | User |
+| D53 | Redesign mockup | The approved design. Where it differs from an earlier decision, the mockup wins | User |
+| D54 | Meetups and notice | In version 1, as drawn in the redesign: members host and join, admins post one club notice. Replaces D5. Groups stay in version 3 | User |
+| D55 | Subscription | Built in a later phase. Version 1 has the Owner role and the limits, enforced on the server | User |
+| D56 | Club limits | Free: 3 admins, 30 members, 100 books. Subscribed: 100 members, 500 books | User |
+| D57 | Many clubs | One club for now. The database is ready for many clubs from the start | User |
+| D58 | Roles | Owner, Admin, Member. One owner per club, who alone gives and takes admin slots. Changes D28 | User, through the mockup |
+| D59 | Covers | Looked up, or a plain binding. No book photo and no condition field. Replaces D9 and changes D8 | User, through the mockup |
+| D60 | Profile photo | None. Members have an initial on a colour | User, through the mockup |
+
+Settled on 2026-12-26: D53 to D60.
 
 ## Details filled in while writing
 
@@ -70,9 +80,22 @@ These follow from the decisions above but were not asked about directly. Change 
 | F5 | A member who keeps a club book must hand it to another keeper before deleting their account |
 | F6 | Admins can read members' WhatsApp numbers |
 | F7 | Reminder timing is proposed in [data-model.md](data-model.md) |
+| F8 | The member limit counts approved and paused people. The book limit counts listed books, not lost or removed ones |
+| F9 | The keeper of a club book can change its cover and loan period only |
+| F10 | The borrower who had a lost book can still open its page and read the note |
+| F11 | "Not yet" on a return clears the borrower's "I returned it". The borrower is not notified |
+| F12 | A keeper needs a WhatsApp number |
+| F13 | A paused member's books stay listed, and requests for them are refused |
+| F14 | When someone deletes their account, lost club books they kept move to the club's owner, and future meetups they host are cancelled |
+| F15 | An extension on an overdue book is counted from today |
+
+F8 to F15 were added on 2026-12-26 with the design specs and the [architecture](../architecture/pass-the-books.md).
 
 ## Open questions
 
 - Which city sets the club time zone?
 - Who are the other admins, besides Adam?
+- D4 expects up to 200 members, but D56 allows 30 in a free club and 100 in a subscribed one. Are Pass The Story's own limits raised by hand?
+- Which mail service and sender domain send the sign-up and reset emails?
+- The rest, each with the default that will be built, are in section 16 of the [architecture](../architecture/pass-the-books.md).
 - Does the PTS team agree with the proposed success measures in [product.md](product.md)?

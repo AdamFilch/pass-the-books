@@ -12,6 +12,9 @@ A mobile app for the book club Pass The Story (PTS). Members lend and borrow boo
 |---|---|
 | [product.md](.claude/context/product.md) | Problem, roles, version 1 scope, non-goals, roadmap |
 | [features.md](.claude/context/features.md) | Behaviour, edge cases and acceptance criteria |
+| [design.md](.claude/context/design.md) | Colours, type, shared components, wording |
+| [Design specs](.claude/design/specs/README.md) | Every screen, state and piece of copy |
+| [Architecture](.claude/architecture/pass-the-books.md) | Tables, access rules, every function, app structure, ticket order |
 | [data-model.md](.claude/context/data-model.md) | Tables, states, access rules, scheduled jobs |
 | [tech-stack.md](.claude/context/tech-stack.md) | Libraries, services, limits, items to verify |
 | [decisions.md](.claude/context/decisions.md) | What was decided and by whom, plus open questions |
@@ -46,7 +49,9 @@ If two documents disagree, `decisions.md` wins. Fix the other document in the sa
 - A book stays available until both people confirm the handover.
 - Only the lender's confirmation (the owner, or the keeper of a club book) closes a return. An admin can close a stuck loan.
 - Availability is worked out from the loans table. Never store it on the book.
-- Loan, request, transfer, donation and approval changes go through Postgres functions that check the caller. The app never writes those rows directly.
+- Every change goes through a Postgres function that checks the caller. The app has no write permission on any table.
 - Row Level Security is on for every table. WhatsApp numbers stay in `member_contacts`, never in `profiles`.
+- Every club-owned row carries a club id, and access rules check it. Version 1 has one club.
+- Admin, member and book limits are checked in the database, not only in the app.
 - This repository is public. Never commit keys, `.env` files, member data or real phone numbers.
-- Meetups and groups are not part of version 1.
+- Groups, the club subscription and creating more clubs are not part of version 1. Meetups and the club notice are.

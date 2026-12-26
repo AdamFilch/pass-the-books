@@ -13,35 +13,35 @@ Version 1 behaviour. Tables and states are defined in [data-model.md](data-model
 
 ## 1. Accounts
 
-**Tables:** `profiles`, `member_contacts`
+**Tables:** `profiles`, `memberships`, `member_contacts`
 
 - Sign in with Google, Apple, or email and password.
-- New accounts are pending until an admin approves them. Pending, rejected and suspended people see only a status screen.
-- A profile has a username, name and optional photo.
+- New accounts are pending until an admin approves them. Pending, rejected and paused people see only a status screen.
+- A profile has a username and name. There is no photo (D60).
 - A WhatsApp number is required before requesting or listing a book. It is typed in and not verified, so the app asks the member to check it.
 - Members can delete their account in the app.
 
 **Edge cases**
 - Deletion is blocked while the member has an open loan as lender or borrower, or keeps a club book. The app lists what must be finished first.
-- The last remaining admin cannot delete their account or give up the admin role.
-- A suspended member's open loans stay open, and an admin can close them.
+- The owner cannot delete their account while they own the club.
+- A paused member's open loans stay open, and an admin can close them.
 
 **Acceptance criteria**
 - [ ] A person can sign up and sign in with each of the three methods.
 - [ ] A pending person cannot read any book, member or loan, including by calling the API directly.
 - [ ] An approved member without a WhatsApp number is asked for one before their first request or listing.
 - [ ] Deletion is refused while a loan is open, and says why.
-- [ ] After deletion, the name, username, photo, number and login are gone, the member's own books no longer appear in browsing, and history shows "Former member".
+- [ ] After deletion, the name, username, number and login are gone, the member's own books no longer appear in browsing, and history shows "Former member".
 
 ## 2. Add, edit and remove books
 
 **Tables:** `books`
 
-- Required: title, author, genre, condition, language and a photo of the actual book.
-- Genre comes from the fixed list in [decisions.md](decisions.md) (D42). Condition is new, good or worn.
-- After the title and author are typed, the app suggests covers from an online source. Choosing one is optional. Without one, the member's photo is used.
+- Required: title, author, genre and language.
+- Genre comes from the fixed list in [decisions.md](decisions.md) (D42).
+- After the title and author are typed, the app suggests covers from an online source. Without one, the book gets a plain cloth binding with its title and author (D59).
 - The lender sets the loan period, with 14 days filled in.
-- Each physical copy is its own record.
+- Each physical copy is its own record, with its own checkout card number in the club.
 
 **Edge cases**
 - No cover found, or the service is down: the member can still save the book.
@@ -49,16 +49,16 @@ Version 1 behaviour. Tables and states are defined in [data-model.md](data-model
 - Changing the loan period affects future loans only.
 
 **Acceptance criteria**
-- [ ] A book cannot be saved without every required field and a photo.
+- [ ] A book cannot be saved without every required field.
 - [ ] A book can be saved when the cover service is unavailable.
-- [ ] Photos are compressed on the phone before upload.
-- [ ] Only the owner can edit or remove a member-owned book. The keeper can edit a club book's condition, photo and loan period, and admins can edit everything or remove it.
+- [ ] A book cannot be added past the club's limit.
+- [ ] Only the owner can edit or remove a member-owned book. The keeper can edit a club book's cover and loan period, and admins can edit everything or remove it.
 
 ## 3. Browse and search
 
 **Tables:** `books`, `loans`
 
-- Search by title or author. Filter by genre, language and availability.
+- Search by title or author, allowing small typing mistakes. Filter by genre, language and availability.
 - Each book shows its cover, title, author, lender and status.
 - A book on loan shows who has it, its due date and "Notify me when it is back".
 
@@ -122,15 +122,15 @@ Version 1 behaviour. Tables and states are defined in [data-model.md](data-model
 - [ ] A borrower cannot close their own loan.
 - [ ] Approving an extension updates the due date and its reminders.
 
-## 6. My Books
+## 6. Mine
 
 **Tables:** `books`, `loans`, `contact_requests`
 
-- **Borrowing:** current books, due dates, handovers to confirm and sent requests.
-- **Lending:** the member's own books and any club books they keep, with status, incoming requests and returns to confirm.
+- **Mine**, a shelf in Library, holds the books the member borrows, then their own books and any club books they keep.
+- **Needs you**, at the top of Explore, holds everything waiting for the member's action. **Waiting on others** holds what they are waiting for.
 
 **Acceptance criteria**
-- [ ] Anything waiting for the member's action appears at the top.
+- [ ] Anything waiting for the member's action appears in Needs you, overdue books first.
 - [ ] Club books that a member keeps are labelled as club-owned.
 
 ## 7. History and reviews
@@ -139,6 +139,7 @@ Version 1 behaviour. Tables and states are defined in [data-model.md](data-model
 
 - All approved members can see a book's current and past borrowers with dates. Notes on lost or damaged books are visible only to the two people involved and admins.
 - After a return, the borrower can give the book 1 to 5 stars and an optional comment.
+- The checkout card on each book shows these loans as stamps, and the number of open requests as a waiting list, without names.
 - There is one review per loan. The author can edit or delete it, and an admin can remove it.
 
 **Acceptance criteria**
@@ -150,8 +151,8 @@ Version 1 behaviour. Tables and states are defined in [data-model.md](data-model
 **Tables:** `loans`, `books`
 
 - During an active loan, the lender can mark the book as lost or damaged with a note. This closes the loan.
-- A lost book is removed from browsing. The owner, keeper or an admin can list it again if it turns up.
-- A damaged book stays listed with its condition updated, unless the lender removes it.
+- A lost book is removed from browsing. The borrower who had it can still open its page and read the note. The owner, keeper or an admin can list it again if it turns up.
+- A damaged book stays listed, and its checkout card shows what happened, unless the lender removes it.
 - The people involved settle repayment or replacement themselves.
 
 **Acceptance criteria**
@@ -175,11 +176,11 @@ Version 1 behaviour. Tables and states are defined in [data-model.md](data-model
 - [ ] The app always names exactly one keeper for each club book.
 - [ ] A member cannot make a book club-owned without an admin.
 
-## 10. Alerts
+## 10. Notifications
 
 **Tables:** `notifications`, `push_tokens`, `book_alerts`
 
-Every alert appears in the in-app list and is also sent as a push notification if allowed.
+Every notification appears in the in-app list and is also sent as a push notification if allowed.
 
 | Event | Who is told |
 |---|---|
@@ -197,29 +198,66 @@ Every alert appears in the in-app list and is also sent as a push notification i
 | Book is back | Everyone who asked for an alert on that book, once |
 | Keeper change to confirm | Both keepers |
 | Donation accepted or declined | Donor |
+| Meetup time or place changed, or meetup cancelled | Everyone going, except the host |
+| Admin role given or removed | That person |
 
 **Acceptance criteria**
 - [ ] Turning off push does not remove anything from the in-app list.
-- [ ] Tapping an alert opens the related book, loan or request.
+- [ ] Tapping a notification opens the related book or meetup.
 - [ ] Push text never includes a phone number.
 
-## 11. Admin section
+## 11. Club desk
 
-**Tables:** `profiles`, `books`, `loans`, `keeper_transfers`, `donations`, `reviews`, `app_settings`
+**Tables:** `memberships`, `clubs`, `books`, `loans`, `keeper_transfers`, `donations`, `reviews`
 
-- Approve, reject, suspend and restore members, and give or remove the admin role.
+- Approve, reject, pause and restore members. Only the owner can pause an admin.
+- The owner gives, moves and removes admin slots. A free club has 3 (D56).
 - Manage club books, keepers and donations.
 - See overdue and stuck loans, and close them with a reason.
-- Remove a book or review that breaks club rules.
+- Remove a book, review or meetup that breaks club rules.
 - Change the borrow limit.
 
 **Acceptance criteria**
 - [ ] Members cannot see these screens or perform these actions, including by calling the API directly.
 - [ ] An admin's reason for closing a loan is stored with it.
 
+## 12. Meetups
+
+**Tables:** `meetups`, `meetup_guests`
+
+- Any member can host a meetup with a title, place, date, time and optional note. The host is going from the start.
+- Other members join or leave with one tap. There is no guest limit.
+- The host can edit or cancel it. An admin can remove it. Guests are notified when the place, date or time changes, and when it is cancelled.
+- A past meetup leaves Explore the next day.
+
+**Acceptance criteria**
+- [ ] A meetup cannot be created in the past.
+- [ ] Only the host can edit it, and only the host or an admin can cancel or remove it.
+
+## 13. Club notice
+
+**Tables:** `club_notices`
+
+- An admin posts one notice for the whole club. A new one replaces it, and an admin can remove it. It does not send a notification.
+
+**Acceptance criteria**
+- [ ] A club never shows more than one notice.
+
+## 14. Clubs and limits
+
+**Tables:** `clubs`, `memberships`
+
+- Every member, book, loan, meetup and notice belongs to a club. Version 1 has one, Pass The Story.
+- A free club has room for 3 admins, 30 members and 100 books. The limits are stored with the club (D56).
+- Reaching a limit stops new additions and removes nothing.
+
+**Acceptance criteria**
+- [ ] A person in one club cannot read or change anything in another, including by calling the API directly.
+- [ ] No limit can be passed by two actions at the same moment.
+
 ## Later versions
 
-**Version 2, open meetups.** Any member can create an outing with a name, place, date and leader, and other members can join it.
+**Version 2, subscription and more clubs.** One subscription per club raises its limits and allows a custom look. New clubs can be created.
 
 **Version 3, groups.** Members create and join groups and plan outings within them.
 
