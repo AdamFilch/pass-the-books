@@ -35,7 +35,7 @@ Everything not yet proven, checked or decided. When an item is settled, move the
 - [ ] Whether saving a chosen cover is allowed under the Open Library and Google Books terms. Version 1 stores the link, so it works with either answer
 - [ ] Google Books daily quota, whether credit must be shown, and which host serves its images
 - [ ] Supabase's built-in email limits, and whether sign-up and password reset emails need a separate mail provider
-- [ ] Whether a daily scheduled job counts as activity on the Supabase free plan
+- [ ] Whether the hourly job counts as activity on the Supabase free plan
 - [x] Which Expo SDK version Gluestack UI v5 and NativeWind v5 support: SDK 57. NativeWind v5 is still a release candidate, so check for a stable version before the first release to testers
 - [ ] Supabase free plan limits for downloads, database size and backups, and sign-up rate limits
 - [ ] Whether Apple tokens must be revoked when an account is deleted, and how often the Apple web secret needs renewing

@@ -16,12 +16,12 @@ Read only the row that fits. Do not load the whole context folder. [.claude/cont
 | Database | `data-model.md`, `backend.md`, the feature file |
 | Screens | `app.md`, `design.md`, the feature file, its [design spec](.claude/design/specs/README.md) |
 | Setup, builds, packages | `tech-stack.md` |
-| Planning or splitting tickets | `product.md`, `features.md`, `roadmap.md`, `risks.md` |
-| Architecture for something new | The planning row, plus `data-model.md`, `backend.md` and `scaling.md` |
+| Planning or splitting tickets | `product.md`, `features.md`, `roadmap.md`, `risks.md`, then the Database or Screens row for each ticket you write |
+| Architecture for something new | `product.md`, `features.md`, `risks.md`, `data-model.md`, `backend.md`, `app.md`, `scaling.md`, and the feature files it touches |
 | A decision number (D, F or A) | Search for it in `decisions.md` |
 
 - `features.md` is the index. Each feature has its own file in `features/`.
-- Every PRD has a **Read first** section under its intro. It names the exact files, and the headings to read in a long spec.
+- Every PRD must have a **Read first** section under its intro, whichever agent or command writes it. It names the exact files, and the headings to read in a long spec. Build it from the table above and the Tickets column in `features.md`.
 - A change in behaviour updates the feature file in the same PR. Each fact lives in one file, and others link to it.
 - `.claude/architecture/` holds only proposals for new features. Once a proposal is approved and split into tickets, move its content into the context files and delete it.
 - If two documents disagree, `decisions.md` wins. Fix the other document in the same change.

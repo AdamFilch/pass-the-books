@@ -43,7 +43,7 @@ A foreign key such as `(club_id, borrower_id) → memberships (club_id, profile_
 | `next_card_no` | integer, default 1 | The next checkout card number |
 | `created_at` | timestamptz | |
 
-This replaces `app_settings`. The first migration inserts the one club.
+The first migration inserts the one club.
 
 **`profiles`**, one row per person
 
@@ -123,7 +123,7 @@ Damage is not a book state. It is the ending of a loan, and the book stays liste
 | `active` | `lost`, `damaged` | Lender, with a note |
 | `active` | `closed` | Admin, with a reason |
 
-`closed` is a new state. The checkout card needs a CLOSED stamp, and only a `returned` loan can be reviewed, so an admin's close can no longer be stored as `returned`.
+An admin's close is stored as `closed`, not `returned`, because the checkout card needs a CLOSED stamp and only a `returned` loan can be reviewed.
 
 An open loan is `awaiting_borrower` or `active`. "Overdue" is not a state: it means an active loan whose `due_on` has passed. Only a `returned` loan can be reviewed.
 

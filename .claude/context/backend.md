@@ -98,7 +98,7 @@ A pending keeper change is visible to all members because the book page and Mana
 1. I am an admin there, and the other person is approved or paused there (F6).
 2. We are the two people in an `accepted` request whose `expires_at` has not passed.
 3. We are the lender and borrower of an open loan.
-4. We are the two keepers in a `pending` keeper change. This is the case the old model missed.
+4. We are the two keepers in a `pending` keeper change.
 
 The rule checks `expires_at` itself, so a number disappears at the exact moment, not when the hourly job runs. The app asks for a number only when the WhatsApp sheet opens, and never writes it to the phone's storage.
 
@@ -114,7 +114,25 @@ create function public.cancel_request(p_request_id uuid) returns void
 language plpgsql security definer set search_path = '' as $$
 declare
   me uuid := private.my_profile_id();
+  requested_book uuid;
 begin
+  select r.book_id into requested_book
+    from public.contact_requests r
+   where r.id = p_request_id
+     and r.requester_id = me
+     and r.club_id in (select private.my_clubs());
+
+  perform 1 from public.books b where b.id = requested_book for no key update;
+
+  if exists (
+    select 1 from public.loans l
+     where l.book_id = requested_book
+       and l.borrower_id = me
+       and l.status = 'awaiting_borrower'
+  ) then
+    raise exception 'handover_open';
+  end if;
+
   update public.contact_requests r
      set status = 'cancelled'
    where r.id = p_request_id
