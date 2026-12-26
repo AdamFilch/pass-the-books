@@ -6,20 +6,25 @@ A mobile app for the book club Pass The Story (PTS). Members lend and borrow boo
 
 **Stack:** React Native with Expo and TypeScript, Gluestack UI, Supabase backend, Android and iPhone.
 
-## Read before working
+## What to read
 
-| Document | Read it for |
+Read only the row that fits. Do not load the whole context folder. [.claude/context/README.md](.claude/context/README.md) says what every file holds. Paths below are in `.claude/context/`.
+
+| Working on | Read |
 |---|---|
-| [product.md](.claude/context/product.md) | Problem, roles, version 1 scope, non-goals, roadmap |
-| [features.md](.claude/context/features.md) | Behaviour, edge cases and acceptance criteria |
-| [design.md](.claude/context/design.md) | Colours, type, shared components, wording |
-| [Design specs](.claude/design/specs/README.md) | Every screen, state and piece of copy |
-| [Architecture](.claude/architecture/pass-the-books.md) | Tables, access rules, every function, app structure, ticket order |
-| [data-model.md](.claude/context/data-model.md) | Tables, states, access rules, scheduled jobs |
-| [tech-stack.md](.claude/context/tech-stack.md) | Libraries, services, limits, items to verify |
-| [decisions.md](.claude/context/decisions.md) | What was decided and by whom, plus open questions |
+| A ticket | The files in its "Read first" list. Open others only when blocked |
+| Database | `data-model.md`, `backend.md`, the feature file |
+| Screens | `app.md`, `design.md`, the feature file, its [design spec](.claude/design/specs/README.md) |
+| Setup, builds, packages | `tech-stack.md` |
+| Planning or splitting tickets | `product.md`, `features.md`, `roadmap.md`, `risks.md` |
+| Architecture for something new | The planning row, plus `data-model.md`, `backend.md` and `scaling.md` |
+| A decision number (D, F or A) | Search for it in `decisions.md` |
 
-If two documents disagree, `decisions.md` wins. Fix the other document in the same change.
+- `features.md` is the index. Each feature has its own file in `features/`.
+- Every PRD has a **Read first** section under its intro. It names the exact files, and the headings to read in a long spec.
+- A change in behaviour updates the feature file in the same PR. Each fact lives in one file, and others link to it.
+- `.claude/architecture/` holds only proposals for new features. Once a proposal is approved and split into tickets, move its content into the context files and delete it.
+- If two documents disagree, `decisions.md` wins. Fix the other document in the same change.
 
 ## Commands
 

@@ -1,7 +1,7 @@
 # Explore, notifications and meetups
 
 **Mockup:** [Pass The Books redesign](https://claude.ai/artifact/XuStsoHCG2m1s5XxRh3KfT), group "Explore" (12 frames), plus Explore loading, offline and large text
-**Behaviour:** [features.md](../../context/features.md) sections 10, 12 and 13. **Shared parts:** [design.md](../../context/design.md)
+**Behaviour:** [browse](../../context/features/browse.md), [notifications](../../context/features/notifications.md), [meetups](../../context/features/meetups.md), [club desk](../../context/features/club-desk.md). **Shared parts:** [design.md](../../context/design.md)
 
 ## 1. Problem and goal
 

@@ -28,7 +28,7 @@ Every pull request goes through these checks. One required job, `gate`, passes o
 - WhatsApp numbers kept in a separate table from public profiles, and shared only when a request is accepted
 - Loans, requests and approvals changed only through database functions that check the caller
 
-See the [data model](.claude/context/data-model.md) and [decisions](.claude/context/decisions.md).
+See the [context directory](.claude/context/README.md), the [data model](.claude/context/data-model.md) and the [decisions](.claude/context/decisions.md).
 
 ## Run it
 

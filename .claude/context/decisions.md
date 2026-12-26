@@ -1,6 +1,6 @@
 # Decisions
 
-Settled with Adam on 2026-12-24 in a question round. "Interpreted and confirmed" means two answers were combined into one rule, which Adam then approved. "Claude, straightforward" marks a conventional choice that Adam can overturn.
+Settled with Adam on 2026-12-24 in a question round. "Interpreted and confirmed" means two answers were combined into one rule, which Adam then approved. "Claude, straightforward" marks a conventional choice that Adam can overturn. Look up a number here instead of reading the whole file.
 
 | # | Decision | Choice | Decided by |
 |---|---|---|---|
@@ -79,7 +79,7 @@ These follow from the decisions above but were not asked about directly. Change 
 | F4 | An admin can close a stuck loan, but must give a reason |
 | F5 | A member who keeps a club book must hand it to another keeper before deleting their account |
 | F6 | Admins can read members' WhatsApp numbers |
-| F7 | Reminder timing is proposed in [data-model.md](data-model.md) |
+| F7 | Reminder timing is proposed in [notifications.md](features/notifications.md#hourly-job) |
 | F8 | The member limit counts approved and paused people. The book limit counts listed books, not lost or removed ones |
 | F9 | The keeper of a club book can change its cover and loan period only |
 | F10 | The borrower who had a lost book can still open its page and read the note |
@@ -89,13 +89,21 @@ These follow from the decisions above but were not asked about directly. Change 
 | F14 | When someone deletes their account, lost club books they kept move to the club's owner, and future meetups they host are cancelled |
 | F15 | An extension on an overdue book is counted from today |
 
-F8 to F15 were added on 2026-12-26 with the design specs and the [architecture](../architecture/pass-the-books.md).
+F8 to F15 were added on 2026-12-26 with the design specs and the architecture.
 
-## Open questions
+## Architecture decisions
 
-- Which city sets the club time zone?
-- Who are the other admins, besides Adam?
-- D4 expects up to 200 members, but D56 allows 30 in a free club and 100 in a subscribed one. Are Pass The Story's own limits raised by hand?
-- Which mail service and sender domain send the sign-up and reset emails?
-- The rest, each with the default that will be built, are in section 16 of the [architecture](../architecture/pass-the-books.md).
-- Does the PTS team agree with the proposed success measures in [product.md](product.md)?
+The choices that shape the rest of the design, made on 2026-12-26.
+
+| # | Decision | Why |
+|---|---|---|
+| A1 | Role and status live on a **membership**, one per person per club | They describe a person in a club, not a person |
+| A2 | Username and WhatsApp number belong to the **person** and are the same in every club | One phone, one number. Access to the number is still decided per club |
+| A3 | The app has **no write permission on any table** | One rule to test, one error path, and no way around a check |
+| A4 | The app loads **all of the club's books** into memory. Search, shelves, filters and counts run on the phone | 100 to 500 rows is small, and "Shelf C, row 1, book 2" needs the whole order anyway |
+| A5 | One pure TypeScript function works out a book's state, for the book page **and** the task cards | They read the same cached row through the same function, so they cannot disagree |
+| A6 | No realtime. Push, refresh on return, and a short poll on two screens | Two waiting moments do not justify a live connection |
+| A7 | `lost_at` and `removed_at` are separate columns | A lost book can be seen by some people and relisted. A removed one cannot |
+| A8 | Cover images are stored as a **link** in one column | A saved copy later only changes what the link points to |
+
+Open questions are in [risks.md](risks.md#open-questions).

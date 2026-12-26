@@ -1,7 +1,7 @@
 # Joining
 
 **Mockup:** [Pass The Books redesign](https://claude.ai/artifact/XuStsoHCG2m1s5XxRh3KfT), group "Joining" (7 frames)
-**Behaviour:** [features.md](../../context/features.md) section 1. **Shared parts:** [design.md](../../context/design.md)
+**Behaviour:** [accounts](../../context/features/accounts.md). **Shared parts:** [design.md](../../context/design.md)
 
 ## 1. Problem and goal
 

@@ -1,7 +1,7 @@
 # Book page, checkout card and lending
 
 **Mockup:** [Pass The Books redesign](https://claude.ai/artifact/XuStsoHCG2m1s5XxRh3KfT), groups "The checkout card" (8 frames), "Book page" (12 frames) and "Sheets" (12 frames), plus two large text frames
-**Behaviour:** [features.md](../../context/features.md) sections 4, 5, 7, 8 and 9. **Shared parts:** [design.md](../../context/design.md)
+**Behaviour:** [requests](../../context/features/requests.md), [loans](../../context/features/loans.md), [reviews](../../context/features/reviews.md), [club books](../../context/features/club-books.md). **Shared parts:** [design.md](../../context/design.md)
 
 ## 1. Problem and goal
 

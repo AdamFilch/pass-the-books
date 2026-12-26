@@ -1,6 +1,6 @@
 # Tech stack
 
-Checked on 2026-12-24, and brought in line with the [architecture](../architecture/pass-the-books.md) on 2026-12-26. Prices and limits change, so confirm them before relying on them.
+Checked on 2026-12-24 and updated on 2026-12-26. Prices and limits change, so confirm them before relying on them.
 
 ## Choices
 
@@ -23,6 +23,14 @@ Checked on 2026-12-24, and brought in line with the [architecture](../architectu
 | Small fixes | Expo over-the-air updates | Testers get fixes without a new build. Native changes still need one |
 
 There is no separate server, state management library or admin website in version 1.
+
+## Packages to add
+
+`@supabase/supabase-js`, `@tanstack/react-query`, `@react-native-async-storage/async-storage`, `@react-native-community/datetimepicker`, `expo-image` (keeps covers on the phone), `expo-notifications`, `expo-apple-authentication`, `expo-web-browser`, `expo-haptics`, `expo-clipboard`, `expo-updates`. All but the first two are in Expo SDK 57's version list, so `npx expo install` picks the right version. Source Serif 4 is bundled as font files.
+
+## Settings
+
+`EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, in `.env` locally and in EAS for builds, with an `.env.example`. Both are safe to ship in the app. No service key is used anywhere in version 1.
 
 ## Environments
 
@@ -57,24 +65,11 @@ There is no separate server, state management library or admin website in versio
 
 **Covers**
 - Open Library limits lookups by ISBN and similar identifiers to [100 per 5 minutes per IP address](https://openlibrary.org/dev/docs/api/covers), and says its covers are for display, not bulk download.
-- Look up a cover only when a member adds a book or changes its title, and save the image's address. Saving a copy waits for the check below.
-
-## Verify before building
-
-- [ ] Current Apple guideline text on sign-in options (4.8) and in-app account deletion (5.1.1)
-- [ ] Whether saving a chosen cover is allowed under the Open Library and Google Books terms. Version 1 stores the link, so it works with either answer
-- [ ] Google Books daily quota, whether credit must be shown, and which host serves its images
-- [ ] Supabase's built-in email limits, and whether sign-up and password reset emails need a separate mail provider
-- [ ] Whether a daily scheduled job counts as activity on the Supabase free plan
-- [x] Which Expo SDK version Gluestack UI v5 and NativeWind v5 support: SDK 57. NativeWind v5 is still a release candidate, so check for a stable version before the first release to testers
-- [ ] Supabase free plan limits for downloads, database size and backups, and sign-up rate limits
-- [ ] Whether Apple tokens must be revoked when an account is deleted, and how often the Apple web secret needs renewing
-- [ ] Time zone support in the app's JavaScript engine (Hermes) on both platforms
-- [ ] TestFlight and Google Play tester limits against the expected number of members
+- Look up a cover only when a member adds a book or changes its title, and save the image's address. Saving a copy waits for a check of their terms ([risks.md](risks.md#verify-before-building)).
 
 ## Security basics
 
 - The repository is public. Never commit keys, `.env` files, member data or real phone numbers, including in test data.
 - The app contains only Supabase's public key. Version 1 uses no service key.
-- Row Level Security is on for every table. See [data-model.md](data-model.md).
+- Row Level Security is on for every table. See [backend.md](backend.md).
 - Access rules and loan functions need automated tests, because a mistake there exposes phone numbers or corrupts loan records. The `api-security` CI job is ready and starts with the first migration.

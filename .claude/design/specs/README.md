@@ -19,8 +19,8 @@ Specs for the whole-app redesign. Shared colours, type, components, states and w
 |---|---|---|---|
 | Subscription | A Subscribe button and sheet | Designed, but not shown in version 1 | D55 |
 | Member and book limits | No screens | "The club is full" and "The library is full" sheets | D56 |
-| Lost books | Still on the community shelves | Hidden from everyone except the lender, admins and the borrower who had it | features.md: a lost book is removed from browsing |
-| Keeper of a club book | Can remove the book | Can edit the cover and loan period only | features.md: only an admin removes a club book |
+| Lost books | Still on the community shelves | Hidden from everyone except the lender, admins and the borrower who had it | [loans](../../context/features/loans.md): a lost book is removed from browsing |
+| Keeper of a club book | Can remove the book | Can edit the cover and loan period only | [books](../../context/features/books.md): only an admin removes a club book |
 | New password and "check your email" | Missing | Added | Sign-up and reset cannot work without them |
 | Notification wording | Three toasts say "alert" | "notification" | Matches the rest of the mockup |
 | Delete account text | Mentions a photo | No photo | There are no profile photos |

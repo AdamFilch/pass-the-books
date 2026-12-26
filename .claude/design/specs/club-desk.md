@@ -1,7 +1,7 @@
 # Club desk: owner and admins
 
 **Mockup:** [Pass The Books redesign](https://claude.ai/artifact/XuStsoHCG2m1s5XxRh3KfT), group "Owner and admin" (21 frames)
-**Behaviour:** [features.md](../../context/features.md) sections 9, 11 and 14. **Shared parts:** [design.md](../../context/design.md)
+**Behaviour:** [club desk](../../context/features/club-desk.md), [club books](../../context/features/club-books.md). **Shared parts:** [design.md](../../context/design.md)
 
 ## 1. Problem and goal
 

@@ -1,7 +1,7 @@
 # Library and adding a book
 
 **Mockup:** [Pass The Books redesign](https://claude.ai/artifact/XuStsoHCG2m1s5XxRh3KfT), groups "Library" (10 frames) and "Adding a book" (5 frames), plus Library loading, offline and large text
-**Behaviour:** [features.md](../../context/features.md) sections 2, 3 and 6. **Shared parts:** [design.md](../../context/design.md)
+**Behaviour:** [books](../../context/features/books.md), [browse](../../context/features/browse.md). **Shared parts:** [design.md](../../context/design.md)
 
 ## 1. Problem and goal
 

@@ -53,7 +53,7 @@ Members of the PTS community, with fewer than 200 expected in the first year (D4
 13. One club notice
 14. Limits on admins, members and books (D56)
 
-Details are in [features.md](features.md).
+Each feature is described in its own file, listed in [features.md](features.md).
 
 ## Not in version 1
 
@@ -91,13 +91,4 @@ These are suggestions for the team to confirm after the private test begins.
 
 A warm community bookshelf: cosy, friendly and led by book covers, like a neighbourhood library. Version 1 has a light theme only. The design system is in [design.md](design.md) and the screens are in the [design specs](../design/specs/README.md).
 
-## Risks
-
-| Risk | How version 1 handles it |
-|---|---|
-| Members do not record handovers, so the data becomes wrong | Few taps, reminders, and an admin who can close stuck loans |
-| A book is lost or damaged | The lender records it with a note, and the people involved settle it privately |
-| WhatsApp numbers are misused | Admin approval, and numbers are shared only after a request is accepted. A number already seen cannot be taken back |
-| Some members dislike others seeing what they borrow | The app states before the first request that approved members can see borrowing history (D23) |
-| Borrowers request a book held far away, because the app shows no location | Members ask on WhatsApp before agreeing. Revisit if it happens often |
-| Test builds expire and members lose access | Regular new builds. See [tech-stack.md](tech-stack.md) |
+Risks and open questions are in [risks.md](risks.md).

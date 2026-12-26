@@ -1,7 +1,7 @@
 # Profile and members
 
 **Mockup:** [Pass The Books redesign](https://claude.ai/artifact/XuStsoHCG2m1s5XxRh3KfT), group "Profile" (7 frames)
-**Behaviour:** [features.md](../../context/features.md) sections 1 and 10. **Shared parts:** [design.md](../../context/design.md)
+**Behaviour:** [accounts](../../context/features/accounts.md), [notifications](../../context/features/notifications.md). **Shared parts:** [design.md](../../context/design.md)
 
 ## 1. Problem and goal
 
