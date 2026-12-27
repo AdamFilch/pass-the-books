@@ -23,5 +23,5 @@ Outside this folder:
 |---|---|
 | [design specs](../design/specs/README.md) | Every screen, state and piece of copy |
 | [mockups](../design/mockups.md) | The clickable designs. Large source files, so open the spec first |
-| `.claude/prds/` | Tickets, once they are written |
+| `.claude/prds/` | Tickets. [roadmap.md](roadmap.md) lists their numbers and order |
 | `.claude/architecture/` | Proposals for new features only. Empty most of the time |
