@@ -88,6 +88,8 @@ The title serif is New York on iPhone. Android does not have it, so bundle Sourc
 | `Field` | label, value, hint, error; text, multiline, select, date, time, number | The error replaces the hint and is announced |
 | `Segmented` | 2 or 3 options | |
 | `ListGroup`, `ListRow` | title, subtitle, trailing text or pill, chevron, `danger` | Rows at least 52 high |
+| `CodeText` | code | Club code in serif 40, `primary`, spaced letters. Read aloud letter by letter |
+| `CheckRow` | book, checked | `BookRow` with a 26 square checkbox at the end, `primary` when checked |
 | `EmptyState` | title, text, optional button | Leaning books on a plank |
 | `Note` | text, `bad` | `tint` box for a state message |
 | `Cover` | book, width | Looked-up cover image, or a plain binding with title and author on a label |

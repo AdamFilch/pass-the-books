@@ -10,8 +10,12 @@ src/app/
   (auth)/sign-in           sign-up  check-email  reset-password
   auth/callback            opened by email links and web sign-in
   new-password
-  library-card             signed in, not in a club yet
+  club-code                signed in, not in a club
+  start-club
+  library-card             after a code, or with ?new=1 after start-club
+  club-open                the new club's code, shown once
   status                   waiting, not approved, paused
+  welcome                  approved, first time
   edit-profile             approved, or pending from the waiting screen
   (app)/
     _layout.tsx            stack over the tabs, notification taps
@@ -23,9 +27,10 @@ src/app/
     mine  book-form  book/[id]
     meetup/[id]  meetup-form
     member/[id]
-    notification-settings  delete-account
+    notification-settings  leave-club  delete-account
+    bring-books
     club/_layout.tsx       admins and owner only
-    club/members  club/admins  club/books  club/borrow-limit
+    club/members  club/admins  club/books  club/borrow-limit  club/code
 ```
 
 - **One stack over the tabs.** The specs ask for a stack per tab, but the tab bar is hidden on every pushed screen, so nobody can switch tabs while something is pushed. One stack behaves the same with less code.
@@ -41,20 +46,24 @@ src/app/
 launch ─► splash stays up ─► session?
   no  ─► (auth)
   yes ─► get_me ─┬─► failed ──────────────► "You are offline" / Try again
-                 ├─► null, or no membership ► library-card
+                 ├─► null, or no membership ► club-code
                  ├─► pending, rejected, paused ► status
+                 ├─► approved, join_approved unread ► welcome
                  └─► approved ──────────────► (app)
 password recovery link ─► new-password, whatever the status
 ```
 
 - A protected route that is not allowed cannot be reached by a link either. Expo Router sends the person to the first allowed screen.
 - Notification taps are handled inside `(app)`, so they run only after the gate has passed, including when the app was closed.
+- `status` lets a pending or rejected person open `club-code`, and a paused person open `leave-club`. `leave-club` is therefore reachable from both sides of the gate.
+- After `create_club` the gate would jump straight to `(app)`, so `club-open` stays until the owner taps its button.
+- Leaving a club refreshes `get_me` and clears the query cache, so nothing from the old club stays in memory.
 - `club/` is protected the same way by role. When an admin loses the role, the next refresh removes the section.
 - The gate is for comfort. The database refuses the same things on its own.
 
-## Many clubs later
+## The current club
 
-The app uses `memberships[0]`. The club id is passed to queries, is part of every cache key, and is an argument of every function that creates something. A club switcher would only change which membership is current.
+`get_me` returns one `membership`, the current one. The club id is passed to queries, is part of every cache key, and is an argument of every function that creates something. Being in several clubs would need a switcher and a list of memberships, but no change to these.
 
 ## Folders
 
@@ -95,7 +104,8 @@ function waitingFor(s: Situation): string[]
 | Hook | Source | Used by |
 |---|---|---|
 | `useMe()` | `get_me` | The gate, Profile, limits |
-| `useBooks()` | `books`, with open `loans`, pending `loan_extensions`, open `contact_requests`, pending `keeper_transfers`, offered `donations` and my `book_alerts` embedded | Library, Mine, Explore tasks, the state on the book page, Manage books, books out, deletion blockers |
+| `useBooks()` | `books`, with open `loans`, pending `loan_extensions`, open `contact_requests`, pending `keeper_transfers`, offered `donations` and my `book_alerts` embedded | Library, Mine, Explore tasks, the state on the book page, Manage books, books out, the blocked list for leaving and deleting |
+| `usePackedBooks()` | `my_packed_books` | Bring your books, Mine |
 | `useBookCard(id)` | Closed `loans` of one book with their `reviews`, my readable `loan_notes`, and `open_request_count` | Checkout card, reviews, reader count and average on the book page |
 | `useMembers()` | `memberships` with `profiles` | Names everywhere, At the door, Members, pickers |
 | `useMeetups()`, `useNotice()` | `meetups` with `meetup_guests` from today on, `club_notices` | Explore |
@@ -108,7 +118,7 @@ Rows carry ids, and names are looked up in `useMembers()`. This keeps the book l
 
 - TanStack Query, in memory only. Nothing is saved to disk apart from the login session. A cold start without a network shows the offline state the specs describe.
 - **One refresh rule:** after any function call, successful or refused, every active query is marked stale. Only the two to four on screen are fetched again. There is no table of which action affects which query to keep up to date.
-- Keys: `['me']`, `['books', clubId]`, `['book', id]`, `['members', clubId]`, `['meetups', clubId]`, `['notice', clubId]`, `['notifications']`.
+- Keys: `['me']`, `['packed']`, `['books', clubId]`, `['book', id]`, `['members', clubId]`, `['meetups', clubId]`, `['notice', clubId]`, `['notifications']`.
 - Data is fresh for 30 seconds. Queries retry once, actions never.
 - `AppState` tells the query client when the app returns to the front.
 - The session is stored with AsyncStorage. It is protected by the phone's app sandbox only.
@@ -134,7 +144,7 @@ Polling two screens covers people who turned notifications off. Realtime is not 
 | `P0001` with a known code | The text for that code, filled from `detail`, and a refresh |
 | Anything else | Toast: "That did not work. Try again." |
 
-Forms handle their own field codes (`username_taken`, `number_invalid`) under the field. Everything else goes through one handler on the query client.
+Forms handle their own field codes (`username_taken`, `number_invalid`, `code_unknown`) under the field. Everything else goes through one handler on the query client.
 
 | Code | Text or screen |
 |---|---|
@@ -153,7 +163,10 @@ Forms handle their own field codes (`username_taken`, `number_invalid`) under th
 | `username_taken`, `username_invalid`, `number_invalid` | Field errors in the specs |
 | `not_admin` | You are no longer an admin. |
 | `not_a_member` | Refreshes `get_me`. The gate moves the person to their status screen |
-| `owner_cannot_leave`, `open_loans`, `keeps_club_book` | The blocked list on Delete account |
+| `owner_cannot_leave`, `open_loans`, `keeps_club_book` | The blocked list on Leave club or Delete account |
+| `code_unknown` | No club has this code. Check it with the person who sent it. |
+| `in_a_club` | Refreshes `get_me`. The gate moves the person on |
+| `already_asked` | This club did not approve your last request. |
 | `meetup_in_past` | Pick a later time. |
 | `meetup_gone` | This is no longer available. |
 

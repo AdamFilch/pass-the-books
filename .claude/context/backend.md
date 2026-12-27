@@ -34,7 +34,7 @@ Five layers, each enough to stop a different mistake:
 - `anon` and `authenticated` have no insert, update or delete permission on any table.
 - `authenticated` has `select` on the tables below. `anon` has none.
 - Default permissions for new tables and functions are revoked in the first migration, so a forgotten grant fails closed.
-- Every function called by the app is `security definer` with `set search_path = ''`, in `public`, and is granted by name to `authenticated`. Only `club_to_join` is granted to `anon`.
+- Every function called by the app is `security definer` with `set search_path = ''`, in `public`, and is granted by name to `authenticated`. `anon` can call none.
 - Helpers live in a `private` schema that the API does not expose.
 
 | Helper in `private` | Returns |
@@ -44,6 +44,7 @@ Five layers, each enough to stop a different mistake:
 | `my_admin_clubs()` | Clubs where the caller is an approved admin or owner |
 | `can_see_number(profile_id)` | The WhatsApp rule below |
 | `require_member(club_id)`, `require_admin(club_id)`, `require_owner(club_id)` | The caller's profile id, or an error |
+| `require_settled(profile_id)` | Nothing, or an error. See [the settle check](features/accounts.md#the-settle-check) |
 | `club_today(club_id)` | Today's date in the club's time zone |
 | `notify(...)` | Inserts one notification |
 
@@ -73,11 +74,11 @@ using (
 
 | Table | Who can read a row |
 |---|---|
-| `clubs` | Approved members of it |
+| `clubs` | Approved members of it, without `join_code` (column permissions) |
 | `profiles` | Me in any status. Others: people whose membership in one of my clubs is `approved`, `paused` or `left`. Admins also see `pending` and `rejected` |
 | `memberships` | The same as `profiles` |
 | `member_contacts` | Me, or `private.can_see_number(profile_id)` |
-| `books` | Listed: any member. Lost: the lender, admins, and the person who had it when it was lost. Removed: nobody |
+| `books` | Listed: any member. Lost: the lender, admins, and the person who had it when it was lost. Removed: nobody. Owners get their packed books from `my_packed_books` |
 | `loans` | Any member, except that `cancelled` and `expired` handovers are visible only to the two people and admins |
 | `loan_notes`, `loan_extensions` | The loan's lender and borrower, and admins |
 | `reviews` | Any member |
@@ -155,9 +156,10 @@ Two tools cover every case: a unique index where "at most one" is enough, and a 
 | One open request per person per book | Unique partial index |
 | One pending extension, keeper change or offer | Unique partial indexes |
 | One owner per club | Unique partial index |
+| One club at a time | Unique partial index on the person. `ask_to_join` and `create_club` turn a conflict into `in_a_club` |
 | One notice per club | Primary key |
 | Card numbers in order, no repeats, no gaps | `update clubs set next_card_no = next_card_no + 1 returning ...` inside `add_book`. A failed save rolls the number back |
-| Book limit | The same club row is locked by that update, then listed books are counted. Also in `relist_book` |
+| Book limit | The same club row is locked by that update, then listed books are counted. Also in `relist_book` and `shelve_books` |
 | Member limit | `answer_join` locks the club row, then counts approved and paused people |
 | Admin limit | `give_admin` locks the club row, changes roles, then counts |
 | Borrow limit | `start_handover` and `confirm_handover` lock the borrower's membership row, then count open loans in this club |
@@ -165,7 +167,7 @@ Two tools cover every case: a unique index where "at most one" is enough, and a 
 
 **Lock order**, to avoid two functions waiting for each other: club, then book, then membership, then the rest. A function that receives a request or loan id reads the book id first, locks the book, then reads the request or loan again.
 
-`delete_account` locks the person's books, then their memberships, before it checks for open loans, so a handover cannot start while it runs.
+`leave_club` and `delete_account` lock the club, then the person's books, then their membership, before the settle check. So a handover cannot start, and nobody can be approved into a closing club, while they run. `give_ownership` locks the club too.
 
 Locks use `for no key update`, so ordinary inserts that only refer to a club or book do not wait.
 
@@ -183,9 +185,9 @@ Two steps are missing from it, and both need a hand-merged change to `ci.yml`:
 | Test | Where | Covers |
 |---|---|---|
 | Access rules | pgTAP in `supabase/tests/` | Every table, read as each of: signed out, pending, rejected, paused, member, lender, borrower, admin, owner, and a member of a **second club** |
-| No writes | One pgTAP test | `authenticated` and `anon` have no insert, update or delete on any table in `public`, and `anon` can call only `club_to_join` |
+| No writes | One pgTAP test | `authenticated` and `anon` have no insert, update or delete on any table in `public`, and `anon` can call no function |
 | Functions | pgTAP, one file per group | Each allowed path, each refusal code, and who gets notified |
-| Simultaneous actions | One shell script with parallel `psql` sessions | The 101st book, the 31st member, a 4th admin, the 4th book in hand, and two handovers of one book. Exactly one of each pair succeeds. pgTAP cannot do this, because it runs in one session |
+| Simultaneous actions | One shell script with parallel `psql` sessions | The 101st book, the 31st member, a 4th admin, the 4th book in hand, two handovers of one book, one person asking to join two clubs, and leaving while a handover starts. Exactly one of each pair succeeds. pgTAP cannot do this, because it runs in one session |
 | Hourly job | pgTAP | Expiry, each reminder day, two time zones, and a second run that sends nothing |
 
 App logic is tested with Jest. See [app.md](app.md#tests).

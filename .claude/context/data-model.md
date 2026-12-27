@@ -4,7 +4,7 @@ Every table in the version 1 database (Supabase Postgres). Who can read each one
 
 ## Main ideas
 
-- Every club-owned row has a `club_id`, and links between rows include it, so the database refuses to mix clubs. Version 1 has one club (D57).
+- Every club-owned row has a `club_id`, and links between rows include it, so the database refuses to mix clubs. There are many clubs, and a person is in one at a time (D62).
 - Role and status belong to a **membership**, which is one person in one club. Username and WhatsApp number belong to the person.
 - A book's owner and its keeper are separate, so the club can own a book that a member keeps (D7).
 - Requests are separate from loans, because several people can be in contact about one available book (D10).
@@ -37,13 +37,14 @@ A foreign key such as `(club_id, borrower_id) → memberships (club_id, profile_
 |---|---|---|
 | `id` | uuid, key | |
 | `name`, `short_name` | text | "Pass The Story", "PTS" |
-| `time_zone` | text | IANA name. Seeded as `UTC` until the city is decided |
+| `join_code` | text, unique | 6 characters from `A-Z` and `2-9` without `I` and `O`. Not in the column permissions: admins get it from `get_me` |
+| `time_zone` | text | IANA name, sent by the phone that started the club |
 | `borrow_limit` | smallint, default 3 | Check 1 to 10 |
 | `admin_limit`, `member_limit`, `book_limit` | integer, default 3, 30, 100 | Raising a club's limits, by hand or by a later subscription, is an update of this row |
 | `next_card_no` | integer, default 1 | The next checkout card number |
 | `created_at` | timestamptz | |
 
-The first migration inserts the one club.
+No club is inserted by a migration. `create_club` makes every one, Pass The Story included. A club whose last member left keeps its row, without an owner.
 
 **`profiles`**, one row per person
 
@@ -65,11 +66,12 @@ The app may select only `id`, `username`, `name` and `deleted_at` (column permis
 | Column | Type | Notes |
 |---|---|---|
 | `role` | enum `owner`, `admin`, `member` | |
-| `status` | enum `pending`, `approved`, `rejected`, `paused`, `left` | `left` is set when an account is deleted |
+| `status` | enum `pending`, `approved`, `rejected`, `paused`, `left` | `left` is set when a person leaves the club or deletes their account |
 | `asked_at`, `joined_at` | timestamptz | `joined_at` is the moment of approval |
 | `decided_by` | uuid, null | Who approved or rejected, for "June already let Priya in" |
 
 - Unique partial index on `club_id` where `role = 'owner'`: one owner per club.
+- Unique partial index on `profile_id` where `status in ('pending', 'approved', 'paused')`: one club at a time.
 - Check: an owner is always `approved`, so an owner cannot be paused.
 - Index on `(profile_id)`.
 
@@ -90,6 +92,7 @@ The app may select only `id`, `username`, `name` and `deleted_at` (column permis
 | `owner_id` | uuid, null | Null means the club owns it. No separate owner type is needed |
 | `keeper_id` | uuid | Always the lender. Check: `owner_id is null or owner_id = keeper_id` |
 | `added_at`, `lost_at`, `removed_at` | timestamptz | Listed means both `lost_at` and `removed_at` are null |
+| `packed_at` | timestamptz, null | Set together with `removed_at` when the owner leaves the club. It means the book waits to be shared in the next one. Check: null unless `removed_at` is set and `owner_id` is not null |
 
 Damage is not a book state. It is the ending of a loan, and the book stays listed. Availability is never stored.
 

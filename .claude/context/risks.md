@@ -22,7 +22,10 @@ Everything not yet proven, checked or decided. When an item is settled, move the
 | **Spike:** the embedded book query is slow with 500 books and access rules | Slow Library | Seed 500 books and measure in the books query ticket. Fallback: one function that returns the list |
 | A mistake in an access rule exposes phone numbers | Loss of trust, not reversible | Two-club tests, the no-writes test, and `can_see_number` in one place |
 | Sign-up emails do not arrive | Nobody can join by email | Settle the mail service before testers are invited |
-| Strangers sign up with the public key and flood "At the door" | Extra work for admins | They see nothing. `TBD, needs validation via Supabase's Auth rate limit settings` for a sensible sign-up limit |
+| Strangers get a club code and flood "At the door" | Extra work for admins | They see nothing until approved, and an admin can replace the code. `TBD, needs validation via Supabase's Auth rate limit settings` for a sensible sign-up limit |
+| Someone guesses club codes | They learn a club's name, and can ask to join | About a billion codes, signed-in people only, and approval is still needed. `TBD, needs validation via Supabase's API rate limit settings` for a limit on calls |
+| Many empty or test clubs are started | Clutter, and shared free quotas used up | One club per person. Closed clubs keep only a few rows. Clean up by hand if it happens |
+| Several clubs share one free Supabase project | The monthly download quota is reached sooner | Watch the usage page. See [scaling.md](scaling.md) |
 | NativeWind v5 is a release candidate | Styling breaks on an update | Exact versions, upgraded as a pair (already in `CLAUDE.md`) |
 | The free plan pauses in a quiet week | The app stops and reminders are missed | `TBD, needs validation via Supabase's pausing policy` whether the hourly job counts as activity. Otherwise move to Pro |
 | No backups on the free plan | Lost loan records | `TBD, needs validation via the pricing page`. Until known, export before each `db push`. The export holds phone numbers, so never keep it in this repository |
@@ -52,18 +55,18 @@ The middle column is what will be built if nobody answers. Every one of them can
 
 | Question | Built as | If the answer differs |
 |---|---|---|
-| Which city sets the time zone? | `UTC` in development. Must be set before release | One value |
+| Can a club change its time zone, name or short name later? | By hand in the database | One admin function and a screen |
 | D4 expects up to 200 members, but D56 allows 30 in a free club and 100 in a subscribed one. Are Pass The Story's own limits raised by hand? | The free limits | One row |
 | How many people use the app at the same moment? | Room for more than 100 | Update [scaling.md](scaling.md) |
-| How does ownership pass to someone else? | By hand in the database, both rows in one transaction | One owner function and a screen |
 | Who are the other admins, besides Adam? | Given by the owner in the app | |
 
 ### About behaviour
 
 | Question | Built as | If the answer differs |
 |---|---|---|
-| Can a rejected person ask again? A mistaken tap on Decline has no way back on screen | No. `answer_join` already accepts a rejected person, so an admin list could undo it | A button, or one condition in `ask_to_join` |
-| Should pending, rejected and paused people be able to delete their account? `TBD, needs validation via Apple's guideline 5.1.1` | The function allows it, no link is shown | A link |
+| Can a rejected person ask the same club again? A mistaken tap on Decline has no way back on screen | No. `answer_join` already accepts a rejected person, so an admin list could undo it | A button, or one condition in `ask_to_join` |
+| What happens to a club whose owner stops using the app? | Nothing. Adam changes the owner by hand | A rule that lets admins take over |
+| Should people without a club, and pending, rejected and paused people be able to delete their account? `TBD, needs validation via Apple's guideline 5.1.1` | The function allows it, no link is shown | A link |
 | Does Not approved show a way to contact the club? | No | One column on `clubs` and a button |
 | What happens to a paused member's books? | They stay listed, and requests are refused | Hide them with one filter |
 | "Not yet" on a handover: cancel, or keep it open? | Cancels. The request stays accepted for seven more days | The button does nothing on the server |

@@ -6,7 +6,7 @@ What version 1 is sized for, and what to change when it grows. Read this only fo
 
 | | Designed for | Source |
 |---|---|---|
-| Clubs | 1 | D57 |
+| Clubs | A few in one project. `TBD, needs an answer from Adam` on how many are expected in the first year | D63 |
 | Members | 30 now, 100 at most | D56. `product.md` expects fewer than 200 in the first year |
 | Books | 100 now, 500 at most | D56 |
 | Loans | 2 per member per month | Assumption |
@@ -37,7 +37,7 @@ Sizes per row and per request are estimates. `TBD, needs validation via measurin
 | Realtime for waiting screens | Polling stops being cheap | More than 200 people on a polled screen at once | Not expected | M | API request count |
 | Push through a queue, with retries | One request per notification, no retry | One event reaching more than 100 people, or reports of missed pushes | A club above 100 members | M | `net._http_response` errors |
 | Delete old notifications | Rows are never removed | Over 1 million rows, or 25% of the database quota | Many clubs | S | Table size |
-| Club switcher and invitations | A second club | The second club is created | Version 2 | M, **no migration of existing rows** | |
+| Club switcher | A person wants to be in two clubs | A real request for it. D62 allows one | Unknown | M, **no migration of existing rows** | |
 | Subscription | Limits come from a purchase | Version 2 starts | Version 2 | L | |
 | Different username or number per club | A person wants two identities | A real request for it | Unknown | L, **hard-to-reverse migration** of `profiles` | |
 
@@ -55,7 +55,7 @@ The database itself is nowhere near a limit.
 
 | Decision | What it saves |
 |---|---|
-| `club_id` on every club-owned row, and in the links | A migration of every table when the second club arrives |
+| `club_id` on every club-owned row, and in the links | A migration of every table for each new way of using clubs |
 | Memberships instead of roles on the profile | The same |
 | Limits as columns on the club | Plan logic spread through functions |
 | Profile id separate from the login id | Lost history when an account is deleted |
