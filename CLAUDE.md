@@ -1,6 +1,6 @@
 # Pass The Books
 
-A mobile app for the book club Pass The Story (PTS). Members lend and borrow books directly from each other, so the club does not have to store every book. The app shows what is available, who has each book and when it is due back.
+A mobile app for book clubs. The first one is Pass The Story (PTS). People join a club with its code, or start their own. Members lend and borrow books directly from each other, so the club does not have to store every book. The app shows what is available, who has each book and when it is due back.
 
 **Status (2026-12-24):** the Expo app is an empty shell with one placeholder screen. There is no Supabase project yet.
 
@@ -56,7 +56,9 @@ Read only the row that fits. Do not load the whole context folder. [.claude/cont
 - Availability is worked out from the loans table. Never store it on the book.
 - Every change goes through a Postgres function that checks the caller. The app has no write permission on any table.
 - Row Level Security is on for every table. WhatsApp numbers stay in `member_contacts`, never in `profiles`.
-- Every club-owned row carries a club id, and access rules check it. Version 1 has one club.
+- Every club-owned row carries a club id, and access rules check it. There are many clubs, and a person is in one at a time.
+- Nobody leaves a club or deletes their account with an open loan or handover, or while keeping a club book. The owner passes the club on first, unless they are its only member.
+- A member's own books go with them when they leave.
 - Admin, member and book limits are checked in the database, not only in the app.
 - This repository is public. Never commit keys, `.env` files, member data or real phone numbers.
-- Groups, the club subscription and creating more clubs are not part of version 1. Meetups and the club notice are.
+- Groups and the club subscription are not part of version 1. Meetups and the club notice are.

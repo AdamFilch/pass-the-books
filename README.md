@@ -1,6 +1,6 @@
 # Pass The Books
 
-A mobile app for the book club Pass The Story. Members lend and borrow books directly from each other, so the club does not have to store every book. The app shows what is available, who has each book and when it is due back.
+A mobile app for book clubs, first built for Pass The Story. People join a club with its code, or start their own. Members lend and borrow books directly from each other, so the club does not have to store every book. The app shows what is available, who has each book and when it is due back.
 
 **Status:** early. The app is an empty shell with one placeholder screen, and there is no backend yet. The product design, clickable mockups and delivery pipeline are in place.
 

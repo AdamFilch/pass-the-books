@@ -118,12 +118,13 @@ const mkBooks=()=>{
   if(loan){const [w,d]=loan.split(' ');b.loan={who:w,due:+d,out:+d-14}}
   return b})
 }
+const CLUBS={K7M4TQ:{n:'Pass The Story',s:'PTS',code:'K7M4TQ'},H3WXPA:{n:'Riverside Readers',s:'RR',code:'H3WXPA'}}
 const fresh=()=>{const books=mkBooks(),B=t=>books.find(b=>b.t===t)
  B('Educated').reqs=[{who:'sam',st:'pending'},{who:'june',st:'pending'}]
  B('Normal People').reqs=[{who:'omar',st:'accepted'}]
  B('Rebecca').reqs=[{who:'me',st:'pending'}]
  B('Atomic Habits').tr={from:'ana',to:'me',ok:['ana']}
- return {books,wa:true,seen:true,glow:null,flt:{av:false,g:null,l:null},mtab:'loans',wtab:'bor',limit:3,sub:false,push:{all:true,due:true,req:true,meet:true},
+ return {books,club:{...CLUBS.K7M4TQ},boss:'omar',skip:{},wa:true,seen:true,glow:null,flt:{av:false,g:null,l:null},mtab:'loans',wtab:'bor',limit:3,sub:false,push:{all:true,due:true,req:true,meet:true},
   meets:[{id:1,t:'January shelf swap',d:16,time:'3:00 pm',p:'Rosewood Cafe',note:'Bring one book you loved and take one home.',host:'mira',go:['mira','theo','ana','sam','june','omar','leo','me']},{id:2,t:'Quiet reading morning',d:24,time:'9:30 am',p:'Riverside Park, east gate',note:'Bring a blanket. We read for an hour, then get coffee.',host:'theo',go:['theo','ana','leo','june','omar']}],
   notice:{t:'The January shelf swap is on. Bring one book you loved and take one home.',who:'Adam',when:'22 December'},
   joins:[{n:'Priya Nair',u:'priya',w:'Signed up today'},{n:'Ben Carter',u:'benc',w:'Signed up yesterday'}],

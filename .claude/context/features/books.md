@@ -11,6 +11,7 @@
 - Genre comes from the fixed list in [decisions.md](../decisions.md) (D42).
 - After the title and author are typed, the app suggests covers from an online source. Without one, the book gets a plain cloth binding with its title and author (D59).
 - The lender sets the loan period, with 14 days filled in.
+- A member's own books go with them when they leave the club. See [books that follow](accounts.md#books-that-follow).
 - Each physical copy is its own record, with its own checkout card number in the club.
 
 ## Edge cases

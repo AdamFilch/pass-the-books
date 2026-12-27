@@ -6,7 +6,7 @@ Settled with Adam on 2026-12-24 in a question round. "Interpreted and confirmed"
 |---|---|---|---|
 | D1 | Platform | React Native, Android and iPhone | User |
 | D2 | Backend | Supabase | User |
-| D3 | Joining | Sign up, then admin approval | User |
+| D3 | Joining | Sign up, then admin approval. D61 adds the club code | User |
 | D4 | Year-one scale | Under 200 members | User |
 | D5 | Version 1 scope | Book lending only | User |
 | D6 | Sign-in | Google, Apple, email and password | User |
@@ -32,7 +32,7 @@ Settled with Adam on 2026-12-24 in a question round. "Interpreted and confirmed"
 | D26 | Location | None in the app | User |
 | D27 | Alerts | Push plus in-app list | User |
 | D28 | Admin tools | Admin section in the app | User |
-| D29 | Leaving | Blocked until loans close, then anonymised | User |
+| D29 | Deleting an account | Blocked until loans close, then anonymised. Leaving a club is D65 | User |
 | D30 | Language, name, look | English, "Pass The Books", warm community bookshelf | User |
 | D31 | Release and budget | Private testing only; store fees plus free Supabase | User |
 | D32 | Roadmap | Version 2 open meetups, version 3 groups | User |
@@ -60,12 +60,18 @@ Settled with Adam on 2026-12-24 in a question round. "Interpreted and confirmed"
 | D54 | Meetups and notice | In version 1, as drawn in the redesign: members host and join, admins post one club notice. Replaces D5. Groups stay in version 3 | User |
 | D55 | Subscription | Built in a later phase. Version 1 has the Owner role and the limits, enforced on the server | User |
 | D56 | Club limits | Free: 3 admins, 30 members, 100 books. Subscribed: 100 members, 500 books | User |
-| D57 | Many clubs | One club for now. The database is ready for many clubs from the start | User |
+| D57 | Many clubs | One club for now. The database is ready for many clubs from the start. Replaced by D61 to D63 | User |
 | D58 | Roles | Owner, Admin, Member. One owner per club, who alone gives and takes admin slots. Changes D28 | User, through the mockup |
 | D59 | Covers | Looked up, or a plain binding. No book photo and no condition field. Replaces D9 and changes D8 | User, through the mockup |
 | D60 | Profile photo | None. Members have an initial on a colour | User, through the mockup |
+| D61 | Joining a club | Enter the club's code, wait for an admin's approval, then see a welcome screen | User |
+| D62 | Clubs per person | One at a time. Leave a club before joining another | User |
+| D63 | New clubs | Anyone can start one in the app and becomes its owner. In version 1, so it replaces D57 | User |
+| D64 | Books that follow | A member's own books go with them. In the next club they pick which ones to share | User |
+| D65 | Leaving a club | Leaving and deleting are both blocked until every borrowed and lent book is back with its owner. Any book meant for the club is handed over first | User |
+| D66 | Owner leaving | Makes another member the owner first. If they are the only member, the club closes | User |
 
-Settled on 2026-12-26: D53 to D60.
+Settled on 2026-12-26: D53 to D60. Settled on 2026-12-27: D61 to D66.
 
 ## Details filled in while writing
 
@@ -86,10 +92,20 @@ These follow from the decisions above but were not asked about directly. Change 
 | F11 | "Not yet" on a return clears the borrower's "I returned it". The borrower is not notified |
 | F12 | A keeper needs a WhatsApp number |
 | F13 | A paused member's books stay listed, and requests for them are refused |
-| F14 | When someone deletes their account, lost club books they kept move to the club's owner, and future meetups they host are cancelled |
+| F14 | When someone deletes their account, lost club books they kept move to the club's owner (the same happens on leaving), and future meetups they host are cancelled |
 | F15 | An extension on an overdue book is counted from today |
+| F16 | A club code has 6 letters and numbers, without 0, O, 1 and I. Admins see, share and replace it. A replaced code stops working at once |
+| F17 | A handover awaiting confirmation blocks leaving and deleting, like a loan does |
+| F18 | Leaving closes the person's open requests, withdraws their book offers and cancels future meetups they host |
+| F19 | Someone waiting or not approved can enter another code. Asking again withdraws the first request |
+| F20 | A paused person can leave once their books are settled. Coming back needs approval again |
+| F21 | After leaving, history in the old club keeps the person's name. Only deletion changes it to "Former member" |
+| F22 | A lost book does not follow its owner |
+| F23 | A book gets a new card in a new club. If it returns to the same club without being shared elsewhere in between, its old card number and history come back |
+| F24 | Books not picked wait in Mine under "Not on a shelf", and only their owner sees them |
+| F25 | After giving the club away, the old owner is a member, without an admin slot |
 
-F8 to F15 were added on 2026-12-26 with the design specs and the architecture.
+F8 to F15 were added on 2026-12-26 with the design specs and the architecture. F16 to F25 were added on 2026-12-27 with D61 to D66.
 
 ## Architecture decisions
 

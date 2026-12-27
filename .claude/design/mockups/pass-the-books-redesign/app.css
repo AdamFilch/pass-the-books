@@ -200,6 +200,16 @@ blockquote footer{margin-top:10px;font-size:calc(14px*var(--k));color:var(--g)}
 .f :is(input,select,textarea):focus{border-color:var(--g);outline:1px solid var(--g);outline-offset:0}
 .f [aria-invalid]{border-color:var(--red)}
 .er{color:var(--red);font-size:calc(14px*var(--k))}
+.code input{height:64px;font:600 28px/36px var(--title);letter-spacing:.18em;text-transform:uppercase}
+.cd{font:600 calc(40px*var(--k))/1.2 var(--title);letter-spacing:.12em;margin-right:-.12em!important;color:var(--g)}
+.tk{width:26px;height:26px;border-radius:7px;border:1.5px solid #8E8E93;display:grid;place-items:center;flex:none}
+[aria-checked=true]>.tk{background:var(--g);border-color:var(--g)}
+.body:has(.splash){background:#DFD5C5;padding-bottom:0}
+.splash{--sand:#C9BCAA;--sand2:#B3A48F;flex:1!important;display:flex;flex-direction:column;padding:0 0 42px}
+.body:has(.splash) .bar{background:none}
+.fr .body:has(.splash) .pg{min-height:842px}
+.splash h1,.mid h1{text-wrap:balance}
+.splash .ck{margin-top:16px;text-align:left}.splash .cr{min-height:60px}
 .seg{display:flex;gap:2px;background:#ECE9E2;border-radius:12px;padding:3px}
 .seg button{flex:1;min-height:44px;border:0;border-radius:9px;background:none;font-weight:600;font-size:calc(14px*var(--k));color:var(--sub);padding:4px}
 .seg button[aria-pressed=true]{background:#fff;color:var(--g)}

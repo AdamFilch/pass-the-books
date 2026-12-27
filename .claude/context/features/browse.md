@@ -16,7 +16,7 @@
 
 ## Mine and Needs you
 
-- **Mine**, a shelf in Library, holds the books the member borrows, then their own books and any club books they keep.
+- **Mine**, a shelf in Library, holds the books the member borrows, then their own books and any club books they keep. Its My books tab also lists packed books under "Not on a shelf". See [books that follow](accounts.md#books-that-follow).
 - **Needs you**, at the top of Explore, holds everything waiting for the member's action. **Waiting on others** holds what they are waiting for.
 
 ## Library on the phone
@@ -29,7 +29,7 @@
 ## Acceptance criteria
 
 - [ ] Status always matches the loan records.
-- [ ] Removed books do not appear.
+- [ ] Removed books do not appear. Packed books appear only to their owner.
 - [ ] The interest button is not shown for a book on loan, or to the person who lends it.
 - [ ] Anything waiting for the member's action appears in Needs you, overdue books first.
 - [ ] Club books that a member keeps are labelled as club-owned.

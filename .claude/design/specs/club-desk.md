@@ -1,6 +1,6 @@
 # Club desk: owner and admins
 
-**Mockup:** [Pass The Books redesign](https://claude.ai/artifact/XuStsoHCG2m1s5XxRh3KfT), group "Owner and admin" (21 frames)
+**Mockup:** [Pass The Books redesign](https://claude.ai/artifact/XuStsoHCG2m1s5XxRh3KfT), group "Owner and admin" (26 frames)
 **Behaviour:** [club desk](../../context/features/club-desk.md), [club books](../../context/features/club-books.md). **Shared parts:** [design.md](../../context/design.md)
 
 ## 1. Problem and goal
@@ -18,6 +18,7 @@ Profile, Club desk ─┬─► Members ─► member options
                     ├─► Admins ─► give, move or free a slot (owner)
                     ├─► Manage books ─► Loans | PTS books | Offers
                     ├─► Borrow limit
+                    ├─► Club code ─► share, or make a new one
                     └─► Subscription (owner, later phase)
 ```
 Approving new members and posting notices are on Explore. See [explore.md](explore.md).
@@ -35,9 +36,20 @@ Three groups: Owner, Admins (with "See slots") and Members (with a count). Rows 
 | Make admin | Owner | A member |
 | Give their admin slot to someone else | Owner | An admin |
 | Remove admin role | Owner | An admin |
+| Make owner | Owner | An approved member or admin |
 | Pause account, Restore account | Admin for members; owner for members and admins | Not the owner |
 
 Text: "Paused members cannot browse or borrow. Their open loans stay open." Toasts: "Theo is paused." and "Theo is back."
+
+### Choose a new owner
+- From Member options: "Make Mira the owner?" From the blocked list on Leave club: "Who should own the club?" with a list of approved members and admins.
+- Text: "The owner chooses the admins. You become a member, and only the new owner can change this back." Button: "Pick a member", then "Make Mira the owner". Toast: "Mira owns Pass The Story now."
+- The club desk disappears at once for the old owner.
+
+### Club code
+- The code, large, then "Anyone with this code can ask to join. An admin still approves each person."
+- Dock: Share code, which opens the phone's share sheet, and Make a new code.
+- **Make a new code?** "The old code stops working at once. People already waiting stay at the door." with Make a new code and Keep this one. Toast: "New code ready. The old one no longer works."
 
 ### Admins
 ```
@@ -69,7 +81,7 @@ Text: "Paused members cannot browse or borrow. Their open loans stay open." Toas
 | Tab | Shows | Tapping a row |
 |---|---|---|
 | Loans | Every active loan, most overdue first: title, "Sam to Omar", due pill | Close the loan |
-| PTS books | Every club book: title, "Kept by Leo", Available, On loan or Moving to Mira. + adds a club book | Change keeper |
+| PTS books (the club's short name) | Every club book: title, "Kept by Leo", Available, On loan or Moving to Mira. + adds a club book | Change keeper |
 | Offers 1 | "Sam offers *Matilda*", "To give to the club for good." with Accept and Decline | |
 
 **Close a loan:** "Sam lent it to Omar. 4 days late." A required reason: "Only use this when the lender cannot confirm. Both people see that an admin closed it." Error: "Say why you are closing it." Toast: "Loan closed. Both people get a notification." The checkout card shows CLOSED.
@@ -135,7 +147,8 @@ The stepper announces the new number. Member pickers are radio groups. A free sl
 
 - [ ] The server refuses every action here from a member, and every slot action from an admin.
 - [ ] A club never has more admins than slots, even when two are added at the same moment.
-- [ ] Moving a slot changes both people or neither.
+- [ ] Moving a slot changes both people or neither. So does making someone the owner.
+- [ ] A member never sees the club code in the app.
 - [ ] An admin cannot pause another admin or the owner.
 - [ ] Closing a loan or completing a keeper change needs a reason, which is stored.
 - [ ] An offer or keeper change cannot start or finish while the book has an open loan.
@@ -146,7 +159,6 @@ The stepper announces the new number. Member pickers are radio groups. A free sl
 ## 10. Open questions
 
 - D4 expects up to 200 members in the first year, but a free club holds 30 and a subscribed one 100. Pass The Story will pass 30 before the subscription exists. Should its own limits be raised by hand?
-- How does ownership pass to someone else? Version 1 can do it by hand in the database.
 - How many admin slots does a subscription give at most?
 - What does "Your own look" let a club change?
 

@@ -14,8 +14,8 @@ Every notification appears in the in-app list and is also sent as a push notific
 | Type | To | Switch | Icon | Opens |
 |---|---|---|---|---|
 | `join_asked` | Admins | Account | `ask` | Explore |
-| `join_approved`, `join_rejected` | The person | Account | `ok` | Explore, or their status screen |
-| `admin_given`, `admin_removed` | The person | Account | `ok` | Profile |
+| `join_approved`, `join_rejected` | The person | Account | `ok` | The welcome screen the first time, then Explore. Otherwise their status screen |
+| `admin_given`, `admin_removed`, `owner_given` | The person | Account | `ok` | Profile |
 | `request_new`, `request_reminder` | Lender | Requests | `ask` | Book |
 | `request_accepted`, `request_declined`, `request_closed`, `request_expired` | Requester | Requests | `ok`, `ask` | Book |
 | `handover_to_confirm`, `handover_reminder` | Borrower | Requests | `ask` | Book |
@@ -76,7 +76,7 @@ function changes data ─► private.notify() ─► row in notifications
 
 Hourly rather than daily lets each club use its own time zone, and closes requests close to their real expiry. Functions also check `expires_at`, so nobody can act on an expired request in between.
 
-The PTS team can adjust the reminder days before launch.
+Adam can adjust the reminder days before launch.
 
 ## Acceptance criteria
 

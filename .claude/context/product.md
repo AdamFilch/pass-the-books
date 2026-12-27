@@ -4,7 +4,7 @@ Decision numbers (D1, D2 and so on) refer to [decisions.md](decisions.md).
 
 ## Problem
 
-Pass The Story (PTS) runs a community bookshelf. Members borrow a book, read it for a fixed period and return it. The team stores every book itself, which causes two problems:
+Book clubs run community bookshelves. Pass The Story (PTS) is the first club to use the app. Members borrow a book, read it for a fixed period and return it. The PTS team stores every book itself, which causes two problems:
 
 - Storage does not scale. Thousands of books would need a dedicated space.
 - Tracking does not scale. It is hard to know which books exist, who has them and when they are due back.
@@ -15,17 +15,18 @@ Pass The Books is an app for Android and iPhone where books stay with the people
 
 ## Audience
 
-Members of the PTS community, with fewer than 200 expected in the first year (D4). The app is in English (D30).
+Members of any book club. The PTS community comes first, with fewer than 200 people expected in the first year (D4). The app is in English (D30).
 
 ## Roles
 
 | Role | Who | What they can do |
 |---|---|---|
-| Pending | Has signed up, not yet approved | Sees only a waiting screen and their own profile |
+| No club | Signed in, in no club | Enters a club code, or starts a club |
+| Pending | Has asked to join a club, not yet approved | Sees only a waiting screen and their own profile, or enters another code |
 | Member | Approved by an admin | Browse, list, request, borrow, lend, review, offer donations |
 | Keeper | A member who stores a club-owned book | Acts as the lender for that book |
-| Admin | PTS team, up to 3 in a free club | Everything a member can do, plus approve and pause members, manage club books, keepers and donations, close stuck loans, set the borrow limit and post the club notice |
-| Owner | One person per club | Everything an admin can do, plus give and take admin slots |
+| Admin | The club's team, up to 3 in a free club | Everything a member can do, plus share the club code, approve and pause members, manage club books, keepers and donations, close stuck loans, set the borrow limit and post the club notice |
+| Owner | One person per club | Everything an admin can do, plus give and take admin slots and make someone else the owner |
 
 "Lender" means the owner of a member-owned book, or the keeper of a club-owned book.
 
@@ -38,7 +39,7 @@ Members of the PTS community, with fewer than 200 expected in the first year (D4
 
 ## Version 1 scope
 
-1. Sign-up, admin approval, profile, account deletion
+1. Sign-up, joining a club by code, admin approval, starting a club, leaving a club, profile, account deletion
 2. Add, edit and remove a book
 3. Browse, search and filter
 4. WhatsApp connection requests
@@ -68,7 +69,8 @@ Each feature is described in its own file, listed in [features.md](features.md).
 - Public App Store and Google Play listings (D31)
 - Groups
 - The club subscription and store payments (D55)
-- Creating or choosing a club. There is one club, but the database is ready for more (D57)
+- Being in several clubs at once, and a list or search of clubs (D61, D62)
+- Giving a book to another member. A member can only donate it to the club
 - Book photos, book condition and profile photos (D59, D60)
 
 ## Roadmap
@@ -76,7 +78,7 @@ Each feature is described in its own file, listed in [features.md](features.md).
 | Version | Focus |
 |---|---|
 | 1 | Book lending, simple meetups and a club notice |
-| 2 | Club subscription, and more than one club |
+| 2 | Club subscription |
 | 3 | Groups with their own members and outings, so the PTS team does not have to plan every outing |
 
 ## Proposed success measures

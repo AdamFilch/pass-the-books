@@ -1,6 +1,6 @@
 # Profile and members
 
-**Mockup:** [Pass The Books redesign](https://claude.ai/artifact/XuStsoHCG2m1s5XxRh3KfT), group "Profile" (7 frames)
+**Mockup:** [Pass The Books redesign](https://claude.ai/artifact/XuStsoHCG2m1s5XxRh3KfT), group "Profile" (10 frames)
 **Behaviour:** [accounts](../../context/features/accounts.md), [notifications](../../context/features/notifications.md). **Shared parts:** [design.md](../../context/design.md)
 
 ## 1. Problem and goal
@@ -18,6 +18,7 @@ Profile ─┬─► Edit profile
          ├─► Notification settings
          ├─► Club desk (admins and owner) ─► club-desk.md
          ├─► Sign out ─► Sign in
+         ├─► Leave club ─► blocked list | confirm ─► Find your club
          └─► Delete account ─► blocked list | confirm ─► Sign in
 Book page, meetup or member list ─► Another member ─► their books
 ```
@@ -40,7 +41,9 @@ Book page, meetup or member list ─► Another member ─► their books
  Admins          2 of 3 slots ›
  Manage books                 ›
  Borrow limit         3 books ›
+ Club code               K7M4TQ ›
  Sign out                     ›
+ Leave club                         in danger
  Delete account                     in danger
 ```
 - The card shows one spine for each book the limit allows. A borrowed book takes a colour from its cover, and free spots are outlines.
@@ -65,11 +68,33 @@ Name (required, up to 60 characters), Username (same rules as joining) and Whats
 - Account and member approval notifications follow only the first switch.
 - If the phone blocks notifications, show a note above the list: "Notifications are off for this app in your phone settings." with Open settings. The mockup does not have this.
 
+### The blocked list
+Leave club and Delete account show the same list, and their button is disabled while anything is on it.
+
+- **Owner of a club with other members:** "You own this club. Someone else has to own it first." with the row Choose a new owner, which opens the sheet in [club-desk.md](club-desk.md).
+- **Books:** "A few books need to go home first." and one row for each. Tapping a row opens the book.
+
+| Book | Text |
+|---|---|
+| I borrowed it | Return it to Theo |
+| A handover to me | Confirm or refuse the handover from Mira |
+| I lent it | Get it back from Leo |
+| A handover from me | Finish or cancel the handover to Omar |
+| A club book I keep | Pass it to another keeper |
+| The same, and I am the only member | Remove it from the shelf |
+
+### Leave club
+- **Allowed:** "Your 7 books go with you. You can share them in your next club." Not shown without books. "You no longer see the books, members and meetups of Pass The Story. To come back, you need the code and an approval." and "Open requests and offers are withdrawn. Past loans and reviews stay here under your name."
+- Small text: "Want a book to stay here? Give it to the club first, and wait until an admin accepts."
+- **Last check:** "Leave Pass The Story?" / "You can ask to join again later." with Leave club and Stay. Toast: "You left Pass The Story."
+- **Only member:** the second text becomes "You are the only member, so Riverside Readers closes and its code stops working." The last check says "The club closes. This cannot be undone." Toast: "Riverside Readers is closed."
+
 ### Delete account
-- **Blocked:** "A few books need to go home first." and a list of books, each with "Return it to Theo", "Get it back from Leo" or "Pass it to another keeper". Delete account is disabled.
+- **Blocked:** the list above.
 - **Allowed:** "This removes your name, number and login for good." and "Your books leave the shelves. Past loans and reviews stay, shown as “Former member”."
 - **Last check:** "Delete your account?" / "This cannot be undone." with Delete for good and Keep my account.
-- **Owner:** blocked with "You own this club. Someone else has to own it first." The mockup does not have this.
+- Small text: the same hint about giving a book to the club.
+- **Only member:** adds "You are the only member, so Riverside Readers closes."
 
 ### Another member
 Their library card, then "On Mira's shelf" with a count and their books on shelves. Admins get an options button, described in [club-desk.md](club-desk.md). The WhatsApp number is never on this screen.
@@ -90,7 +115,8 @@ Library card: `primary`, corner 12, at least 206 high, name in serif 28, seconda
 | Empty name | "Enter your name." |
 | Invalid number | "Enter a full number with the country code." |
 | No books on a member's shelf | "Nothing to lend right now." |
-| Member left the club | "Former member" and no link |
+| Member left the club | Their name, and no link |
+| Member deleted their account | "Former member" and no link |
 | Limit up to 10 | Ten spines still fit on the card |
 
 ## 8. Accessibility
@@ -101,7 +127,8 @@ The library card is one element: "Nadia Rahman, member, 2 of 3 books out". Switc
 
 - [ ] Club desk is shown only to admins and the owner.
 - [ ] Turning a group off stops its push notifications, and the in-app list still gets them.
-- [ ] Deletion is blocked for each of the listed reasons and names the books.
+- [ ] Leaving and deletion are blocked for each of the listed reasons and name the books.
+- [ ] After leaving, the person is on Find your club, still signed in, and their books are off the old club's shelves.
 - [ ] After deletion the person is signed out, their books leave the shelves and their history reads "Former member".
 - [ ] No member screen shows a WhatsApp number to a member.
 - [ ] After signing out, the phone gets no more notifications for that account.

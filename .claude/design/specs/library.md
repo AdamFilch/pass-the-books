@@ -1,6 +1,6 @@
 # Library and adding a book
 
-**Mockup:** [Pass The Books redesign](https://claude.ai/artifact/XuStsoHCG2m1s5XxRh3KfT), groups "Library" (10 frames) and "Adding a book" (5 frames), plus Library loading, offline and large text
+**Mockup:** [Pass The Books redesign](https://claude.ai/artifact/XuStsoHCG2m1s5XxRh3KfT), groups "Library" (11 frames) and "Adding a book" (5 frames), plus Library loading, offline and large text
 **Behaviour:** [books](../../context/features/books.md), [browse](../../context/features/browse.md). **Shared parts:** [design.md](../../context/design.md)
 
 ## 1. Problem and goal
@@ -71,11 +71,13 @@ Library ─┬─► search ─► pick another member's book ─► it glows on
 ### Mine
 Two tabs, "Borrowed 2" and "My books 8", each with shelves of three. The plus button adds a book.
 
+Under My books, **Not on a shelf** lists books that came along from an earlier club and are not shared here: "Only you see these. Nobody in Riverside Readers can ask for them." Add to the shelf opens Bring your books, described in [joining.md](joining.md). The rows do not open. The section is hidden when there are none. "See all" in the Mine band also shows when these are the only books.
+
 ### Add a book
 
 | Step | Title | Content | Button |
 |---|---|---|---|
-| 1 of 3 | Tell me the book (or Add a PTS book) | Title, Author | Find covers |
+| 1 of 3 | Tell me the book (or Add a club book) | Title, Author | Find covers |
 | 2 of 3 | Pick the cover, or No cover found | Large preview on a shelf, up to four found covers, and plain bindings: one if covers were found, four if not | Use this cover |
 | 3 of 3 | Its card is ready | Small cover beside the new checkout card, then Genre, Language and Loan period in days. Club books also ask for a Keeper | Put it on the shelf |
 
