@@ -14,7 +14,7 @@ test('a read that cannot reach the server is tried twice in all', async () => {
   jest.useFakeTimers();
   process.env.EXPO_PUBLIC_SUPABASE_URL = 'http://127.0.0.1:1';
   process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY = 'test';
-  const request = jest.spyOn(global, 'fetch').mockRejectedValue(new TypeError('Network request failed'));
+  const request = jest.spyOn(globalThis, 'fetch').mockRejectedValue(new TypeError('Network request failed'));
   const { supabase } = jest.requireActual<typeof import('@/lib/supabase')>('@/lib/supabase');
   await supabase.auth.stopAutoRefresh();
 
