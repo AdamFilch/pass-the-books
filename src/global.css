@@ -6,68 +6,128 @@
 @theme {
   --text-2xs: 0.625rem;
   --text-2xs--line-height: 1.4;
+
+  --font-title: ui-serif;
+
+  --color-canvas: #F9F8F6;
+  --color-surface: #FFFFFF;
+  --color-ink: #1C1C1E;
+  --color-sub: #636366;
+  --color-line: #E5E5EA;
+  --color-primary: #1F4E3D;
+  --color-primary-pressed: #163A2D;
+  --color-tint: #E6EFEA;
+  --color-accent: #C86B4A;
+  --color-rust: #A4502F;
+  --color-sand: #DFD5C5;
+  --color-sand-dark: #C9BCAA;
+  --color-danger: #B71C1C;
+  --color-warm: #F0C04A;
+  --color-pencil: #6E6E73;
+  --color-disabled: #EFEDE8;
+  --color-track: #ECE9E2;
+  --color-icon-muted: #8E8E93;
+
+  --color-available: #E8F5E9;
+  --color-available-foreground: #1B5E20;
+  --color-loan: #FFF3E0;
+  --color-loan-foreground: #8D4E00;
+  --color-late: #FFEBEE;
+  --color-late-foreground: #B71C1C;
+  --color-club: var(--color-tint);
+  --color-club-foreground: var(--color-primary);
+
+  --color-cloth-0: #1F4E3D;
+  --color-cloth-1: #8A4A33;
+  --color-cloth-2: #34526A;
+  --color-cloth-3: #5B4A7A;
+
+  --color-background: var(--color-canvas);
+  --color-foreground: var(--color-ink);
+  --color-card: var(--color-surface);
+  --color-popover: var(--color-surface);
+  --color-popover-foreground: var(--color-ink);
+  --color-primary-foreground: var(--color-surface);
+  --color-secondary: var(--color-tint);
+  --color-secondary-foreground: var(--color-primary);
+  --color-muted: var(--color-track);
+  --color-muted-foreground: var(--color-sub);
+  --color-accent-foreground: var(--color-ink);
+  --color-destructive: var(--color-danger);
+  --color-border: var(--color-line);
+  --color-input: var(--color-line);
+  --color-ring: var(--color-primary);
 }
 
-@layer theme {
-  :root {
-    --primary: 23 23 23;
-    --primary-foreground: 250 250 250;
-    --card: 255 255 255;
-    --secondary: 245 245 245;
-    --secondary-foreground: 23 23 23;
-    --background: 255 255 255;
-    --popover: 255 255 255;
-    --popover-foreground: 10 10 10;
-    --muted: 245 245 245;
-    --muted-foreground: 115 115 115;
-    --destructive: 231 0 11;
-    --foreground: 10 10 10;
-    --border: 229 229 229;
-    --input: 229 229 229;
-    --ring: 212 212 212;
-    --accent: 247 247 247;
-    --accent-foreground: 52 52 52;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --primary: 255 245 245;
-      --primary-foreground: 23 23 23;
-      --card: 23 23 23;
-      --secondary: 38 38 38;
-      --secondary-foreground: 250 250 250;
-      --background: 10 10 10;
-      --popover: 23 23 23;
-      --popover-foreground: 250 250 250;
-      --muted: 38 38 38;
-      --muted-foreground: 161 161 161;
-      --destructive: 255 100 103;
-      --foreground: 250 250 250;
-      --border: 46 46 46;
-      --input: 46 46 46;
-      --accent: 38 38 38;
-      --accent-foreground: 250 250 250;
-      --ring: 115 115 115;
-    }
-  }
+.type-h1 {
+  font-family: var(--font-title);
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: 700;
 }
 
-@theme inline {
-  --color-primary: rgb(var(--primary));
-  --color-primary-foreground: rgb(var(--primary-foreground));
-  --color-card: rgb(var(--card));
-  --color-secondary: rgb(var(--secondary));
-  --color-secondary-foreground: rgb(var(--secondary-foreground));
-  --color-background: rgb(var(--background));
-  --color-popover: rgb(var(--popover));
-  --color-popover-foreground: rgb(var(--popover-foreground));
-  --color-muted: rgb(var(--muted));
-  --color-muted-foreground: rgb(var(--muted-foreground));
-  --color-destructive: rgb(var(--destructive));
-  --color-foreground: rgb(var(--foreground));
-  --color-border: rgb(var(--border));
-  --color-input: rgb(var(--input));
-  --color-ring: rgb(var(--ring));
-  --color-accent: rgb(var(--accent));
-  --color-accent-foreground: rgb(var(--accent-foreground));
+.type-h2 {
+  font-family: var(--font-title);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+.type-h3 {
+  font-family: var(--font-title);
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.type-body {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+.type-button {
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.type-secondary {
+  font-size: 14px;
+  line-height: 19px;
+  font-weight: 400;
+}
+
+.type-shelf-title {
+  font-size: 13px;
+  line-height: 17px;
+  font-weight: 500;
+}
+
+.type-shelf-cue {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+}
+
+.type-pill {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+.type-card-name {
+  font-family: var(--font-title);
+  font-style: italic;
+  font-size: 18px;
+  line-height: 23px;
+  font-weight: 500;
+}
+
+.type-stamp {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
 }
