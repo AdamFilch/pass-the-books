@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(47);
+select plan(52);
 
 create function pg_temp.sign_in(p_username text) returns void language plpgsql as $$
 declare
@@ -88,6 +88,20 @@ select results_eq(
   'select whatsapp_number from public.member_contacts', array['+12025550102'],
   'member_contacts: an admin reads only their own number for now');
 
+select pg_temp.sign_in('olive');
+select results_eq('select short_name from public.clubs', array['MSR'], 'clubs: the owner reads only their club');
+select results_eq(
+  'select username from public.profiles order by 1',
+  array['arthur', 'mabel', 'olive', 'paula', 'penny', 'rex'],
+  'profiles: the owner also reads pending and rejected people, of their club only');
+select results_eq(
+  'select profile_id::text from public.memberships order by 1',
+  array(select '00000000-0000-4000-b000-00000000000' || n from generate_series(1, 6) n),
+  'memberships: the owner reads all of their club');
+select results_eq(
+  'select whatsapp_number from public.member_contacts', array['+12025550101'],
+  'member_contacts: the owner reads only their own number for now');
+
 create function pg_temp.shut_out(who text) returns setof text language plpgsql as $$
 begin
   perform pg_temp.sign_in(who);
@@ -123,6 +137,8 @@ select throws_ok($$select private.require_owner('00000000-0000-4000-c000-0000000
   'P0001', 'not_owner', 'require_owner refuses an admin');
 select pg_temp.sign_in('olive');
 reset role;
+select lives_ok($$select private.require_admin('00000000-0000-4000-c000-000000000001')$$,
+  'require_admin accepts the owner');
 select lives_ok($$select private.require_owner('00000000-0000-4000-c000-000000000001')$$,
   'require_owner accepts the owner');
 select is(private.club_today('00000000-0000-4000-c000-000000000001'),
