@@ -120,7 +120,7 @@ Rows carry ids, and names are looked up in `useMembers()`. This keeps the book l
 - TanStack Query, in memory only. Nothing is saved to disk apart from the login session. A cold start without a network shows the offline state the specs describe.
 - **One refresh rule:** after any function call, successful or refused, every active query is marked stale. Only the two to four on screen are fetched again. There is no table of which action affects which query to keep up to date.
 - Keys: `['me']`, `['packed']`, `['books', clubId]`, `['book', id]`, `['members', clubId]`, `['meetups', clubId]`, `['notice', clubId]`, `['notifications']`.
-- Data is fresh for 30 seconds. Queries retry once, actions never.
+- Data is fresh for 30 seconds. Queries retry once, actions never. The retries built into `supabase-js` are switched off, so a read is sent twice at most.
 - `AppState` tells the query client when the app returns to the front.
 - The session is stored with AsyncStorage. It is protected by the phone's app sandbox only.
 
@@ -147,7 +147,9 @@ Polling two screens covers people who turned notifications off. Realtime is not 
 
 Forms handle their own field codes (`username_taken`, `number_invalid`, `code_unknown`) under the field. Everything else goes through one handler on the query client.
 
-`detail` is a JSON object. `name` is the person the message is about, `by` is the person who acted and `limit` is the number, for example `{"name":"Omar","limit":3}`. A database function that raises one of these codes sends the keys in the last column. When a key a text needs is missing or malformed, the app shows a text without facts or the general message. Codes that open a screen return no text, only the code.
+`detail` is a JSON object. `name` is the person the message is about, `by` is the person who acted and `limit` is the number, for example `{"name":"Omar","limit":3}`. A database function that raises one of these codes sends the keys in the last column. When a key a text needs is missing or malformed, the app shows a text without facts or the general message. Codes that open a screen return no text, only the code. The exceptions are `club_full` and `library_full`, which return the title of their sheet.
+
+For `book_on_loan`, only a keeper change sends `club`. Every other function sends `by`, even for a club book.
 
 | Code | Text or screen | Keys in `detail` |
 |---|---|---|
