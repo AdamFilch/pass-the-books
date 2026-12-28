@@ -1,6 +1,6 @@
 # Accounts
 
-**Status:** Not built  
+**Status:** Partial  
 **Screens:** [joining](../../design/specs/joining.md), [profile](../../design/specs/profile.md)  
 **Tables:** `profiles`, `memberships`, `member_contacts`, `clubs`, `books` (packed books)  
 **Related:** [club desk](club-desk.md) (approving people), [status gate](../app.md#the-status-gate)

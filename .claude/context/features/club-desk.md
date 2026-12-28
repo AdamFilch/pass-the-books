@@ -1,6 +1,6 @@
 # Club desk
 
-**Status:** Not built  
+**Status:** Partial  
 **Screens:** [club desk](../../design/specs/club-desk.md), [explore](../../design/specs/explore.md) (At the door)  
 **Tables:** `memberships`, `clubs`, `books`, `loans`, `keeper_transfers`, `donations`, `reviews`  
 **Related:** [club books](club-books.md), [closing a loan](loans.md#functions), [removing a book](books.md#functions), [removing a review](reviews.md#functions), [meetups and notice](meetups.md)
