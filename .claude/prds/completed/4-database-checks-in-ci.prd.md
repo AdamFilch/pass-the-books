@@ -106,4 +106,4 @@ D, F and A numbers come from [decisions.md](/.claude/context/decisions.md). P nu
 | The `developer` agent may not edit CI workflows | High | Medium | Adam approves this edit first, or makes it. The pull request gets the `needs human` label in any case. |
 
 ---
-*Status: READY — ticket [4]*
+*Status: COMPLETED — PR #14*
