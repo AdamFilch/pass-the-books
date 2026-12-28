@@ -110,15 +110,15 @@ Every column, check and index is in [data-model.md](/.claude/context/data-model.
 
 ## Acceptance Criteria
 
-- [ ] AC1: A second `pending`, `approved` or `paused` membership for one person is refused by the database, and so is a second owner in one club.
-- [ ] AC2: An owner whose status is not `approved` is refused.
-- [ ] AC3: A member of club A reads no row of club B from any of the four tables.
-- [ ] AC4: Pending, rejected and paused people read only their own profile and contact row, and no club.
-- [ ] AC5: A member cannot select `clubs.join_code`, or any profile column besides `id`, `username`, `name` and `deleted_at`.
-- [ ] AC6: `authenticated` and `anon` have no insert, update or delete permission on any table in `public`.
+- [x] AC1: A second `pending`, `approved` or `paused` membership for one person is refused by the database, and so is a second owner in one club.
+- [x] AC2: An owner whose status is not `approved` is refused.
+- [x] AC3: A member of club A reads no row of club B from any of the four tables.
+- [x] AC4: Pending, rejected and paused people read only their own profile and contact row, and no club.
+- [x] AC5: A member cannot select `clubs.join_code`, or any profile column besides `id`, `username`, `name` and `deleted_at`.
+- [x] AC6: `authenticated` and `anon` have no insert, update or delete permission on any table in `public`.
 - [ ] AC7: The `api-security` job runs on the pull request and passes.
-- [ ] AC8: `supabase db reset`, `supabase test db` and `supabase db lint` succeed, and `src/lib/database.types.ts` matches the migrations.
-- [ ] AC9: `npm run lint`, `npm run typecheck` and `npm test` pass.
+- [x] AC8: `supabase db reset`, `supabase test db` and `supabase db lint` succeed, and `src/lib/database.types.ts` matches the migrations.
+- [x] AC9: `npm run lint`, `npm run typecheck` and `npm test` pass.
 
 ## Required Changes
 
