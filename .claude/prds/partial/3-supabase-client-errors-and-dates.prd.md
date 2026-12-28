@@ -100,12 +100,12 @@ action called
 
 ## Acceptance Criteria
 
-- [ ] AC1: Every code in the Refused actions table returns its text, with names and numbers filled in from `detail`.
-- [ ] AC2: No network returns the offline text, and an unknown code returns the general text.
-- [ ] AC3: "Today" is right for a club whose date differs from the phone's, in both directions.
-- [ ] AC4: Dates print as "30 Dec", "30 December" and "Wednesday 30 December", and times as "3:00 pm".
-- [ ] AC5: After an action, only queries on screen are fetched again.
-- [ ] AC6: The app starts with the two variables from `.env.example` set to the local project, and no key is committed.
+- [x] AC1: Every code in the Refused actions table returns its text, with names and numbers filled in from `detail`.
+- [x] AC2: No network returns the offline text, and an unknown code returns the general text.
+- [x] AC3: "Today" is right for a club whose date differs from the phone's, in both directions.
+- [x] AC4: Dates print as "30 Dec", "30 December" and "Wednesday 30 December", and times as "3:00 pm".
+- [x] AC5: After an action, only queries on screen are fetched again.
+- [x] AC6: The app starts with the two variables from `.env.example` set to the local project, and no key is committed.
 - [ ] AC7: `npm run lint`, `npm run typecheck`, `npm test` and `npm run build:check` pass, and the change is checked on an iPhone simulator and an Android emulator against the local database with its seed data.
 
 ## Required Changes
@@ -122,4 +122,18 @@ action called
 - [ ] Whether Hermes supports the `timeZone` option of `Intl.DateTimeFormat` on both platforms. TBD — needs validation via a test on both platforms. If it does not, choose a replacement before [19] shows due dates.
 
 ---
-*Status: READY — ticket [3]*
+*Status: PARTIAL — PR #PRNUM*
+
+## Implementation Status
+| AC | Status | Evidence / notes |
+|---|---|---|
+| AC1 | ✅ done | `errors-test.ts` covers every code in the table |
+| AC2 | ✅ done | `errors-test.ts`; on the iPhone simulator an unreachable server gave the offline text and a refused read gave the general text |
+| AC3 | ✅ done | `dates-test.ts` with the phone ahead of and behind the club; the same results in the running iPhone app |
+| AC4 | ✅ done | `dates-test.ts` and Hermes output on the iPhone simulator |
+| AC5 | ✅ done | `query-client-test.ts`, and a run in the iPhone app |
+| AC6 | ✅ done | Started against the local project with a git-ignored `.env`; no key in the diff |
+| AC7 | ⚠️ unverified | The four commands pass and the iPhone simulator was checked. No Android emulator: there is no Android SDK on this Mac |
+
+### Needs attention
+- Check the app and every `lib/dates.ts` function on an Android emulator, including the `timeZone` option under Hermes.
