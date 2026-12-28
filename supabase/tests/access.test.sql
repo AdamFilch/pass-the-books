@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(46);
+select plan(47);
 
 create function pg_temp.sign_in(p_username text) returns void language plpgsql as $$
 declare
@@ -40,6 +40,10 @@ select throws_ok(
 select throws_ok(
   $$update public.memberships set status = 'pending' where profile_id = '00000000-0000-4000-b000-000000000001'$$,
   '23514', null, 'an owner cannot be pending');
+select throws_ok(
+  $$update public.memberships set decided_by = '00000000-0000-4000-b000-000000000007'
+     where profile_id = '00000000-0000-4000-b000-000000000004'$$,
+  '23503', null, 'a decider from another club is refused');
 
 select pg_temp.sign_in('mabel');
 select results_eq('select short_name from public.clubs', array['MSR'], 'clubs: a member reads only their club');

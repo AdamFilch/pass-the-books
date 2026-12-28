@@ -70,16 +70,16 @@ isOneToOne: true
                   }
                   Relationships: [
                     {
+      foreignKeyName: "memberships_club_id_decided_by_fkey"
+      columns: ["club_id","decided_by"]
+isOneToOne: false
+      referencedRelation: "memberships"
+      referencedColumns: ["club_id","profile_id"]
+    },{
       foreignKeyName: "memberships_club_id_fkey"
       columns: ["club_id"]
 isOneToOne: false
       referencedRelation: "clubs"
-      referencedColumns: ["id"]
-    },{
-      foreignKeyName: "memberships_decided_by_fkey"
-      columns: ["decided_by"]
-isOneToOne: false
-      referencedRelation: "profiles"
       referencedColumns: ["id"]
     },{
       foreignKeyName: "memberships_profile_id_fkey"

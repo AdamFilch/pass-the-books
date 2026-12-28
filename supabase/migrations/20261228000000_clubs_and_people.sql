@@ -49,8 +49,9 @@ create table public.memberships (
   status public.membership_status not null default 'pending',
   asked_at timestamptz not null default now(),
   joined_at timestamptz,
-  decided_by uuid references public.profiles (id),
+  decided_by uuid,
   primary key (club_id, profile_id),
+  foreign key (club_id, decided_by) references public.memberships (club_id, profile_id),
   constraint owner_is_approved check (role <> 'owner' or status = 'approved')
 );
 
