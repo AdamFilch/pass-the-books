@@ -17,6 +17,7 @@ src/app/
   status                   waiting, not approved, paused
   welcome                  approved, first time
   edit-profile             approved, or pending from the waiting screen
+  leave-club               approved or paused
   (app)/
     _layout.tsx            stack over the tabs, notification taps
     (tabs)/_layout.tsx     custom floating TabBar
@@ -27,7 +28,7 @@ src/app/
     mine  book-form  book/[id]
     meetup/[id]  meetup-form
     member/[id]
-    notification-settings  leave-club  delete-account
+    notification-settings  delete-account
     bring-books
     club/_layout.tsx       admins and owner only
     club/members  club/admins  club/books  club/borrow-limit  club/code

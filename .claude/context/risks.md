@@ -71,6 +71,8 @@ The middle column is what will be built if nobody answers. Every one of them can
 | What happens to a paused member's books? | They stay listed, and requests are refused | Hide them with one filter |
 | "Not yet" on a handover: cancel, or keep it open? | Cancels. The request stays accepted for seven more days | The button does nothing on the server |
 | "Not yet" on a return: is the borrower told? | No | One notification type |
+| Where does a lender answer a request for more time? The `extension_asked` notification opens the book page, which has no Approve or Decline in the design | Only on the card in Needs you | Two buttons on the book page, or the notification opens Needs you |
+| How does a paused person see which books block leaving? They cannot read books, so the app has no list to show beforehand | They tap Leave club, and the refusal names the books | One function that returns the list |
 | A WhatsApp button during a loan? | Access already allows it. Not drawn | A button |
 | Do meetups need a guest limit? | None | One column, and a lock in `set_going` |
 | Do meetups use the club's time zone? | Yes | |
