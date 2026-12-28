@@ -122,7 +122,7 @@ action called
 - [ ] Whether Hermes supports the `timeZone` option of `Intl.DateTimeFormat` on both platforms. TBD — needs validation via a test on both platforms. If it does not, choose a replacement before [19] shows due dates.
 
 ---
-*Status: PARTIAL — PR #PRNUM*
+*Status: PARTIAL — PR #13*
 
 ## Implementation Status
 | AC | Status | Evidence / notes |
