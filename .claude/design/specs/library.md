@@ -109,7 +109,7 @@ Reuse `RootHeader`, `IconButton`, `Shelf`, `ShelfSpot`, `Cover`, `BookRow`, `Fie
 
 - Shelf: three equal columns, 14 between them, 22 between rows. The plank is 11 high and reaches both screen edges. Covers stand on it at slightly different heights, between 1:1.44 and 1:1.56.
 - Mine: covers 104 wide on `tint`.
-- Shelf letter: 34 square, `accent`, white serif 20 bold.
+- Shelf letter: 34 square, `terracotta`, white serif 20 bold.
 - Real covers keep their own proportions, cropped to fit that range.
 
 ## 7. States

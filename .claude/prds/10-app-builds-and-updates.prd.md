@@ -85,6 +85,7 @@ D, F and A numbers come from [decisions.md](/.claude/context/decisions.md). P nu
 - [ ] AC3: A build with changed native code does not receive updates made for the old one.
 - [ ] AC4: No credential, key or `.env` file is committed.
 - [ ] AC5: `npm run lint`, `npm run typecheck`, `npm test` and `npm run build:check` pass, and the change is checked on an iPhone simulator and an Android emulator.
+- [ ] AC6: The Android checks left from [2] pass on a real build, not Expo Go: serif titles render in Source Serif 4, the app looks the same in light and dark, and nothing is cut off at 2 times text size.
 
 ## Required Changes
 

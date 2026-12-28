@@ -84,7 +84,7 @@ Rows are checked from the top. "Me" is the signed-in person.
  ┌───────────── ○ ─────────────┐
  │ Circe               No. 11  │
  │ Madeline Miller             │
- │ ═══════════════════════════ │  double rule in accent
+ │ ═══════════════════════════ │  double rule in terracotta
  │ Reader        Out     Back  │
  │ Ana         [3 OCT] [17 OCT]│
  │ Theo        [2 NOV] [14 NOV]│
@@ -147,7 +147,7 @@ Reuse `Cover`, `Pill`, `Note`, `ListRow`, `Avatar`, `Dock`, `Sheet`, `Field`, `S
 ## 6. Visual details
 
 - Cover on the stage: 176 wide on `tint`. The card behind it is 140 wide, tilted 2.5 degrees.
-- Checkout card: white, `sand-dark` border, corner 12, double rule in `accent`.
+- Checkout card: white, `sand-dark` border, corner 12, double rule in `terracotta`.
 - Two dock buttons sit side by side. At large text they stack.
 - A lost book's cover is grey.
 
