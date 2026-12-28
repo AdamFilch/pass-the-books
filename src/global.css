@@ -17,7 +17,7 @@
   --color-primary: #1F4E3D;
   --color-primary-pressed: #163A2D;
   --color-tint: #E6EFEA;
-  --color-accent: #C86B4A;
+  --color-terracotta: #C86B4A;
   --color-rust: #A4502F;
   --color-sand: #DFD5C5;
   --color-sand-dark: #C9BCAA;
@@ -52,6 +52,7 @@
   --color-secondary-foreground: var(--color-primary);
   --color-muted: var(--color-track);
   --color-muted-foreground: var(--color-sub);
+  --color-accent: var(--color-track);
   --color-accent-foreground: var(--color-ink);
   --color-destructive: var(--color-danger);
   --color-border: var(--color-line);
