@@ -14,4 +14,5 @@ if (!url || !key) {
 
 export const supabase = createClient<Database>(url, key, {
   auth: { storage: AsyncStorage, detectSessionInUrl: false },
+  db: { retry: false },
 });
