@@ -116,7 +116,7 @@ Every column, check and index is in [data-model.md](/.claude/context/data-model.
 - [x] AC4: Pending, rejected and paused people read only their own profile and contact row, and no club.
 - [x] AC5: A member cannot select `clubs.join_code`, or any profile column besides `id`, `username`, `name` and `deleted_at`.
 - [x] AC6: `authenticated` and `anon` have no insert, update or delete permission on any table in `public`.
-- [ ] AC7: The `api-security` job runs on the pull request and passes.
+- [x] AC7: The `api-security` job runs on the pull request and passes.
 - [x] AC8: `supabase db reset`, `supabase test db` and `supabase db lint` succeed, and `src/lib/database.types.ts` matches the migrations.
 - [x] AC9: `npm run lint`, `npm run typecheck` and `npm test` pass.
 
@@ -137,4 +137,4 @@ Every column, check and index is in [data-model.md](/.claude/context/data-model.
 | The seed looks like real people's data | Low | High | Use only the reserved names, addresses and numbers. |
 
 ---
-*Status: READY — ticket [1]*
+*Status: COMPLETED — PR #10*
