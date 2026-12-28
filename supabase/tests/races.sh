@@ -2,7 +2,7 @@
 set -euo pipefail
 
 export PGCONNECT_TIMEOUT=10
-export PGOPTIONS='-c client_min_messages=warning'
+export PGOPTIONS='-c client_min_messages=warning -c statement_timeout=30s'
 db=postgresql://postgres:postgres@127.0.0.1:55322/postgres
 cases="${1:-$(dirname "$0")/races}"
 tmp=$(mktemp -d)
@@ -28,8 +28,10 @@ session() {
 }
 
 race() {
-  local dir="$1" a=0 b=0 pid_a pid_b loser=a
-  [ -s "$dir/expect" ] || { echo "missing expected error: $dir/expect"; return 1; }
+  local dir="$1" a=0 b=0 pid_a pid_b loser=a s
+  for s in a b; do
+    grep -qs '[^[:space:]]' "$dir/$s.expect" || { echo "missing expected error: $dir/$s.expect"; return 1; }
+  done
   sql -c 'drop sequence if exists public.race_barrier' -c 'create sequence public.race_barrier' || return 1
   session "$dir/a.psql" "$tmp/a.err" &
   pid_a=$!
@@ -48,7 +50,7 @@ race() {
     return 1
   fi
   if ((a == 0)); then loser=b; fi
-  if [[ "$(grep 'ERROR:' "$tmp/$loser.err")" != *"$(<"$dir/expect")"* ]]; then
+  if [[ "$(sed -n 's/^.*ERROR: *//p' "$tmp/$loser.err")" != *"$(<"$dir/$loser.expect")"* ]]; then
     echo "session $loser failed with an unexpected error"
     cat "$tmp/$loser.err"
     return 1
@@ -61,13 +63,14 @@ for dir in "$cases"/*/; do
   [ -d "$dir" ] || continue
   dir=${dir%/}
   found=1
-  if sql -1 -f "$dir/setup.psql" >/dev/null && race "$dir"; then
-    echo "ok ${dir##*/}"
-  else
-    echo "not ok ${dir##*/}"
-    status=1
+  result=ok
+  if ! { sql -1 -f "$dir/setup.psql" >/dev/null && race "$dir"; }; then result='not ok'; fi
+  if ! sql -1 -f "$dir/cleanup.psql" >/dev/null; then
+    echo "cleanup failed: ${dir##*/}"
+    result='not ok'
   fi
-  sql -1 -f "$dir/cleanup.psql" >/dev/null || status=1
+  echo "$result ${dir##*/}"
+  if [ "$result" != ok ]; then status=1; fi
 done
 
 if ((!found)); then
