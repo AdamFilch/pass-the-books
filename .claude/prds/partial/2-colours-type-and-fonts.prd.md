@@ -104,7 +104,7 @@ D, F and A numbers come from [decisions.md](/.claude/context/decisions.md). P nu
 - [ ] Whether `ui-serif` or another name selects New York in React Native. TBD — needs validation via a test on an iPhone simulator.
 
 ---
-*Status: PARTIAL — PR #PRNUM*
+*Status: PARTIAL — PR #12*
 
 ## Implementation Status
 | AC | Status | Evidence / notes |
