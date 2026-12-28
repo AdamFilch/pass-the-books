@@ -113,7 +113,7 @@ D, F and A numbers come from [decisions.md](/.claude/context/decisions.md). P nu
 ## Implementation Status
 | AC | Status | Evidence / notes |
 |---|---|---|
-| AC1 | ✅ done | 30 values in the Colour section of design.md compared with `src/global.css`, no mismatches. All colour names render on the iPhone simulator |
+| AC1 | ✅ done | 30 values in the Colour section of design.md compared with `src/global.css`, no mismatches. All colour names rendered on the iPhone simulator before the `accent` rename, which was then checked in the compiled CSS |
 | AC2 | ⚠️ unverified | iPhone: `ui-serif` renders New York. Android: the generated project registers Source Serif 4 as `ui-serif`, but it was not run |
 | AC3 | ⚠️ unverified | iPhone: light and dark screenshots differ only in the status bar clock. Android not run |
 | AC4 | ⚠️ unverified | iPhone: nothing cut off at 2.14 times or at the largest size. Android not run |
