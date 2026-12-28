@@ -72,6 +72,7 @@ D, F and A numbers come from [decisions.md](/.claude/context/decisions.md). P nu
 | A3 | Architecture | The app has **no write permission on any table** | One rule to test, one error path, and no way around a check | Claude — straightforward |
 | P1 | `member_contacts` read rule | Only the person themselves for now | The other cases need tables that [5] creates | Claude — straightforward |
 | P2 | Seed logins | Invented names, `example.com` addresses, `+1 202 555 01xx` numbers and one throwaway local password | The repository is public, and the developer and verifier need accounts to sign in with | Claude — straightforward |
+| P3 | Own membership row when pending, rejected or paused | Readable | Follows [backend.md](/.claude/context/backend.md#read-rules-for-every-table), and exposes only their own row | User |
 
 ## Overview
 
@@ -113,7 +114,7 @@ Every column, check and index is in [data-model.md](/.claude/context/data-model.
 - [x] AC1: A second `pending`, `approved` or `paused` membership for one person is refused by the database, and so is a second owner in one club.
 - [x] AC2: An owner whose status is not `approved` is refused.
 - [x] AC3: A member of club A reads no row of club B from any of the four tables.
-- [x] AC4: Pending, rejected and paused people read only their own profile and contact row, and no club.
+- [x] AC4: Pending, rejected and paused people read only their own profile, contact and membership rows, and no club.
 - [x] AC5: A member cannot select `clubs.join_code`, or any profile column besides `id`, `username`, `name` and `deleted_at`.
 - [x] AC6: `authenticated` and `anon` have no insert, update or delete permission on any table in `public`.
 - [x] AC7: The `api-security` job runs on the pull request and passes.
