@@ -21,6 +21,9 @@ export const queryClient: QueryClient = new QueryClient({
   },
   mutationCache: new MutationCache({
     onError: (error) => report(toFailure(error)),
-    onSettled: () => queryClient.invalidateQueries(),
+    onSettled: async () => {
+      await queryClient.cancelQueries();
+      await queryClient.invalidateQueries();
+    },
   }),
 });

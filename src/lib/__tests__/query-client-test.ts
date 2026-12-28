@@ -27,6 +27,34 @@ test.each([
   unsubscribe();
 });
 
+test.each([
+  ['successful', () => Promise.resolve('done')],
+  ['refused', () => Promise.reject({ code: 'P0001', message: 'book_gone' })],
+])('a first load that overlaps a %s action is fetched again', async (_, action) => {
+  let server = 'old';
+  const answers: (() => void)[] = [];
+  const read = () => {
+    const seen = server;
+    return new Promise<string>((resolve) => answers.push(() => resolve(seen)));
+  };
+  const onScreen = new QueryObserver(queryClient, { queryKey: ['on'], queryFn: read });
+  const offScreen = jest.fn(read);
+  const unsubscribe = onScreen.subscribe(() => {});
+  const left = queryClient.prefetchQuery({ queryKey: ['off'], queryFn: offScreen });
+
+  server = 'new';
+  const acting = act(action).catch(() => {});
+  await new Promise((resolve) => setTimeout(resolve));
+  answers.forEach((answer) => answer());
+  await acting;
+  await left;
+
+  expect(onScreen.getCurrentResult()).toMatchObject({ data: 'new', status: 'success', fetchStatus: 'idle' });
+  expect(offScreen).toHaveBeenCalledTimes(1);
+  expect(queryClient.getQueryData(['off'])).toBeUndefined();
+  unsubscribe();
+});
+
 test('a refused action reaches the handler once and is not retried', async () => {
   const handler = jest.fn();
   const action = jest.fn(() => Promise.reject({ code: 'P0001', message: 'book_gone' }));
