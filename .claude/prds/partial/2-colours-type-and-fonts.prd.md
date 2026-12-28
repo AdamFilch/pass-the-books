@@ -83,11 +83,11 @@ D, F and A numbers come from [decisions.md](/.claude/context/decisions.md). P nu
 
 ## Acceptance Criteria
 
-- [ ] AC1: Every token in the Colour tables exists in code under the same name and value.
+- [x] AC1: Every token in the Colour tables exists in code under the same name and value.
 - [ ] AC2: A serif title renders in New York on iPhone and Source Serif 4 on Android.
 - [ ] AC3: The app looks the same with the phone set to light and to dark.
 - [ ] AC4: Text grows with the phone's text size, and the placeholder screen is not cut off at 2 times.
-- [ ] AC5: The font's licence file is in the repository.
+- [x] AC5: The font's licence file is in the repository.
 - [ ] AC6: `npm run lint`, `npm run typecheck`, `npm test` and `npm run build:check` pass, and the change is checked on an iPhone simulator and an Android emulator.
 
 ## Required Changes
@@ -104,4 +104,19 @@ D, F and A numbers come from [decisions.md](/.claude/context/decisions.md). P nu
 - [ ] Whether `ui-serif` or another name selects New York in React Native. TBD — needs validation via a test on an iPhone simulator.
 
 ---
-*Status: READY — ticket [2]*
+*Status: PARTIAL — PR #PRNUM*
+
+## Implementation Status
+| AC | Status | Evidence / notes |
+|---|---|---|
+| AC1 | ✅ done | 33 values in the Colour section of design.md compared with `src/global.css`, no mismatches. All colour names render on the iPhone simulator |
+| AC2 | ⚠️ unverified | iPhone: `ui-serif` renders New York. Android: the generated project registers Source Serif 4 as `ui-serif`, but it was not run |
+| AC3 | ⚠️ unverified | iPhone: light and dark screenshots differ only in the status bar clock. Android not run |
+| AC4 | ⚠️ unverified | iPhone: nothing cut off at 2.14 times or at the largest size. Android not run |
+| AC5 | ✅ done | `assets/fonts/OFL.txt` |
+| AC6 | ⚠️ unverified | The four commands pass and the change was checked on an iPhone simulator. No Android SDK or Java on this machine, so no emulator check |
+
+Open question answered: `ui-serif` selects New York. The name `New York` falls back to the system sans.
+
+### Needs attention
+- On an Android emulator, with a development build (`npx expo run:android`, not Expo Go), check that the title is in Source Serif 4, that it looks the same in light and dark, and that nothing is cut off at 2 times text size.
