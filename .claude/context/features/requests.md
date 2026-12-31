@@ -1,6 +1,6 @@
 # WhatsApp connection requests
 
-**Status:** Not built  
+**Status:** Partial  
 **Screens:** [book page](../../design/specs/book.md)  
 **Tables:** `contact_requests`, `member_contacts`, `book_alerts`  
 **Related:** [loans](loans.md), [who can see a number](../backend.md#who-can-see-a-whatsapp-number), [request states](../data-model.md#request-states)

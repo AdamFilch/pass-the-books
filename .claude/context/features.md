@@ -5,12 +5,12 @@ The index of version 1 features. Open only the files your ticket touches. "Lende
 | Feature | Status | Covers | Screens | Tickets |
 |---|---|---|---|---|
 | [Accounts](features/accounts.md) | Partial | Sign-in, joining by code, starting and leaving a club, books that follow, profile, account deletion | [joining](../design/specs/joining.md), [profile](../design/specs/profile.md) | DB1, DB5, DB16, DB17, APP6, APP7, APP8, APP9, APP13, APP16, APP23, APP24, APP29, APP30 |
-| [Books](features/books.md) | Not built | Add, edit and remove a book, cover lookup | [library](../design/specs/library.md) | DB6, DB17, APP13, APP20, APP26, APP30 |
+| [Books](features/books.md) | Partial | Add, edit and remove a book, cover lookup | [library](../design/specs/library.md) | DB6, DB17, APP13, APP20, APP26, APP30 |
 | [Browse](features/browse.md) | Not built | Shelves, search, filters, Mine, Needs you | [library](../design/specs/library.md), [explore](../design/specs/explore.md) | APP10, APP11, APP12, APP21, APP30 |
-| [Requests](features/requests.md) | Not built | Asking for a book, sharing numbers, alerts, waiting list count | [book](../design/specs/book.md) | DB3, DB6, DB7, APP16, APP21 |
-| [Loans](features/loans.md) | Not built | Handover, limit, extension, return, lost or damaged, stamp moment | [book](../design/specs/book.md) | DB6, DB8, DB9, APP17, APP18, APP21, APP26 |
-| [Reviews](features/reviews.md) | Not built | Checkout card history, stars and comments | [book](../design/specs/book.md) | DB10, APP14, APP19 |
-| [Club books](features/club-books.md) | Not built | Keepers, keeper changes, donations | [club-desk](../design/specs/club-desk.md), [book](../design/specs/book.md) | DB11, APP20, APP21, APP26 |
+| [Requests](features/requests.md) | Partial | Asking for a book, sharing numbers, alerts, waiting list count | [book](../design/specs/book.md) | DB3, DB6, DB7, APP16, APP21 |
+| [Loans](features/loans.md) | Partial | Handover, limit, extension, return, lost or damaged, stamp moment | [book](../design/specs/book.md) | DB6, DB8, DB9, APP17, APP18, APP21, APP26 |
+| [Reviews](features/reviews.md) | Partial | Checkout card history, stars and comments | [book](../design/specs/book.md) | DB10, APP14, APP19 |
+| [Club books](features/club-books.md) | Partial | Keepers, keeper changes, donations | [club-desk](../design/specs/club-desk.md), [book](../design/specs/book.md) | DB11, APP20, APP21, APP26 |
 | [Club desk](features/club-desk.md) | Partial | Club code, approving and pausing members, admin slots, changing the owner, club limits | [club-desk](../design/specs/club-desk.md), [explore](../design/specs/explore.md) | DB5, DB12, APP25, APP26, APP28 |
 | [Meetups](features/meetups.md) | Not built | Meetups and the club notice | [explore](../design/specs/explore.md) | DB4, DB13, APP22 |
 | [Notifications](features/notifications.md) | Not built | Every type, push, the hourly job, settings | [explore](../design/specs/explore.md), [profile](../design/specs/profile.md) | DB4, DB5, DB14, DB15, APP15, APP17, APP23 |

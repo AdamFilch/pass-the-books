@@ -1,6 +1,6 @@
 # Handover, loan, extension and return
 
-**Status:** Not built  
+**Status:** Partial  
 **Screens:** [book page](../../design/specs/book.md)  
 **Tables:** `loans`, `loan_extensions`, `loan_notes`, `books`  
 **Related:** [requests](requests.md), [reviews](reviews.md), [loan states](../data-model.md#loan-states), [locks](../backend.md#limits-and-simultaneous-actions)

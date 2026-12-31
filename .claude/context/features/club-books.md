@@ -1,6 +1,6 @@
 # Club books, keepers and donations
 
-**Status:** Not built  
+**Status:** Partial  
 **Screens:** [club desk](../../design/specs/club-desk.md), [book page](../../design/specs/book.md)  
 **Tables:** `books`, `keeper_transfers`, `donations`  
 **Related:** [books](books.md), [loans](loans.md)
