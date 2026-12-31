@@ -42,7 +42,7 @@ Everything not yet proven, checked or decided. When an item is settled, move the
 - [x] Which Expo SDK version Gluestack UI v5 and NativeWind v5 support: SDK 57. NativeWind v5 is still a release candidate, so check for a stable version before the first release to testers
 - [ ] Supabase free plan limits for downloads, database size and backups, and sign-up rate limits
 - [ ] Whether Apple tokens must be revoked when an account is deleted, and how often the Apple web secret needs renewing
-- [ ] Time zone support in the app's JavaScript engine (Hermes) on both platforms
+- [ ] Time zone support in the app's JavaScript engine (Hermes) on Android. It works on iPhone: checked on 2026-12-28 on the iOS 26.1 simulator
 - [ ] TestFlight and Google Play tester limits against the expected number of members
 
 Anything marked `TBD` in another file has not been confirmed either, and must be checked the way it says before it is relied on.
