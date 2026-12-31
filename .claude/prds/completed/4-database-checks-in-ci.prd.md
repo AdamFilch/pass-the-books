@@ -79,12 +79,12 @@ D, F and A numbers come from [decisions.md](/.claude/context/decisions.md). P nu
 
 ## Acceptance Criteria
 
-- [ ] AC1: A pull request with a migration but without regenerated types fails.
-- [ ] AC2: The two-clubs case passes, and it fails when the unique index is removed.
-- [ ] AC3: The script exits with an error when both sessions succeed, and when both fail.
-- [ ] AC4: The workflow and script linters in CI pass.
-- [ ] AC5: `supabase db reset`, `supabase test db` and `supabase db lint` succeed, and `src/lib/database.types.ts` matches the migrations.
-- [ ] AC6: `npm run lint`, `npm run typecheck` and `npm test` pass.
+- [x] AC1: A pull request with a migration but without regenerated types fails.
+- [x] AC2: The two-clubs case passes, and it fails when the unique index is removed.
+- [x] AC3: The script exits with an error when both sessions succeed, and when both fail.
+- [x] AC4: The workflow and script linters in CI pass.
+- [x] AC5: `supabase db reset`, `supabase test db` and `supabase db lint` succeed, and `src/lib/database.types.ts` matches the migrations.
+- [x] AC6: `npm run lint`, `npm run typecheck` and `npm test` pass.
 
 ## Required Changes
 
@@ -97,7 +97,7 @@ D, F and A numbers come from [decisions.md](/.claude/context/decisions.md). P nu
 
 ## Open Questions
 
-- [ ] Who edits `ci.yml`? The `developer` agent's own rules forbid it. TBD — needs a decision by Adam before this ticket starts.
+- [x] Who edits `ci.yml`? Adam approved the `developer` agent editing it for this ticket, limited to the two new steps in `api-security` and adding `supabase/tests/*.sh` to the `shellcheck` step. The pull request gets the `needs human` label and Adam merges it.
 
 ## Risks
 
@@ -106,4 +106,4 @@ D, F and A numbers come from [decisions.md](/.claude/context/decisions.md). P nu
 | The `developer` agent may not edit CI workflows | High | Medium | Adam approves this edit first, or makes it. The pull request gets the `needs human` label in any case. |
 
 ---
-*Status: READY — ticket [4]*
+*Status: COMPLETED — PR #14*
