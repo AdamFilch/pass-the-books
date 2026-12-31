@@ -1,0 +1,231 @@
+import { Redirect } from 'expo-router';
+import { useRef, useState } from 'react';
+import { Pressable, type View } from 'react-native';
+
+import { Button, type ButtonProps } from '@/components/button';
+import { Dock } from '@/components/dock';
+import { EmptyState } from '@/components/empty-state';
+import { Field } from '@/components/field';
+import { IconButton } from '@/components/icon-button';
+import { ListGroup } from '@/components/list-group';
+import { ListRow } from '@/components/list-row';
+import { Block, Loading } from '@/components/loading';
+import { NavHeader } from '@/components/nav-header';
+import { Note } from '@/components/note';
+import { Pill } from '@/components/pill';
+import { RootHeader } from '@/components/root-header';
+import { Segmented } from '@/components/segmented';
+import { Sheet } from '@/components/sheet';
+import { TextLink } from '@/components/text-link';
+import { useShowToast } from '@/components/toast';
+import { Box } from '@/components/ui/box';
+import { Switch } from '@/components/ui/switch';
+import { Text } from '@/components/ui/text';
+
+const variants: NonNullable<ButtonProps['variant']>[] = ['primary', 'outline', 'danger-outline', 'danger', 'warm', 'tint'];
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <Box className="mb-8 gap-3">
+      <Text accessibilityRole="header" className="type-h2">
+        {title}
+      </Text>
+      {children}
+    </Box>
+  );
+}
+
+function Gallery() {
+  const toast = useShowToast();
+  const openSheet = useRef<View>(null);
+  const [header, setHeader] = useState<'nav' | 'root'>('nav');
+  const [sheet, setSheet] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [presses, setPresses] = useState(0);
+  const [title, setTitle] = useState('');
+  const [note, setNote] = useState('');
+  const [days, setDays] = useState('14');
+  const [genre, setGenre] = useState('');
+  const [date, setDate] = useState('');
+  const [time, setTime] = useState('');
+  const [broken, setBroken] = useState(false);
+  const [notify, setNotify] = useState(true);
+
+  const content = (
+    <>
+      <Section title="Sheet and toast">
+        <Button ref={openSheet} label="Open the sheet" onPress={() => setSheet(true)} />
+        <Button label="Show a toast" variant="outline" onPress={() => toast('Request sent to Theo.')} />
+      </Section>
+
+      <Section title="Header">
+        <Segmented
+          label="Header"
+          value={header}
+          onChange={setHeader}
+          options={[
+            { value: 'nav', label: 'NavHeader' },
+            { value: 'root', label: 'RootHeader' },
+          ]}
+        />
+      </Section>
+
+      <Section title="Button">
+        {variants.map((variant) => (
+          <Button key={variant} label={variant} variant={variant} />
+        ))}
+        <Button label="Small" size="sm" />
+        <Button label="Small pill" size="sm" pill />
+        <Button label="Pill" pill variant="outline" />
+        <Button label="Disabled" disabled />
+        <Button
+          label="Load for three seconds"
+          loading={loading}
+          onPress={() => {
+            setPresses((count) => count + 1);
+            setLoading(true);
+            setTimeout(() => setLoading(false), 3000);
+          }}
+        />
+        <Text className="type-secondary text-sub">{`Pressed ${presses} times`}</Text>
+      </Section>
+
+      <Section title="TextLink">
+        <TextLink label="See all" onPress={() => toast('See all')} />
+      </Section>
+
+      <Section title="IconButton">
+        <Box className="flex-row gap-3">
+          <IconButton icon="plus" label="Add a book" onPress={() => toast('Add a book')} />
+          <IconButton icon="bell" label="Notifications" badge="dot" onPress={() => toast('Notifications')} />
+          <IconButton icon="bell" label="Notifications" badge={3} onPress={() => toast('Notifications')} />
+          <IconButton icon="more" label="Book options" onPress={() => toast('Book options')} />
+        </Box>
+      </Section>
+
+      <Section title="Pill">
+        <Box className="flex-row flex-wrap gap-2">
+          <Pill status="available" label="Available" />
+          <Pill status="loan" label="On loan" />
+          <Pill status="late" label="4 days late" />
+          <Pill status="club" label="PTS book" />
+        </Box>
+      </Section>
+
+      <Section title="Field">
+        <Field label="Title" value={title} onChange={setTitle} placeholder="As it is on the cover" hint="Up to 120 letters." error={broken ? 'Add the title.' : undefined} />
+        <Button label={broken ? 'Clear the error' : 'Show the error'} variant="outline" size="sm" onPress={() => setBroken(!broken)} />
+        <Field label="Note" type="multiline" value={note} onChange={setNote} placeholder="What should everyone know?" />
+        <Field label="Loan days" type="number" value={days} onChange={setDays} hint="From 7 to 60." />
+        <Field
+          label="Genre"
+          type="select"
+          value={genre}
+          onChange={setGenre}
+          placeholder="Choose a genre"
+          options={[
+            { value: 'fiction', label: 'Fiction' },
+            { value: 'history', label: 'History' },
+            { value: 'poetry', label: 'Poetry' },
+          ]}
+        />
+        <Field label="Date" type="date" value={date} onChange={setDate} />
+        <Field label="Time" type="time" value={time} onChange={setTime} />
+      </Section>
+
+      <Section title="Segmented">
+        <Segmented
+          label="Kind"
+          value={genre === 'history' ? 'own' : 'borrowed'}
+          onChange={(value) => setGenre(value === 'own' ? 'history' : 'fiction')}
+          options={[
+            { value: 'borrowed', label: 'Borrowed 2' },
+            { value: 'own', label: 'My books 5' },
+          ]}
+        />
+        <Segmented
+          label="New date"
+          value={days}
+          onChange={setDays}
+          options={[
+            { value: '7', label: '1 Jan' },
+            { value: '14', label: '8 Jan' },
+            { value: '21', label: '15 Jan' },
+          ]}
+        />
+      </Section>
+
+      <Section title="ListGroup and ListRow">
+        <ListGroup>
+          <ListRow title="Edit profile" chevron onPress={() => toast('Edit profile')} />
+          <ListRow title="Mira Santos" subtitle="@mira" trailing="Owner" />
+          <ListRow title="Leo Park" subtitle="@leo" trailing={<Pill status="late" label="Paused" />} chevron onPress={() => toast('Leo Park')} />
+          <ListRow title="Cancel meetup" danger onPress={() => toast('Cancel meetup')} />
+        </ListGroup>
+      </Section>
+
+      <Section title="Switch">
+        <Pressable
+          accessibilityRole="switch"
+          accessibilityState={{ checked: notify }}
+          onPress={() => setNotify(!notify)}
+          className="min-h-11 flex-row items-center justify-between gap-3">
+          <Text className="type-body shrink">Push notifications</Text>
+          <Switch value={notify} onValueChange={setNotify} />
+        </Pressable>
+      </Section>
+
+      <Section title="Note">
+        <Note text="Nobody has asked for this one yet." />
+        <Note text="Marked as lost." bad />
+      </Section>
+
+      <Section title="EmptyState">
+        <EmptyState title="All quiet on the shelf" text="Handovers, requests and due dates show up here." />
+        <EmptyState title="You are offline" text="Your books will be here when you are back." actionLabel="Try again" onAction={() => toast('Trying again')} />
+      </Section>
+
+      <Section title="Loading">
+        <Loading status="Straightening the shelves">
+          <Box className="flex-row gap-3.5">
+            <Block className="aspect-[2/3] flex-1" />
+            <Block className="aspect-[2/3] flex-1" />
+            <Block className="aspect-[2/3] flex-1" />
+          </Box>
+          <Block className="h-[52px]" />
+        </Loading>
+      </Section>
+    </>
+  );
+
+  return (
+    <Box className="flex-1 bg-canvas">
+      {header === 'nav' ? (
+        <NavHeader title="Gallery" action={<IconButton icon="more" label="Gallery options" onPress={() => toast('Options')} />}>
+          {content}
+        </NavHeader>
+      ) : (
+        <RootHeader title="Gallery" action={<IconButton icon="plus" label="Add" onPress={() => toast('Add')} />}>
+          {content}
+        </RootHeader>
+      )}
+      <Dock>
+        <Button label="Yes, I have it" onPress={() => toast('Yes, I have it')} />
+        <Button label="Not yet" variant="outline" onPress={() => toast('Not yet')} />
+      </Dock>
+      <Sheet
+        isOpen={sheet}
+        onClose={() => setSheet(false)}
+        title="Ask for more time"
+        text="It is due Friday 1 January. Theo can say yes or no."
+        returnFocusRef={openSheet}>
+        <Note text="The book stays with you until Theo answers." />
+        <Button label="Ask for 8 Jan" onPress={() => setSheet(false)} />
+      </Sheet>
+    </Box>
+  );
+}
+
+export default function GalleryScreen() {
+  return __DEV__ ? <Gallery /> : <Redirect href="/" />;
+}
