@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Keyboard, ScrollView, TextInput, type ScrollViewProps } from 'react-native';
+import { Keyboard, ScrollView, TextInput, View, type ScrollViewProps } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Box } from '@/components/ui/box';
@@ -17,18 +17,21 @@ export function HeaderScroll({ title, left, right, largeTitleRight, children, ..
   const [collapsed, setCollapsed] = useState(false);
   const titleBottom = useRef(Infinity);
   const scroll = useRef<ScrollView>(null);
-  const offset = useRef(0);
+  const content = useRef<View>(null);
 
   function revealFocused() {
     const keyboard = Keyboard.metrics();
     const input = TextInput.State.currentlyFocusedInput();
     const view = scroll.current?.getNativeScrollRef();
-    if (!keyboard || !input || !view) return;
-    input.measureLayout(view, () =>
-      input.measureInWindow((_x, y, _width, height) => {
-        const hidden = y + height + 8 - keyboard.screenY;
-        if (hidden > 0) scroll.current?.scrollTo({ y: offset.current + hidden });
-      }),
+    if (!keyboard || !input || !view || !content.current) return;
+    input.measureLayout(content.current, (_left, inContent) =>
+      view.measureInWindow((_viewX, top) =>
+        input.measureInWindow((_x, y, _width, height) => {
+          const below = y + height + 8 - keyboard.screenY;
+          const by = below > 0 ? below : Math.min(y - top, 0);
+          if (by) scroll.current?.scrollTo({ y: inContent - (y - top) + by });
+        }),
+      ),
     );
   }
 
@@ -59,24 +62,23 @@ export function HeaderScroll({ title, left, right, largeTitleRight, children, ..
         {...props}
         ref={scroll}
         scrollEventThrottle={16}
-        onScroll={(event) => {
-          offset.current = event.nativeEvent.contentOffset.y;
-          setCollapsed(offset.current > titleBottom.current);
-        }}
+        onScroll={(event) => setCollapsed(event.nativeEvent.contentOffset.y > titleBottom.current)}
         onContentSizeChange={revealFocused}
         onFocus={revealFocused}
         contentContainerClassName="px-4 pb-8">
-        <Box
-          className="mb-5 mt-1 min-h-12 flex-row items-center justify-between gap-3"
-          onLayout={(event) => {
-            titleBottom.current = event.nativeEvent.layout.y + event.nativeEvent.layout.height;
-          }}>
-          <Text accessibilityRole="header" className="type-h1 flex-1">
-            {title}
-          </Text>
-          {largeTitleRight}
-        </Box>
-        {children}
+        <View ref={content} collapsable={false}>
+          <Box
+            className="mb-5 mt-1 min-h-12 flex-row items-center justify-between gap-3"
+            onLayout={(event) => {
+              titleBottom.current = event.nativeEvent.layout.y + event.nativeEvent.layout.height;
+            }}>
+            <Text accessibilityRole="header" className="type-h1 flex-1">
+              {title}
+            </Text>
+            {largeTitleRight}
+          </Box>
+          {children}
+        </View>
       </ScrollView>
     </Box>
   );
