@@ -92,6 +92,7 @@ export function Field(props: Props) {
       const { type } = props;
       const format = type === 'date' ? planningDate : clockTime;
       const shown = value ? format(value) : (placeholder ?? (type === 'date' ? 'Pick a date' : 'Pick a time'));
+      const current = value ? new Date(type === 'date' ? `${value}T00:00` : `2000-01-01T${value}`) : new Date();
       return (
         <>
           <Pressable
@@ -99,7 +100,7 @@ export function Field(props: Props) {
             accessibilityLabel={`${label}, ${shown}`}
             accessibilityHint={message}
             onPress={() => {
-              if (!picking && !value && Platform.OS === 'ios') onChange(pickedValue(type, new Date()));
+              if (!picking && !value && Platform.OS === 'ios') onChange(pickedValue(type, current));
               setPicking(!picking);
             }}
             className={`min-h-12 justify-center px-3.5 py-2 ${box} ${border}`}>
@@ -109,7 +110,7 @@ export function Field(props: Props) {
             <DateTimePicker
               mode={type}
               accentColor={PRIMARY}
-              value={value ? new Date(type === 'date' ? `${value}T00:00` : `2000-01-01T${value}`) : new Date()}
+              value={current}
               display={Platform.OS === 'ios' ? (type === 'date' && fontScale < LARGE_TEXT ? 'inline' : 'spinner') : 'default'}
               onValueChange={(_, picked) => {
                 if (Platform.OS !== 'ios') setPicking(false);
