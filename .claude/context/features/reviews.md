@@ -1,6 +1,6 @@
 # History and reviews
 
-**Status:** Not built  
+**Status:** Partial  
 **Screens:** [book page and checkout card](../../design/specs/book.md)  
 **Tables:** `loans`, `reviews`, `loan_notes`, `profiles`  
 **Related:** [loans](loans.md), `useBookCard` in [reads](../app.md#reads)

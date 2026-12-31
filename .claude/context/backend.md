@@ -198,6 +198,8 @@ To add a case, add a folder. The files end in `.psql` so that `supabase test db`
 
 App logic is tested with Jest. See [app.md](app.md#tests).
 
+To load 500 more books into the first seed club for measuring, run `psql postgresql://postgres:postgres@127.0.0.1:55322/postgres -v ON_ERROR_STOP=1 -f supabase/seeds/many-books.sql` after `supabase db reset`.
+
 Test data uses invented names, `example.com` addresses and numbers from the reserved `+1 202 555 01xx` range.
 
 `supabase/config.toml` should use its own port numbers, so this project can run beside other local Supabase projects.
