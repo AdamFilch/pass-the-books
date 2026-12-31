@@ -139,6 +139,6 @@ D, F and A numbers come from [decisions.md](/.claude/context/decisions.md). P nu
 | AC10 | ⚠️ unverified | The four commands pass and the change was checked on an iPhone simulator. No Android SDK on this machine, so no emulator check |
 
 ### Needs attention
-- Check the gallery on Android: the look, the Android back button on the sheet, the date and time pickers, and 2 times text size. Ticket [10] can carry this, as it does for ticket [2].
+- Check the gallery on Android: the look, the Android back button on the sheet, the date and time pickers, a field low on the screen with the keyboard open, and 2 times text size. Ticket [10] can carry this, as it does for ticket [2].
 - Turn on VoiceOver or TalkBack on a real phone and check that the field error and toast are read, and that the sheet moves and returns focus.
 
