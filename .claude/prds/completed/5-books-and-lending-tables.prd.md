@@ -155,4 +155,4 @@ The linked tables hold each signature, check, effect and refusal code. They are 
 | A mistake in a rule exposes phone numbers | Low | High | Test the four cases and their opposites, from two clubs. |
 
 ---
-*Status: COMPLETED — PR #PRNUM*
+*Status: COMPLETED — PR #18*
