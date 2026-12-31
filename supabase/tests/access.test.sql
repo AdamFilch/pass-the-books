@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(247);
+select plan(298);
 
 create function pg_temp.sign_in(p_username text) returns void language plpgsql as $$
 declare
@@ -305,7 +305,7 @@ create function pg_temp.club_rows(p_club text) returns text language sql as $$
   select string_agg(format('select %L as t from public.%I where club_id = %L', t, t,
       '00000000-0000-4000-c000-00000000000' || p_club), ' union all ')
     from unnest(array['books', 'keeper_transfers', 'donations', 'book_alerts', 'contact_requests',
-      'loans', 'loan_notes', 'loan_extensions', 'reviews']) t
+      'loans', 'loan_notes', 'loan_extensions', 'reviews', 'meetups', 'meetup_guests', 'club_notices']) t
 $$;
 grant execute on function pg_temp.club_rows(text) to authenticated;
 
@@ -346,9 +346,39 @@ select pg_temp.reads_nothing(who, club)
 set local role anon;
 select throws_ok(format('select * from public.%I', t), '42501', null, 'signed out: ' || t || ' is closed')
   from unnest(array['books', 'keeper_transfers', 'donations', 'book_alerts', 'contact_requests',
-    'loans', 'loan_notes', 'loan_extensions', 'reviews']) t;
+    'loans', 'loan_notes', 'loan_extensions', 'reviews', 'meetups', 'meetup_guests', 'club_notices',
+    'notifications', 'push_tokens']) t;
 reset role;
 
+select pg_temp.reads(who, 'select id::text from public.meetups', array[pg_temp.id('9', club, 1)::text])
+  from (values ('mabel', '1'), ('arthur', '1'), ('olive', '1'), ('nina', '1'), ('milo', '2'), ('nico', '2')) v (who, club);
+select pg_temp.reads(who, 'select count(*)::text from public.meetup_guests', '{2}')
+  from unnest(array['mabel', 'arthur', 'olive', 'nina', 'milo', 'nico']) who;
+select pg_temp.reads(who, 'select club_id::text from public.club_notices',
+    array['00000000-0000-4000-c000-00000000000' || club])
+  from (values ('mabel', '1'), ('arthur', '1'), ('olive', '1'), ('nina', '1'), ('milo', '2'), ('nico', '2')) v (who, club);
+
+select private.notify('00000000-0000-4000-c000-000000000001', pg_temp.uid(who), 'join_rejected', 'Not approved', 'Sorry.')
+  from unnest(array['penny', 'rex']) who;
+select pg_temp.reads(who, 'select type::text from public.notifications order by 1', expected::text[])
+  from (values
+    ('penny', '{join_rejected}'), ('rex', '{join_rejected}'), ('paula', '{admin_removed}'),
+    ('mabel', '{handover_to_confirm,request_new}'), ('arthur', '{due_soon}'), ('olive', '{meetup_changed}'),
+    ('milo', '{handover_to_confirm,request_new}'), ('ada', '{due_soon}'), ('oscar', '{meetup_changed}'),
+    ('nina', '{}'), ('nico', '{}')) v (who, expected);
+select pg_temp.reads(who, 'select distinct profile_id::text from public.notifications', array[pg_temp.uid(who)::text])
+  from unnest(array['mabel', 'arthur', 'olive', 'paula', 'penny', 'rex', 'milo', 'ada', 'oscar']) who;
+
+create function pg_temp.no_tokens(p_who text) returns setof text language plpgsql as $$
+begin
+  perform pg_temp.sign_in(p_who);
+  return next throws_ok('select * from public.push_tokens', '42501', null, p_who || ': push_tokens is closed');
+  reset role;
+end $$;
+select pg_temp.no_tokens(who)
+  from unnest(array['penny', 'rex', 'paula', 'mabel', 'nina', 'arthur', 'olive', 'milo']) who;
+
+delete from public.notifications;
 delete from public.loan_notes;
 delete from public.loan_extensions;
 delete from public.reviews;
