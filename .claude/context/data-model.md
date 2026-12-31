@@ -166,7 +166,7 @@ An accepted request does not expire while its own handover awaits confirmation.
 | `id`, `club_id`, `profile_id` | `profile_id` is who receives it |
 | `type` | Enum, listed in [notifications.md](features/notifications.md#types) |
 | `title`, `body` | Written once by the database, used by both the list and the push |
-| `actor_id`, `book_id`, `loan_id`, `meetup_id` | Null when not relevant. `meetup_id` is set to null when the meetup is deleted, and `actor_id` when that membership is deleted, as `cancel_join` does |
+| `actor_id`, `book_id`, `loan_id`, `meetup_id` | Null when not relevant. `meetup_id` is set to null when the meetup is deleted. A notification is deleted with its actor's membership, which `cancel_join` can delete, because its text names them |
 | `dedupe_key` | Unique with `profile_id`. Stops a repeated reminder |
 | `created_at`, `read_at` | Index on `(profile_id, created_at desc)` |
 

@@ -56,7 +56,7 @@ create table public.notifications (
   unique (profile_id, dedupe_key),
   foreign key (club_id, profile_id) references public.memberships (club_id, profile_id),
   foreign key (club_id, actor_id) references public.memberships (club_id, profile_id)
-    on delete set null (actor_id),
+    on delete cascade,
   foreign key (book_id, club_id) references public.books (id, club_id),
   foreign key (loan_id, club_id) references public.loans (id, club_id),
   foreign key (meetup_id, club_id) references public.meetups (id, club_id)

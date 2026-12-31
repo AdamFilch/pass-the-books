@@ -155,8 +155,8 @@ select private.notify('00000000-0000-4000-c000-000000000001', pg_temp.uid('olive
   pg_temp.uid('penny'), p_dedupe_key => 'asked');
 delete from public.notifications where profile_id = pg_temp.uid('penny');
 delete from public.memberships where profile_id = pg_temp.uid('penny');
-select results_eq($$select actor_id from public.notifications where dedupe_key = 'asked'$$,
-  $$values (null::uuid)$$, 'withdrawing a join request keeps the admins'' notification');
+select is_empty($$select 1 from public.notifications where dedupe_key = 'asked'$$,
+  'withdrawing a join request removes the admins'' notification');
 
 select * from finish();
 rollback;
