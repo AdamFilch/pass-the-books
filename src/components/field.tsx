@@ -61,7 +61,7 @@ export function Field(props: Props) {
     if (props.type === 'select') {
       const selected = props.options.find((option) => option.value === value);
       return (
-        <Select selectedValue={value} selectedLabel={selected?.label ?? ''} onValueChange={onChange}>
+        <Select selectedValue={value} onValueChange={onChange}>
           <SelectTrigger
             accessibilityLabel={`${label}, ${selected?.label ?? placeholder ?? 'not chosen'}`}
             accessibilityHint={message}
