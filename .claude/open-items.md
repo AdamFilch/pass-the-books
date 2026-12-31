@@ -49,3 +49,31 @@
 - **From:** code review of PR #18, ticket [5]
 - **Problem:** `loans (book_id)` is indexed only for open loans, so reading a book's history scans the whole table, across all clubs.
 - **Fix:** add the index to `data-model.md` and in a migration, at the latest with the checkout card.
+
+### A returning member's join request stays with the admins after they withdraw it
+
+- **Status:** open, for ticket [11]
+- **From:** code review of PR #19, ticket [6]
+- **Problem:** for someone who was approved there before, `cancel_join` sets the membership back to `left` instead of deleting it (`accounts.md`), so the cascade does not remove the admins' `join_asked` notifications. The joining spec says the admins no longer see a withdrawn request.
+- **Fix:** `cancel_join` deletes that club's `join_asked` notifications about the person itself.
+
+### A push token is not checked
+
+- **Status:** open, for ticket [30]
+- **From:** code review of PR #19, ticket [6]
+- **Problem:** `register_push_token` accepts any text, including an empty or whitespace-only token.
+- **Fix:** check the Expo token format before push is sent.
+
+### A club notice can be only spaces
+
+- **Status:** open, for ticket [39]
+- **From:** verifier on PR #19, ticket [6]
+- **Problem:** the `club_notices` table accepts a message made only of spaces.
+- **Fix:** `post_notice` trims it and refuses an empty result.
+
+### Notifications have no index by meetup or actor
+
+- **Status:** open, for ticket [39]
+- **From:** code review of PR #19, ticket [6]
+- **Problem:** `notifications.meetup_id` and `actor_id` are not indexed, so deleting a meetup or a membership scans every notification.
+- **Fix:** add the indexes to `data-model.md` and in a migration if it matters by then.

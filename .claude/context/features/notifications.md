@@ -1,6 +1,6 @@
 # Notifications
 
-**Status:** Not built  
+**Status:** Partial  
 **Screens:** [explore](../../design/specs/explore.md), [profile](../../design/specs/profile.md) (settings)  
 **Tables:** `notifications`, `push_tokens`, `book_alerts`  
 **Related:** every feature that sends one, [what updates an open screen](../app.md#what-updates-an-open-screen)
@@ -44,8 +44,8 @@ Arguments, refusals and the codes every function shares are explained in [backen
 | Function | Who | Checks and effect | Codes |
 |---|---|---|---|
 | `save_notification_settings(p_push, p_due, p_requests, p_meetups)` | Signed in | | |
-| `register_push_token(p_token)`, `remove_push_token(p_token)` | Signed in | Register moves the token to the caller and updates `last_seen_at` | |
-| `read_notification(p_id)` | The receiver | Sets `read_at` once | |
+| `register_push_token(p_token)`, `remove_push_token(p_token)` | Signed in | Register moves the token to the caller and updates `last_seen_at`. A caller with no profile yet only takes the token away from the old account. Remove deletes the caller's own token and ignores anyone else's | |
+| `read_notification(p_id)` | The receiver, in any membership status | Sets `read_at` once. Anyone else's notification is `not_found` | |
 
 ## Sending a push
 

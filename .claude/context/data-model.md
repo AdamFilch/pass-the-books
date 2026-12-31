@@ -155,9 +155,9 @@ An accepted request does not expire while its own handover awaits confirmation.
 
 **`meetups`**: `id`, `club_id`, `host_id`, `title`, `place`, `meets_on` (date), `meets_at` (time), `note`, `created_at`. Date and time are stored as the host typed them and always mean the club's time zone, so nothing is converted for display. Cancelling deletes the row.
 
-**`meetup_guests`**: key `(meetup_id, profile_id)`, plus `club_id`. The host is **not** in this table. "8 going" is guests plus one, and "4 guests get a notification" is the number of rows.
+**`meetup_guests`**: key `(meetup_id, profile_id)`, plus `club_id`. The host is **not** in this table. Deleting a meetup deletes its guests. "8 going" is guests plus one, and "4 guests get a notification" is the number of rows.
 
-**`club_notices`**: `club_id` (key), `message` (up to 280), `posted_by`, `posted_at`. The key makes a second notice impossible.
+**`club_notices`**: `club_id` (key), `message` (1 to 280), `posted_by`, `posted_at`. The key makes a second notice impossible.
 
 **`notifications`**
 
@@ -166,7 +166,7 @@ An accepted request does not expire while its own handover awaits confirmation.
 | `id`, `club_id`, `profile_id` | `profile_id` is who receives it |
 | `type` | Enum, listed in [notifications.md](features/notifications.md#types) |
 | `title`, `body` | Written once by the database, used by both the list and the push |
-| `actor_id`, `book_id`, `loan_id`, `meetup_id` | Null when not relevant. `meetup_id` is set to null when the meetup is deleted |
+| `actor_id`, `book_id`, `loan_id`, `meetup_id` | Null when not relevant. `meetup_id` is set to null when the meetup is deleted. A notification is deleted with its actor's membership, which `cancel_join` can delete, because its text names them |
 | `dedupe_key` | Unique with `profile_id`. Stops a repeated reminder |
 | `created_at`, `read_at` | Index on `(profile_id, created_at desc)` |
 
