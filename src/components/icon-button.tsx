@@ -26,7 +26,7 @@ export function IconButton({ icon, label, onPress, badge, quiet, ref }: Props) {
         <Box className="absolute right-2.5 top-2.5 h-3 w-3 rounded-full border-2 border-surface bg-terracotta" />
       ) : badge ? (
         <Box className="absolute -right-0.5 -top-0.5 h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1">
-          <Text allowFontScaling={false} className="type-pill font-semibold text-surface">
+          <Text allowFontScaling={false} className="type-pill font-semibold! text-surface">
             {badge}
           </Text>
         </Box>

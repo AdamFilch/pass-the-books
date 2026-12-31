@@ -22,7 +22,7 @@ export function Segmented<T extends string>({ label, options, value, onChange }:
             accessibilityState={{ selected }}
             onPress={() => onChange(option.value)}
             className={`min-h-11 flex-1 items-center justify-center rounded-[9px] p-1 ${selected ? 'bg-surface' : ''}`}>
-            <Text className={`type-secondary text-center font-semibold ${selected ? 'text-primary' : 'text-sub'}`}>
+            <Text className={`type-secondary text-center font-semibold! ${selected ? 'text-primary' : 'text-sub'}`}>
               {option.label}
             </Text>
           </Pressable>

@@ -8,7 +8,7 @@ export function TextLink({ label, onPress }: { label: string; onPress: () => voi
       accessibilityRole="link"
       onPress={onPress}
       className="min-h-11 min-w-11 justify-center self-start active:opacity-60">
-      <Text className="type-body font-semibold text-primary">{label}</Text>
+      <Text className="type-body font-semibold! text-primary">{label}</Text>
     </Pressable>
   );
 }
