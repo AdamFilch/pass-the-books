@@ -1,6 +1,6 @@
 # Meetups and club notice
 
-**Status:** Not built  
+**Status:** Partial  
 **Screens:** [explore](../../design/specs/explore.md)  
 **Tables:** `meetups`, `meetup_guests`, `club_notices`  
 **Related:** [notifications](notifications.md)

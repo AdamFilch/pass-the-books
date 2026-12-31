@@ -115,16 +115,16 @@ The linked tables hold each signature, check, effect and refusal code. They are 
 
 ## Acceptance Criteria
 
-- [ ] AC1: A person reads their own notifications in any status, and nobody else's.
-- [ ] AC2: `read_notification` sets `read_at` once, and refuses another person's notification.
-- [ ] AC3: A second notification with the same `dedupe_key` for the same person is not stored, and raises no error.
-- [ ] AC4: Registering a known token from another account moves it.
-- [ ] AC5: `push_tokens` cannot be read through the API.
-- [ ] AC6: Deleting a meetup keeps its notifications, with an empty `meetup_id`.
-- [ ] AC7: A second notice for one club is refused.
-- [ ] AC8: Every function here has a test for each allowed path, each refusal code and each person who is notified. Signed-out people are refused, and nobody can act in a club they do not belong to.
-- [ ] AC9: `supabase db reset`, `supabase test db` and `supabase db lint` succeed, and `src/lib/database.types.ts` matches the migrations.
-- [ ] AC10: `npm run lint`, `npm run typecheck` and `npm test` pass.
+- [x] AC1: A person reads their own notifications in any status, and nobody else's.
+- [x] AC2: `read_notification` sets `read_at` once, and refuses another person's notification.
+- [x] AC3: A second notification with the same `dedupe_key` for the same person is not stored, and raises no error.
+- [x] AC4: Registering a known token from another account moves it.
+- [x] AC5: `push_tokens` cannot be read through the API.
+- [x] AC6: Deleting a meetup keeps its notifications, with an empty `meetup_id`.
+- [x] AC7: A second notice for one club is refused.
+- [x] AC8: Every function here has a test for each allowed path, each refusal code and each person who is notified. Signed-out people are refused, and nobody can act in a club they do not belong to.
+- [x] AC9: `supabase db reset`, `supabase test db` and `supabase db lint` succeed, and `src/lib/database.types.ts` matches the migrations.
+- [x] AC10: `npm run lint`, `npm run typecheck` and `npm test` pass.
 
 ## Required Changes
 
@@ -137,4 +137,4 @@ The linked tables hold each signature, check, effect and refusal code. They are 
 - Set the status there and in [features.md](/.claude/context/features.md) to Partial, or to Built once no ticket of that feature is left.
 
 ---
-*Status: READY — ticket [6]*
+*Status: COMPLETED*

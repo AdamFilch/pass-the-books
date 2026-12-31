@@ -12,8 +12,8 @@ The index of version 1 features. Open only the files your ticket touches. "Lende
 | [Reviews](features/reviews.md) | Partial | Checkout card history, stars and comments | [book](../design/specs/book.md) | DB10, APP14, APP19 |
 | [Club books](features/club-books.md) | Partial | Keepers, keeper changes, donations | [club-desk](../design/specs/club-desk.md), [book](../design/specs/book.md) | DB11, APP20, APP21, APP26 |
 | [Club desk](features/club-desk.md) | Partial | Club code, approving and pausing members, admin slots, changing the owner, club limits | [club-desk](../design/specs/club-desk.md), [explore](../design/specs/explore.md) | DB5, DB12, APP25, APP26, APP28 |
-| [Meetups](features/meetups.md) | Not built | Meetups and the club notice | [explore](../design/specs/explore.md) | DB4, DB13, APP22 |
-| [Notifications](features/notifications.md) | Not built | Every type, push, the hourly job, settings | [explore](../design/specs/explore.md), [profile](../design/specs/profile.md) | DB4, DB5, DB14, DB15, APP15, APP17, APP23 |
+| [Meetups](features/meetups.md) | Partial | Meetups and the club notice | [explore](../design/specs/explore.md) | DB4, DB13, APP22 |
+| [Notifications](features/notifications.md) | Partial | Every type, push, the hourly job, settings | [explore](../design/specs/explore.md), [profile](../design/specs/profile.md) | DB4, DB5, DB14, DB15, APP15, APP17, APP23 |
 
 Ticket numbers refer to [roadmap.md](roadmap.md). DB2, APP1 to APP5 and APP27 are groundwork and need no feature file.
 
