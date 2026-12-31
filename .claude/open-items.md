@@ -1,10 +1,10 @@
 # Open items
 
-## Proposed guardrails
+## Approved guardrails
 
 ### Links between club-owned rows must include the club id
 
-- **Status:** waiting for Adam's approval
+- **Status:** approved by Adam on 2026-12-31, added with ticket [5]
 - **From:** code review of PR #10, ticket [1]
 - **Bug class:** a link from a club-owned row to a person or another club-owned row leaves out `club_id`, so the database can mix two clubs.
 - **Check:** a pgTAP `is_empty` test over `pg_constraint`. For every `public` table with a `club_id` column, list the foreign keys that point to `profiles` or to another table with `club_id`, and whose own columns do not include `club_id`. Exempt only `memberships.profile_id`.
