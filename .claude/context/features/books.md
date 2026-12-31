@@ -1,6 +1,6 @@
 # Add, edit and remove books
 
-**Status:** Not built  
+**Status:** Partial  
 **Screens:** [library](../../design/specs/library.md)  
 **Tables:** `books`  
 **Related:** [lost books and listing again](loans.md#lost-or-damaged-books), [club books](club-books.md), [club limits](club-desk.md#clubs-and-limits)
@@ -40,7 +40,9 @@ title and author ─► Open Library search ─► covers? ─► yes ─► pic
 
 - The phone asks both services directly. Open Library counts requests per IP address, so this spreads the use instead of concentrating it on one server. No key is needed in the app.
 - A lookup happens only when a book is added or its title changes.
-- `books.cover_url` holds the image's address. A database check allows only the image hosts of Open Library and Google Books, so nobody can store an address that tracks everyone who opens the shelf.
+- `books.cover_url` holds the image's address. A database check allows only null, or `https://` followed by `covers.openlibrary.org/` or `books.google.com/`, so nobody can store an address that tracks everyone who opens the shelf.
+- Google Books returns cover addresses starting with `http://`, so the cover ticket (PRD 20) must change them to `https://` before saving. The database refuses them otherwise.
+- The Open Library host was confirmed by a live lookup. It redirects to `archive.org`, and only the stored address is checked. For Google, a request to a `books.google.com` cover address returned `200 image/jpeg`, but the Books API was over its daily quota without a key, so the host in its responses comes from third-party sample responses. PRD 20 should confirm it against a real response.
 - `expo-image` keeps loaded covers on the phone. If one fails, the plain binding shows.
 
 `TBD, needs validation via the Open Library and Google Books terms:`
@@ -50,7 +52,7 @@ title and author ─► Open Library search ─► covers? ─► yes ─► pic
 | Only linking is allowed | Nothing changes. This is how version 1 is built |
 | Saving a copy is allowed, and wanted | Add a public `covers` bucket and one Edge Function that copies the image, allow that host in the check, and update `cover_url`. The app does not change |
 
-Also `TBD`: Google Books' daily quota without a key (via its documentation), whether either requires visible credit, and which host serves Google's images (both via a test lookup in the cover ticket).
+Also `TBD`: Google Books' daily quota without a key (via its documentation), and whether either requires visible credit (via a test lookup in the cover ticket).
 
 ## Acceptance criteria
 

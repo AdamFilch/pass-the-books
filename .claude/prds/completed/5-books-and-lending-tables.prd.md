@@ -123,16 +123,16 @@ The linked tables hold each signature, check, effect and refusal code. They are 
 
 ## Acceptance Criteria
 
-- [ ] AC1: A pending person cannot read any book, member or loan, including by calling the API directly. ([accounts](/.claude/context/features/accounts.md))
-- [ ] AC2: A person in one club cannot read or change anything in another, including by calling the API directly. ([club-desk](/.claude/context/features/club-desk.md))
-- [ ] AC3: The database refuses a loan between a book and a person of different clubs.
-- [ ] AC4: A second open loan for one book is refused, and so is a second open request by the same person.
-- [ ] AC5: A number is readable in each of the four cases of `can_see_number`, and in no other. It stops being readable the moment an accepted request expires.
-- [ ] AC6: A lost book is readable only by the lender, admins and the person who had it. A removed book is readable by nobody.
-- [ ] AC7: `loan_notes` are readable only by the lender, the borrower and admins.
-- [ ] AC8: `open_request_count` returns only a number, and refuses someone from another club.
-- [ ] AC9: `supabase db reset`, `supabase test db` and `supabase db lint` succeed, and `src/lib/database.types.ts` matches the migrations.
-- [ ] AC10: `npm run lint`, `npm run typecheck` and `npm test` pass.
+- [x] AC1: A pending person cannot read any book, member or loan, including by calling the API directly. ([accounts](/.claude/context/features/accounts.md))
+- [x] AC2: A person in one club cannot read or change anything in another, including by calling the API directly. ([club-desk](/.claude/context/features/club-desk.md))
+- [x] AC3: The database refuses a loan between a book and a person of different clubs.
+- [x] AC4: A second open loan for one book is refused, and so is a second open request by the same person.
+- [x] AC5: A number is readable in each of the four cases of `can_see_number`, and in no other. It stops being readable the moment an accepted request expires.
+- [x] AC6: A lost book is readable only by the lender, admins and the person who had it. A removed book is readable by nobody.
+- [x] AC7: `loan_notes` are readable only by the lender, the borrower and admins.
+- [x] AC8: `open_request_count` returns only a number, and refuses someone from another club.
+- [x] AC9: `supabase db reset`, `supabase test db` and `supabase db lint` succeed, and `src/lib/database.types.ts` matches the migrations.
+- [x] AC10: `npm run lint`, `npm run typecheck` and `npm test` pass.
 
 ## Required Changes
 
@@ -146,7 +146,7 @@ The linked tables hold each signature, check, effect and refusal code. They are 
 
 ## Open Questions
 
-- [ ] Which host serves Google Books images. TBD — needs validation via a test lookup, before the `cover_url` check is written.
+- [x] Which host serves Google Books images: `books.google.com`. The evidence and its limits are in [books](/.claude/context/features/books.md#covers).
 
 ## Risks
 
@@ -155,4 +155,4 @@ The linked tables hold each signature, check, effect and refusal code. They are 
 | A mistake in a rule exposes phone numbers | Low | High | Test the four cases and their opposites, from two clubs. |
 
 ---
-*Status: READY — ticket [5]*
+*Status: COMPLETED — PR #PRNUM*
