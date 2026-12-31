@@ -137,4 +137,4 @@ The linked tables hold each signature, check, effect and refusal code. They are 
 - Set the status there and in [features.md](/.claude/context/features.md) to Partial, or to Built once no ticket of that feature is left.
 
 ---
-*Status: COMPLETED*
+*Status: COMPLETED — PR #19*
