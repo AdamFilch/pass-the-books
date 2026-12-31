@@ -59,7 +59,7 @@ D, F and A numbers come from [decisions.md](/.claude/context/decisions.md). P nu
 | # | Decision | Choice | Why | Decided by |
 |---|---|---|---|---|
 | D38 | UI library | Gluestack UI | See [decisions](/.claude/context/decisions.md) | User |
-| P1 | A gallery route for development | `src/app/gallery.tsx`, which shows nothing outside development. The last of [7], [8], [9] and [12] to merge deletes it | These parts have to be checked on a phone, and no screen uses them yet | Claude — straightforward |
+| P1 | A gallery route for development | `src/app/gallery.tsx`, which redirects to the home screen outside development. The last of [7], [8], [9] and [12] to merge deletes it | These parts have to be checked on a phone, and no screen uses them yet | Claude — straightforward |
 
 ## Overview
 
@@ -127,13 +127,13 @@ D, F and A numbers come from [decisions.md](/.claude/context/decisions.md). P nu
 ## Implementation Status
 | AC | Status | Evidence / notes |
 |---|---|---|
-| AC1 | ✅ done | Every listed component and variant seen on the gallery on an iPhone 17 simulator and compared with the mockup's frames and styles |
+| AC1 | ✅ done | Every listed component and variant seen on the gallery on an iPhone 17 simulator and compared with the mockup. Code review found that four font weights did not apply and the verifier found that a long title wrapped; both are fixed and were seen again on the simulator |
 | AC2 | ⚠️ unverified | Close, backdrop and swipe closed the sheet on the simulator. Android back and moving and returning focus are covered by Jest only |
 | AC3 | ⚠️ unverified | The error replaced the hint on the simulator, and Jest shows it is sent to the screen reader. Not heard with a screen reader |
 | AC4 | ✅ done | Three quick taps on a loading button counted one press. Jest covers the loading state |
 | AC5 | ⚠️ unverified | A screen recording shows the toast leaving about 3.8 seconds after it appeared, and Jest shows it is sent to the screen reader. Not heard with a screen reader |
 | AC6 | ✅ done | Every button, link, field, segment and row on the gallery measured at least 44 by 44, and every icon button has a label |
-| AC7 | ✅ done | At 2.14 times text size on the simulator nothing was cut off and the dock buttons stacked |
+| AC7 | ✅ done | At 2.14 times text size the genre list scrolls to all 12 genres, a long genre wraps, the date field opens as wheels that fit, a long title stays on one line and the dock buttons stack |
 | AC8 | ✅ done | With Reduce Motion on, a screen recording shows the toast appearing without the slide |
 | AC9 | ✅ done | In a `--no-dev --minify` bundle the gallery link opened the home screen |
 | AC10 | ⚠️ unverified | The four commands pass and the change was checked on an iPhone simulator. No Android SDK on this machine, so no emulator check |
