@@ -98,7 +98,7 @@ function waitingFor(s: Situation): string[]
 
 `Situation` is one of the 13 states in `book.md`, plus a keeper change that waits for me. The book page and the cards read the same cached row from `useBooks()` through `situation`, and both send the same `Action`, so a button does the same thing in both places. The database repeats every check, so a stale screen is refused, not wrong.
 
-"Today" is the club's date, from the device clock in the club's time zone (`Intl.DateTimeFormat`). `TBD, needs validation via a test on both platforms:` that Hermes supports the `timeZone` option there.
+"Today" is the club's date, from the device clock in the club's time zone (`Intl.DateTimeFormat`). Checked on 2026-12-28 on the iPhone simulator (iOS 26.1, Expo Go, Hermes): the `timeZone` option works, and every function in `lib/dates.ts` prints the expected result. `TBD, needs validation via a test on Android:` that Hermes supports the option there.
 
 ## Reads
 
@@ -120,7 +120,7 @@ Rows carry ids, and names are looked up in `useMembers()`. This keeps the book l
 - TanStack Query, in memory only. Nothing is saved to disk apart from the login session. A cold start without a network shows the offline state the specs describe.
 - **One refresh rule:** after any function call, successful or refused, every active query is marked stale. Only the two to four on screen are fetched again. There is no table of which action affects which query to keep up to date.
 - Keys: `['me']`, `['packed']`, `['books', clubId]`, `['book', id]`, `['members', clubId]`, `['meetups', clubId]`, `['notice', clubId]`, `['notifications']`.
-- Data is fresh for 30 seconds. Queries retry once, actions never.
+- Data is fresh for 30 seconds. Queries retry once, actions never. The retries built into `supabase-js` are switched off, so a read is sent twice at most.
 - `AppState` tells the query client when the app returns to the front.
 - The session is stored with AsyncStorage. It is protected by the phone's app sandbox only.
 
@@ -147,29 +147,33 @@ Polling two screens covers people who turned notifications off. Realtime is not 
 
 Forms handle their own field codes (`username_taken`, `number_invalid`, `code_unknown`) under the field. Everything else goes through one handler on the query client.
 
-| Code | Text or screen |
-|---|---|
-| `already_decided` | June already let Priya in. |
-| `loan_closed`, for an admin | June already closed this loan. |
-| `loan_closed`, `request_closed`, `extension_closed`, `transfer_closed`, `offer_closed` | This has already been answered. |
-| `book_on_loan` | Theo already lent this book. For club books: You can change the keeper once it is back. |
-| `book_gone`, `not_found` | This book left the shelf. |
-| `book_moving` | Moving to a new keeper. |
-| `borrow_limit` | You already hold 3 books. / Omar already holds 3 books. They need to return one first. |
-| `whatsapp_required` | Opens the number sheet, then carries on |
-| `keeper_has_no_number` | Theo needs to add a WhatsApp number first. (new text) |
-| `lender_paused`, `member_unavailable` | Theo cannot do this right now. (new text) |
-| `club_full`, `library_full` | "The club is full" and "The library is full" sheets |
-| `slots_full` | All 3 admin slots are used. |
-| `username_taken`, `username_invalid`, `number_invalid` | Field errors in the specs |
-| `not_admin` | You are no longer an admin. |
-| `not_a_member` | Refreshes `get_me`. The gate moves the person to their status screen |
-| `owner_cannot_leave`, `open_loans`, `keeps_club_book` | The blocked list on Leave club or Delete account |
-| `code_unknown` | No club has this code. Check it with the person who sent it. |
-| `in_a_club` | Refreshes `get_me`. The gate moves the person on |
-| `already_asked` | This club did not approve your last request. |
-| `meetup_in_past` | Pick a later time. |
-| `meetup_gone` | This is no longer available. |
+`detail` is a JSON object. `name` is the person the message is about, `by` is the person who acted and `limit` is the number, for example `{"name":"Omar","limit":3}`. A database function that raises one of these codes sends the keys in the last column. When a key a text needs is missing or malformed, the app shows a text without facts or the general message. Codes that open a screen return no text, only the code. The exceptions are `club_full` and `library_full`, which return the title of their sheet.
+
+For `book_on_loan`, only a keeper change sends `club`. Every other function sends `by`, even for a club book.
+
+| Code | Text or screen | Keys in `detail` |
+|---|---|---|
+| `already_decided` | June already let Priya in. | `name`, `by` |
+| `loan_closed`, for an admin | June already closed this loan. | `by`, sent only to an admin |
+| `loan_closed`, `request_closed`, `extension_closed`, `transfer_closed`, `offer_closed` | This has already been answered. | |
+| `book_on_loan` | Theo already lent this book. For club books: You can change the keeper once it is back. | `by`. For the club book text, `club`: `true` |
+| `book_gone`, `not_found` | This book left the shelf. | |
+| `book_moving` | Moving to a new keeper. | |
+| `borrow_limit` | You already hold 3 books. / Omar already holds 3 books. They need to return one first. | `limit`, and `name` when it is someone else |
+| `whatsapp_required` | Opens the number sheet, then carries on | |
+| `keeper_has_no_number` | Theo needs to add a WhatsApp number first. (new text) | `name` |
+| `lender_paused`, `member_unavailable` | Theo cannot do this right now. (new text) | `name` |
+| `club_full`, `library_full` | "The club is full" and "The library is full" sheets | |
+| `slots_full` | All 3 admin slots are used. | `limit` |
+| `username_taken`, `username_invalid`, `number_invalid` | Field errors in the specs | |
+| `not_admin` | You are no longer an admin. | |
+| `not_a_member` | Refreshes `get_me`. The gate moves the person to their status screen | |
+| `owner_cannot_leave`, `open_loans`, `keeps_club_book` | The blocked list on Leave club or Delete account | |
+| `code_unknown` | No club has this code. Check it with the person who sent it. | |
+| `in_a_club` | Refreshes `get_me`. The gate moves the person on | |
+| `already_asked` | This club did not approve your last request. | |
+| `meetup_in_past` | Pick a later time. | |
+| `meetup_gone` | This is no longer available. | |
 
 The remaining codes are for things the screens already prevent, and use the general message.
 

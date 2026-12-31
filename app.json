@@ -22,9 +22,26 @@
     "plugins": [
       "expo-router",
       [
+        "expo-font",
+        {
+          "android": {
+            "fonts": [
+              {
+                "fontFamily": "ui-serif",
+                "fontDefinitions": [
+                  { "path": "./assets/fonts/SourceSerif4-MediumItalic.ttf", "weight": 500, "style": "italic" },
+                  { "path": "./assets/fonts/SourceSerif4-SemiBold.ttf", "weight": 600 },
+                  { "path": "./assets/fonts/SourceSerif4-Bold.ttf", "weight": 700 }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
+          "backgroundColor": "#F9F8F6",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }

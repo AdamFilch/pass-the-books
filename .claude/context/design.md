@@ -24,7 +24,7 @@ Light theme only in version 1 (D43). Use the token names in code so a dark theme
 | `primary` | `#1F4E3D` | Main buttons, links, selected items |
 | `primary-pressed` | `#163A2D` | Pressed main button |
 | `tint` | `#E6EFEA` | Selected tab, notes, the "Mine" band, the book page stage |
-| `accent` | `#C86B4A` | Shelf letters, stars, unread dot, the double rule on the card. Never small text |
+| `terracotta` | `#C86B4A` | Shelf letters, stars, unread dot, the double rule on the card. Never small text |
 | `rust` | `#A4502F` | Card number and "back" stamps |
 | `sand` | `#DFD5C5` | Shelf plank |
 | `sand-dark` | `#C9BCAA` | Plank edge, checkout card border |
@@ -42,9 +42,11 @@ Light theme only in version 1 (D43). Use the token names in code so a dark theme
 | `late` | `#FFEBEE` | `#B71C1C` | Due today, Due tomorrow, 4 days late, Lost, Paused |
 | `club` | `tint` | `primary` | PTS book |
 
-Measured contrast: `ink` on `canvas` 16.0, `sub` on `canvas` 5.6, white on `primary` 9.5, `pencil` on white 5.1, and all four pills 5.7 or more. `accent` with white is only 3.7, so it is for large bold letters and graphics.
+In code a pill's background is the status name and its text is the name with `-foreground`: `bg-loan`, `text-loan-foreground`.
 
-Cloth colours for plain bindings: `#1F4E3D`, `#8A4A33`, `#34526A`, `#5B4A7A`. A book stores which of the four it uses.
+Measured contrast: `ink` on `canvas` 16.0, `sub` on `canvas` 5.6, white on `primary` 9.5, `pencil` on white 5.1, and all four pills 5.7 or more. `terracotta` with white is only 3.7, so it is for large bold letters and graphics.
+
+Cloth colours for plain bindings: `#1F4E3D`, `#8A4A33`, `#34526A`, `#5B4A7A`. In code they are `cloth-0` to `cloth-3`, in that order. A book stores the number of the one it uses.
 
 ## Type
 
@@ -60,6 +62,8 @@ Cloth colours for plain bindings: `#1F4E3D`, `#8A4A33`, `#34526A`, `#5B4A7A`. A 
 | Pill, tab label | System sans | 12 / 16 | 500 |
 | Card name | Title serif italic | 18 / 23 | 500 |
 | Stamp | Monospace, uppercase | 12 / 16 | 700 |
+
+In code each role is a class: `type-h1`, `type-h2`, `type-h3`, `type-body`, `type-button`, `type-secondary`, `type-shelf-title`, `type-shelf-cue`, `type-pill`, `type-card-name` and `type-stamp`.
 
 The title serif is New York on iPhone. Android does not have it, so bundle Source Serif 4 there. Inputs are 16 so iPhone does not zoom.
 
