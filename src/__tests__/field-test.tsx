@@ -68,3 +68,8 @@ test('opening a filled date field keeps its value', async () => {
   await fireEvent.press(screen.getByRole('button'));
   expect(onChange).not.toHaveBeenCalled();
 });
+
+test('a long note is capped so it scrolls inside itself', async () => {
+  await render(<Field label="Note" type="multiline" value="" onChange={() => {}} />);
+  expect(screen.getByLabelText('Note').props.className).toContain('max-h-60');
+});

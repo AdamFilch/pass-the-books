@@ -134,7 +134,7 @@ export function Field(props: Props) {
     if (props.type === 'multiline') {
       return (
         <Textarea className={`h-auto min-h-[100px] ${box} ${border}`} isInvalid={!!error}>
-          <TextareaInput {...shared} multiline className={`px-3.5 py-3 placeholder:text-sub ${inputText}`} />
+          <TextareaInput {...shared} multiline className={`max-h-60 px-3.5 py-3 placeholder:text-sub ${inputText}`} />
         </Textarea>
       );
     }
