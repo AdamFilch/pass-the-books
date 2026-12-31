@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { ScrollView, type ScrollViewProps } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { Keyboard, ScrollView, TextInput, type ScrollViewProps } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Box } from '@/components/ui/box';
@@ -16,6 +16,26 @@ export function HeaderScroll({ title, left, right, largeTitleRight, children, ..
   const insets = useSafeAreaInsets();
   const [collapsed, setCollapsed] = useState(false);
   const titleBottom = useRef(Infinity);
+  const scroll = useRef<ScrollView>(null);
+  const offset = useRef(0);
+
+  function revealFocused() {
+    const keyboard = Keyboard.metrics();
+    const input = TextInput.State.currentlyFocusedInput();
+    const view = scroll.current?.getNativeScrollRef();
+    if (!keyboard || !input || !view) return;
+    input.measureLayout(view, () =>
+      input.measureInWindow((_x, y, _width, height) => {
+        const hidden = y + height + 8 - keyboard.screenY;
+        if (hidden > 0) scroll.current?.scrollTo({ y: offset.current + hidden });
+      }),
+    );
+  }
+
+  useEffect(() => {
+    const shown = Keyboard.addListener('keyboardDidShow', revealFocused);
+    return () => shown.remove();
+  }, []);
 
   return (
     <Box className="flex-1 bg-canvas">
@@ -35,9 +55,16 @@ export function HeaderScroll({ title, left, right, largeTitleRight, children, ..
         </Box>
       </Box>
       <ScrollView
+        automaticallyAdjustKeyboardInsets
         {...props}
+        ref={scroll}
         scrollEventThrottle={16}
-        onScroll={(event) => setCollapsed(event.nativeEvent.contentOffset.y > titleBottom.current)}
+        onScroll={(event) => {
+          offset.current = event.nativeEvent.contentOffset.y;
+          setCollapsed(offset.current > titleBottom.current);
+        }}
+        onContentSizeChange={revealFocused}
+        onFocus={revealFocused}
         contentContainerClassName="px-4 pb-8">
         <Box
           className="mb-5 mt-1 min-h-12 flex-row items-center justify-between gap-3"
