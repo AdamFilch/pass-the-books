@@ -1,0 +1,2 @@
+insert into public.memberships (club_id, profile_id)
+values ('00000000-0000-4000-c000-000000000001', '00000000-0000-4000-b000-000000000099');

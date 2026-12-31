@@ -76,7 +76,7 @@ jobs:
           docker run --rm -v "$PWD:/repo:ro" -w /repo \
             rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 -color
       - name: Lint scripts
-        run: shellcheck .github/*.sh
+        run: shellcheck .github/*.sh supabase/tests/*.sh
       - name: Test the merge rules
         run: .github/automerge.test.sh
 
@@ -159,6 +159,12 @@ jobs:
         run: supabase db start
       - name: Test access rules and loan functions
         run: supabase test db
+      - name: Check that the database types match the migrations
+        run: |
+          supabase gen types typescript --local > src/lib/database.types.ts
+          git diff --exit-code -- src/lib/database.types.ts
+      - name: Test simultaneous actions
+        run: supabase/tests/races.sh
       - name: Lint database functions
         run: supabase db lint --fail-on error
       - name: Run the Supabase security advisors

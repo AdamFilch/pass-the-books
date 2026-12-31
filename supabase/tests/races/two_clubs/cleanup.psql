@@ -1,0 +1,2 @@
+delete from public.memberships where profile_id = '00000000-0000-4000-b000-000000000099';
+delete from public.profiles where id = '00000000-0000-4000-b000-000000000099';

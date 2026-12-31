@@ -175,12 +175,18 @@ A lower limit never removes anything. It only makes the next check fail.
 
 ## Tests and CI
 
-**CI is already prepared.** The `api-security` job in `.github/workflows/ci.yml` starts a local database, runs `supabase test db`, `supabase db lint` and the security advisors. It is skipped only because `supabase/config.toml` does not exist. The first database PR switches it on.
+The `api-security` job in `.github/workflows/ci.yml` starts a local database, runs `supabase test db`, fails when `src/lib/database.types.ts` does not match the migrations, runs the simultaneous-action tests, then runs `supabase db lint` and the security advisors.
 
-Two steps are missing from it, and both need a hand-merged change to `ci.yml`:
+`supabase/tests/races.sh` runs those tests against the local database with `psql`, which must be on `PATH`. To install it on a Mac, run `brew install libpq`, then add `/opt/homebrew/opt/libpq/bin` to `PATH`, because Homebrew does not do that for this package. Each folder in `supabase/tests/races/` is one case:
 
-1. Fail when `database.types.ts` does not match the migrations.
-2. Run the simultaneous-action tests.
+| File | Holds |
+|---|---|
+| `setup.psql` | The rows the case needs, committed before the two sessions start |
+| `a.psql`, `b.psql` | The two actions, run at the same moment, each in its own transaction |
+| `cleanup.psql` | Removes what setup and the actions added. It runs even when the case fails |
+| `a.expect`, `b.expect` | Text that the error must contain when that session loses. A blank or missing file fails the case |
+
+To add a case, add a folder. The files end in `.psql` so that `supabase test db` does not run them as pgTAP tests.
 
 | Test | Where | Covers |
 |---|---|---|
