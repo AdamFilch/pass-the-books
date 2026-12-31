@@ -23,7 +23,59 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "clubs": {
+            "book_alerts": {
+                  Row: {
+                    "book_id": string,"club_id": string,"profile_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "book_id": string,"club_id": string,"profile_id": string
+                  }
+                  Update: {
+                    "book_id"?: string,"club_id"?: string,"profile_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "book_alerts_book_id_club_id_fkey"
+      columns: ["book_id","club_id"]
+isOneToOne: false
+      referencedRelation: "books"
+      referencedColumns: ["id","club_id"]
+    },{
+      foreignKeyName: "book_alerts_club_id_profile_id_fkey"
+      columns: ["club_id","profile_id"]
+isOneToOne: false
+      referencedRelation: "memberships"
+      referencedColumns: ["club_id","profile_id"]
+    }
+                  ]
+                },"books": {
+                  Row: {
+                    "added_at": string,"author": string,"card_no": number,"cloth": number,"club_id": string,"cover_url": string | null,"genre": Database["public"]['Enums']["book_genre"],"id": string,"keeper_id": string,"language": string,"loan_days": number,"lost_at": string | null,"owner_id": string | null,"packed_at": string | null,"removed_at": string | null,"title": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "added_at"?: string,"author": string,"card_no": number,"cloth": number,"club_id": string,"cover_url"?: string | null,"genre": Database["public"]['Enums']["book_genre"],"id"?: string,"keeper_id": string,"language": string,"loan_days"?: number,"lost_at"?: string | null,"owner_id"?: string | null,"packed_at"?: string | null,"removed_at"?: string | null,"title": string
+                  }
+                  Update: {
+                    "added_at"?: string,"author"?: string,"card_no"?: number,"cloth"?: number,"club_id"?: string,"cover_url"?: string | null,"genre"?: Database["public"]['Enums']["book_genre"],"id"?: string,"keeper_id"?: string,"language"?: string,"loan_days"?: number,"lost_at"?: string | null,"owner_id"?: string | null,"packed_at"?: string | null,"removed_at"?: string | null,"title"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "books_club_id_keeper_id_fkey"
+      columns: ["club_id","keeper_id"]
+isOneToOne: false
+      referencedRelation: "memberships"
+      referencedColumns: ["club_id","profile_id"]
+    },{
+      foreignKeyName: "books_club_id_owner_id_fkey"
+      columns: ["club_id","owner_id"]
+isOneToOne: false
+      referencedRelation: "memberships"
+      referencedColumns: ["club_id","profile_id"]
+    }
+                  ]
+                },"clubs": {
                   Row: {
                     "admin_limit": number,"book_limit": number,"borrow_limit": number,"created_at": string,"id": string,"join_code": string,"member_limit": number,"name": string,"next_card_no": number,"short_name": string,"time_zone": string
                   }
@@ -36,6 +88,192 @@ export type Database = {
                   }
                   Relationships: [
                     
+                  ]
+                },"contact_requests": {
+                  Row: {
+                    "answered_at": string | null,"book_id": string,"club_id": string,"created_at": string,"expires_at": string,"id": string,"lender_id": string,"requester_id": string,"status": Database["public"]['Enums']["request_status"]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "answered_at"?: string | null,"book_id": string,"club_id": string,"created_at"?: string,"expires_at"?: string,"id"?: string,"lender_id": string,"requester_id": string,"status"?: Database["public"]['Enums']["request_status"]
+                  }
+                  Update: {
+                    "answered_at"?: string | null,"book_id"?: string,"club_id"?: string,"created_at"?: string,"expires_at"?: string,"id"?: string,"lender_id"?: string,"requester_id"?: string,"status"?: Database["public"]['Enums']["request_status"]
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "contact_requests_book_id_club_id_fkey"
+      columns: ["book_id","club_id"]
+isOneToOne: false
+      referencedRelation: "books"
+      referencedColumns: ["id","club_id"]
+    },{
+      foreignKeyName: "contact_requests_club_id_lender_id_fkey"
+      columns: ["club_id","lender_id"]
+isOneToOne: false
+      referencedRelation: "memberships"
+      referencedColumns: ["club_id","profile_id"]
+    },{
+      foreignKeyName: "contact_requests_club_id_requester_id_fkey"
+      columns: ["club_id","requester_id"]
+isOneToOne: false
+      referencedRelation: "memberships"
+      referencedColumns: ["club_id","profile_id"]
+    }
+                  ]
+                },"donations": {
+                  Row: {
+                    "book_id": string,"club_id": string,"created_at": string,"donor_id": string,"id": string,"reviewed_by": string | null,"status": Database["public"]['Enums']["donation_status"]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "book_id": string,"club_id": string,"created_at"?: string,"donor_id": string,"id"?: string,"reviewed_by"?: string | null,"status"?: Database["public"]['Enums']["donation_status"]
+                  }
+                  Update: {
+                    "book_id"?: string,"club_id"?: string,"created_at"?: string,"donor_id"?: string,"id"?: string,"reviewed_by"?: string | null,"status"?: Database["public"]['Enums']["donation_status"]
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "donations_book_id_club_id_fkey"
+      columns: ["book_id","club_id"]
+isOneToOne: false
+      referencedRelation: "books"
+      referencedColumns: ["id","club_id"]
+    },{
+      foreignKeyName: "donations_club_id_donor_id_fkey"
+      columns: ["club_id","donor_id"]
+isOneToOne: false
+      referencedRelation: "memberships"
+      referencedColumns: ["club_id","profile_id"]
+    },{
+      foreignKeyName: "donations_club_id_reviewed_by_fkey"
+      columns: ["club_id","reviewed_by"]
+isOneToOne: false
+      referencedRelation: "memberships"
+      referencedColumns: ["club_id","profile_id"]
+    }
+                  ]
+                },"keeper_transfers": {
+                  Row: {
+                    "admin_reason": string | null,"book_id": string,"club_id": string,"created_at": string,"created_by": string,"from_confirmed_at": string | null,"from_id": string,"id": string,"status": Database["public"]['Enums']["transfer_status"],"to_confirmed_at": string | null,"to_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "admin_reason"?: string | null,"book_id": string,"club_id": string,"created_at"?: string,"created_by": string,"from_confirmed_at"?: string | null,"from_id": string,"id"?: string,"status"?: Database["public"]['Enums']["transfer_status"],"to_confirmed_at"?: string | null,"to_id": string
+                  }
+                  Update: {
+                    "admin_reason"?: string | null,"book_id"?: string,"club_id"?: string,"created_at"?: string,"created_by"?: string,"from_confirmed_at"?: string | null,"from_id"?: string,"id"?: string,"status"?: Database["public"]['Enums']["transfer_status"],"to_confirmed_at"?: string | null,"to_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "keeper_transfers_book_id_club_id_fkey"
+      columns: ["book_id","club_id"]
+isOneToOne: false
+      referencedRelation: "books"
+      referencedColumns: ["id","club_id"]
+    },{
+      foreignKeyName: "keeper_transfers_club_id_created_by_fkey"
+      columns: ["club_id","created_by"]
+isOneToOne: false
+      referencedRelation: "memberships"
+      referencedColumns: ["club_id","profile_id"]
+    },{
+      foreignKeyName: "keeper_transfers_club_id_from_id_fkey"
+      columns: ["club_id","from_id"]
+isOneToOne: false
+      referencedRelation: "memberships"
+      referencedColumns: ["club_id","profile_id"]
+    },{
+      foreignKeyName: "keeper_transfers_club_id_to_id_fkey"
+      columns: ["club_id","to_id"]
+isOneToOne: false
+      referencedRelation: "memberships"
+      referencedColumns: ["club_id","profile_id"]
+    }
+                  ]
+                },"loan_extensions": {
+                  Row: {
+                    "club_id": string,"created_at": string,"id": string,"loan_id": string,"requested_due_on": string,"status": Database["public"]['Enums']["extension_status"]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "club_id": string,"created_at"?: string,"id"?: string,"loan_id": string,"requested_due_on": string,"status"?: Database["public"]['Enums']["extension_status"]
+                  }
+                  Update: {
+                    "club_id"?: string,"created_at"?: string,"id"?: string,"loan_id"?: string,"requested_due_on"?: string,"status"?: Database["public"]['Enums']["extension_status"]
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "loan_extensions_loan_id_club_id_fkey"
+      columns: ["loan_id","club_id"]
+isOneToOne: false
+      referencedRelation: "loans"
+      referencedColumns: ["id","club_id"]
+    }
+                  ]
+                },"loan_notes": {
+                  Row: {
+                    "author_id": string,"club_id": string,"created_at": string,"loan_id": string,"note": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "author_id": string,"club_id": string,"created_at"?: string,"loan_id": string,"note": string
+                  }
+                  Update: {
+                    "author_id"?: string,"club_id"?: string,"created_at"?: string,"loan_id"?: string,"note"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "loan_notes_club_id_author_id_fkey"
+      columns: ["club_id","author_id"]
+isOneToOne: false
+      referencedRelation: "memberships"
+      referencedColumns: ["club_id","profile_id"]
+    },{
+      foreignKeyName: "loan_notes_loan_id_club_id_fkey"
+      columns: ["loan_id","club_id"]
+isOneToOne: false
+      referencedRelation: "loans"
+      referencedColumns: ["id","club_id"]
+    }
+                  ]
+                },"loans": {
+                  Row: {
+                    "book_id": string,"borrower_id": string,"borrower_returned_at": string | null,"closed_at": string | null,"closed_by": string | null,"club_id": string,"created_at": string,"due_on": string | null,"handed_over_at": string | null,"id": string,"lender_id": string,"status": Database["public"]['Enums']["loan_status"]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "book_id": string,"borrower_id": string,"borrower_returned_at"?: string | null,"closed_at"?: string | null,"closed_by"?: string | null,"club_id": string,"created_at"?: string,"due_on"?: string | null,"handed_over_at"?: string | null,"id"?: string,"lender_id": string,"status"?: Database["public"]['Enums']["loan_status"]
+                  }
+                  Update: {
+                    "book_id"?: string,"borrower_id"?: string,"borrower_returned_at"?: string | null,"closed_at"?: string | null,"closed_by"?: string | null,"club_id"?: string,"created_at"?: string,"due_on"?: string | null,"handed_over_at"?: string | null,"id"?: string,"lender_id"?: string,"status"?: Database["public"]['Enums']["loan_status"]
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "loans_book_id_club_id_fkey"
+      columns: ["book_id","club_id"]
+isOneToOne: false
+      referencedRelation: "books"
+      referencedColumns: ["id","club_id"]
+    },{
+      foreignKeyName: "loans_club_id_borrower_id_fkey"
+      columns: ["club_id","borrower_id"]
+isOneToOne: false
+      referencedRelation: "memberships"
+      referencedColumns: ["club_id","profile_id"]
+    },{
+      foreignKeyName: "loans_club_id_closed_by_fkey"
+      columns: ["club_id","closed_by"]
+isOneToOne: false
+      referencedRelation: "memberships"
+      referencedColumns: ["club_id","profile_id"]
+    },{
+      foreignKeyName: "loans_club_id_lender_id_fkey"
+      columns: ["club_id","lender_id"]
+isOneToOne: false
+      referencedRelation: "memberships"
+      referencedColumns: ["club_id","profile_id"]
+    }
                   ]
                 },"member_contacts": {
                   Row: {
@@ -103,16 +341,38 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"reviews": {
+                  Row: {
+                    "club_id": string,"comment": string | null,"created_at": string,"loan_id": string,"stars": number,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "club_id": string,"comment"?: string | null,"created_at"?: string,"loan_id": string,"stars": number,"updated_at"?: string
+                  }
+                  Update: {
+                    "club_id"?: string,"comment"?: string | null,"created_at"?: string,"loan_id"?: string,"stars"?: number,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "reviews_loan_id_club_id_fkey"
+      columns: ["loan_id","club_id"]
+isOneToOne: false
+      referencedRelation: "loans"
+      referencedColumns: ["id","club_id"]
+    }
+                  ]
                 }
           }
           Views: {
             [_ in never]: never
           }
           Functions: {
-            [_ in never]: never
+            "open_request_count":
+{ Args: { "p_book_id": string }; Returns: number
+                           }
           }
           Enums: {
-            "membership_role": "owner"|"admin"|"member","membership_status": "pending"|"approved"|"rejected"|"paused"|"left"
+            "book_genre": "Fiction"|"Fantasy and Sci-Fi"|"Mystery and Thriller"|"Romance"|"Biography"|"History"|"Self-Help"|"Business"|"Children and Young Adult"|"Comics"|"Religion"|"Other","donation_status": "offered"|"accepted"|"declined"|"withdrawn","extension_status": "pending"|"approved"|"declined"|"cancelled","loan_status": "awaiting_borrower"|"active"|"returned"|"cancelled"|"expired"|"lost"|"damaged"|"closed","membership_role": "owner"|"admin"|"member","membership_status": "pending"|"approved"|"rejected"|"paused"|"left","request_status": "pending"|"accepted"|"declined"|"cancelled"|"expired"|"closed","transfer_status": "pending"|"completed"|"cancelled"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -232,7 +492,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "membership_role": ["owner", "admin", "member"],"membership_status": ["pending", "approved", "rejected", "paused", "left"]
+            "book_genre": ["Fiction", "Fantasy and Sci-Fi", "Mystery and Thriller", "Romance", "Biography", "History", "Self-Help", "Business", "Children and Young Adult", "Comics", "Religion", "Other"],"donation_status": ["offered", "accepted", "declined", "withdrawn"],"extension_status": ["pending", "approved", "declined", "cancelled"],"loan_status": ["awaiting_borrower", "active", "returned", "cancelled", "expired", "lost", "damaged", "closed"],"membership_role": ["owner", "admin", "member"],"membership_status": ["pending", "approved", "rejected", "paused", "left"],"request_status": ["pending", "accepted", "declined", "cancelled", "expired", "closed"],"transfer_status": ["pending", "completed", "cancelled"]
           }
         }
 } as const

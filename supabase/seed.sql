@@ -62,3 +62,108 @@ select
 from seed_people;
 
 drop table seed_people;
+
+create function pg_temp.id(p_kind text, p_club text, p_n integer) returns uuid language sql as $$
+  select ('00000000-0000-4000-' || p_kind || '000-000000000' || p_club || lpad(p_n::text, 2, '0'))::uuid
+$$;
+
+create function pg_temp.person(p_club text, p_role text) returns uuid language sql as $$
+  select ('00000000-0000-4000-b000-0000000000' || case p_club || p_role
+    when '1O' then '01' when '1A' then '02' when '1M' then '03' when '1P' then '06'
+    when '2O' then '07' when '2A' then '08' when '2M' then '09' when '2P' then '12'
+  end)::uuid
+$$;
+
+insert into public.books (
+  id, club_id, card_no, title, author, genre, language, cloth, owner_id, keeper_id, lost_at, removed_at
+)
+select
+  pg_temp.id('d', club, n), ('00000000-0000-4000-c000-00000000000' || club)::uuid, n,
+  title, author, genre::public.book_genre, 'English', n % 4,
+  pg_temp.person(club, owner), pg_temp.person(club, keeper),
+  case when n = 5 then now() end, case when n = 6 then now() end
+from unnest(array['1', '2']) club, (values
+  (1, 'The Paper Lantern', 'Nora Vale', 'Fiction', 'O', 'O'),
+  (2, 'Salt and Cinder', 'Idris Kane', 'Fantasy and Sci-Fi', 'M', 'M'),
+  (3, 'The Quiet Ledger', 'Hana Brook', 'Mystery and Thriller', 'A', 'A'),
+  (4, 'Letters to June', 'Carlos Reyes', 'Romance', 'O', 'O'),
+  (5, 'A Map of Small Rivers', 'Ines Duarte', 'History', 'M', 'M'),
+  (6, 'Monday Habits', 'Theo Lind', 'Self-Help', 'M', 'M'),
+  (7, 'The Orchard Year', 'Mina Sato', 'Biography', null, 'M'),
+  (8, 'Pocket Comets', 'Ravi Menon', 'Children and Young Adult', 'M', 'M')
+) as b (n, title, author, genre, owner, keeper);
+
+update public.clubs set next_card_no = 9;
+
+insert into public.loans (
+  id, club_id, book_id, lender_id, borrower_id, status, handed_over_at, due_on, closed_at, closed_by
+)
+select
+  pg_temp.id('e', club, n), ('00000000-0000-4000-c000-00000000000' || club)::uuid,
+  pg_temp.id('d', club, book), pg_temp.person(club, lender), pg_temp.person(club, borrower),
+  status::public.loan_status,
+  case when status not in ('awaiting_borrower', 'cancelled', 'expired') then now() - interval '10 days' end,
+  case when status not in ('awaiting_borrower', 'cancelled', 'expired') then current_date + 4 end,
+  case when status not in ('awaiting_borrower', 'active') then now() end,
+  pg_temp.person(club, closer)
+from unnest(array['1', '2']) club, (values
+  (1, 1, 'O', 'M', 'awaiting_borrower', null),
+  (2, 2, 'M', 'A', 'active', null),
+  (3, 3, 'A', 'M', 'returned', 'A'),
+  (4, 4, 'O', 'A', 'damaged', 'O'),
+  (5, 5, 'M', 'O', 'lost', 'M'),
+  (6, 7, 'M', 'O', 'closed', 'A'),
+  (7, 3, 'A', 'O', 'cancelled', 'A'),
+  (8, 4, 'O', 'M', 'expired', null)
+) as l (n, book, lender, borrower, status, closer);
+
+insert into public.loan_notes (loan_id, club_id, note, author_id)
+select
+  pg_temp.id('e', club, n), ('00000000-0000-4000-c000-00000000000' || club)::uuid, note,
+  pg_temp.person(club, author)
+from unnest(array['1', '2']) club, (values
+  (4, 'Coffee on the last chapter', 'O'),
+  (5, 'Left on a train', 'M'),
+  (6, 'Borrower moved away', 'A')
+) as x (n, note, author);
+
+insert into public.loan_extensions (club_id, loan_id, requested_due_on)
+select ('00000000-0000-4000-c000-00000000000' || club)::uuid, pg_temp.id('e', club, 2), current_date + 11
+from unnest(array['1', '2']) club;
+
+insert into public.reviews (loan_id, club_id, stars, comment)
+select pg_temp.id('e', club, 3), ('00000000-0000-4000-c000-00000000000' || club)::uuid, 4, 'Loved the ending.'
+from unnest(array['1', '2']) club;
+
+insert into public.contact_requests (
+  id, club_id, book_id, requester_id, lender_id, status, answered_at, expires_at
+)
+select
+  pg_temp.id('f', club, n), ('00000000-0000-4000-c000-00000000000' || club)::uuid,
+  pg_temp.id('d', club, book), pg_temp.person(club, requester), pg_temp.person(club, lender),
+  status::public.request_status,
+  case when status in ('accepted', 'declined', 'closed') then now() end,
+  now() + case status when 'expired' then interval '-1 day' else interval '7 days' end
+from unnest(array['1', '2']) club, (values
+  (1, 8, 'A', 'M', 'pending'),
+  (2, 8, 'O', 'M', 'accepted'),
+  (3, 3, 'O', 'A', 'declined'),
+  (4, 3, 'M', 'A', 'cancelled'),
+  (5, 4, 'M', 'O', 'expired'),
+  (6, 2, 'A', 'M', 'closed'),
+  (7, 1, 'M', 'O', 'accepted')
+) as r (n, book, requester, lender, status);
+
+insert into public.keeper_transfers (club_id, book_id, from_id, to_id, created_by)
+select
+  ('00000000-0000-4000-c000-00000000000' || club)::uuid, pg_temp.id('d', club, 7),
+  pg_temp.person(club, 'M'), pg_temp.person(club, 'A'), pg_temp.person(club, 'O')
+from unnest(array['1', '2']) club;
+
+insert into public.donations (club_id, book_id, donor_id)
+select ('00000000-0000-4000-c000-00000000000' || club)::uuid, pg_temp.id('d', club, 8), pg_temp.person(club, 'M')
+from unnest(array['1', '2']) club;
+
+insert into public.book_alerts (club_id, book_id, profile_id)
+select ('00000000-0000-4000-c000-00000000000' || club)::uuid, pg_temp.id('d', club, 2), pg_temp.person(club, 'O')
+from unnest(array['1', '2']) club;
