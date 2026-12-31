@@ -75,6 +75,32 @@ isOneToOne: false
       referencedColumns: ["club_id","profile_id"]
     }
                   ]
+                },"club_notices": {
+                  Row: {
+                    "club_id": string,"message": string,"posted_at": string,"posted_by": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "club_id": string,"message": string,"posted_at"?: string,"posted_by": string
+                  }
+                  Update: {
+                    "club_id"?: string,"message"?: string,"posted_at"?: string,"posted_by"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "club_notices_club_id_fkey"
+      columns: ["club_id"]
+isOneToOne: true
+      referencedRelation: "clubs"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "club_notices_club_id_posted_by_fkey"
+      columns: ["club_id","posted_by"]
+isOneToOne: false
+      referencedRelation: "memberships"
+      referencedColumns: ["club_id","profile_id"]
+    }
+                  ]
                 },"clubs": {
                   Row: {
                     "admin_limit": number,"book_limit": number,"borrow_limit": number,"created_at": string,"id": string,"join_code": string,"member_limit": number,"name": string,"next_card_no": number,"short_name": string,"time_zone": string
@@ -275,6 +301,52 @@ isOneToOne: false
       referencedColumns: ["club_id","profile_id"]
     }
                   ]
+                },"meetup_guests": {
+                  Row: {
+                    "club_id": string,"meetup_id": string,"profile_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "club_id": string,"meetup_id": string,"profile_id": string
+                  }
+                  Update: {
+                    "club_id"?: string,"meetup_id"?: string,"profile_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "meetup_guests_club_id_profile_id_fkey"
+      columns: ["club_id","profile_id"]
+isOneToOne: false
+      referencedRelation: "memberships"
+      referencedColumns: ["club_id","profile_id"]
+    },{
+      foreignKeyName: "meetup_guests_meetup_id_club_id_fkey"
+      columns: ["meetup_id","club_id"]
+isOneToOne: false
+      referencedRelation: "meetups"
+      referencedColumns: ["id","club_id"]
+    }
+                  ]
+                },"meetups": {
+                  Row: {
+                    "club_id": string,"created_at": string,"host_id": string,"id": string,"meets_at": string,"meets_on": string,"note": string | null,"place": string,"title": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "club_id": string,"created_at"?: string,"host_id": string,"id"?: string,"meets_at": string,"meets_on": string,"note"?: string | null,"place": string,"title": string
+                  }
+                  Update: {
+                    "club_id"?: string,"created_at"?: string,"host_id"?: string,"id"?: string,"meets_at"?: string,"meets_on"?: string,"note"?: string | null,"place"?: string,"title"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "meetups_club_id_host_id_fkey"
+      columns: ["club_id","host_id"]
+isOneToOne: false
+      referencedRelation: "memberships"
+      referencedColumns: ["club_id","profile_id"]
+    }
+                  ]
                 },"member_contacts": {
                   Row: {
                     "profile_id": string,"updated_at": string,"whatsapp_number": string
@@ -327,6 +399,50 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"notifications": {
+                  Row: {
+                    "actor_id": string | null,"body": string,"book_id": string | null,"club_id": string,"created_at": string,"dedupe_key": string | null,"id": string,"loan_id": string | null,"meetup_id": string | null,"profile_id": string,"read_at": string | null,"title": string,"type": Database["public"]['Enums']["notification_type"]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actor_id"?: string | null,"body": string,"book_id"?: string | null,"club_id": string,"created_at"?: string,"dedupe_key"?: string | null,"id"?: string,"loan_id"?: string | null,"meetup_id"?: string | null,"profile_id": string,"read_at"?: string | null,"title": string,"type": Database["public"]['Enums']["notification_type"]
+                  }
+                  Update: {
+                    "actor_id"?: string | null,"body"?: string,"book_id"?: string | null,"club_id"?: string,"created_at"?: string,"dedupe_key"?: string | null,"id"?: string,"loan_id"?: string | null,"meetup_id"?: string | null,"profile_id"?: string,"read_at"?: string | null,"title"?: string,"type"?: Database["public"]['Enums']["notification_type"]
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "notifications_book_id_club_id_fkey"
+      columns: ["book_id","club_id"]
+isOneToOne: false
+      referencedRelation: "books"
+      referencedColumns: ["id","club_id"]
+    },{
+      foreignKeyName: "notifications_club_id_actor_id_fkey"
+      columns: ["club_id","actor_id"]
+isOneToOne: false
+      referencedRelation: "memberships"
+      referencedColumns: ["club_id","profile_id"]
+    },{
+      foreignKeyName: "notifications_club_id_profile_id_fkey"
+      columns: ["club_id","profile_id"]
+isOneToOne: false
+      referencedRelation: "memberships"
+      referencedColumns: ["club_id","profile_id"]
+    },{
+      foreignKeyName: "notifications_loan_id_club_id_fkey"
+      columns: ["loan_id","club_id"]
+isOneToOne: false
+      referencedRelation: "loans"
+      referencedColumns: ["id","club_id"]
+    },{
+      foreignKeyName: "notifications_meetup_id_club_id_fkey"
+      columns: ["meetup_id","club_id"]
+isOneToOne: false
+      referencedRelation: "meetups"
+      referencedColumns: ["id","club_id"]
+    }
+                  ]
                 },"profiles": {
                   Row: {
                     "auth_user_id": string | null,"created_at": string,"deleted_at": string | null,"id": string,"name": string,"push_due": boolean,"push_enabled": boolean,"push_meetups": boolean,"push_requests": boolean,"username": string | null
@@ -340,6 +456,26 @@ isOneToOne: false
                   }
                   Relationships: [
                     
+                  ]
+                },"push_tokens": {
+                  Row: {
+                    "last_seen_at": string,"profile_id": string,"token": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "last_seen_at"?: string,"profile_id": string,"token": string
+                  }
+                  Update: {
+                    "last_seen_at"?: string,"profile_id"?: string,"token"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "push_tokens_profile_id_fkey"
+      columns: ["profile_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"reviews": {
                   Row: {
@@ -369,10 +505,22 @@ isOneToOne: false
           Functions: {
             "open_request_count":
 { Args: { "p_book_id": string }; Returns: number
+                           },
+"read_notification":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
+"register_push_token":
+{ Args: { "p_token": string }; Returns: undefined
+                           },
+"remove_push_token":
+{ Args: { "p_token": string }; Returns: undefined
+                           },
+"save_notification_settings":
+{ Args: { "p_due": boolean,"p_meetups": boolean,"p_push": boolean,"p_requests": boolean }; Returns: undefined
                            }
           }
           Enums: {
-            "book_genre": "Fiction"|"Fantasy and Sci-Fi"|"Mystery and Thriller"|"Romance"|"Biography"|"History"|"Self-Help"|"Business"|"Children and Young Adult"|"Comics"|"Religion"|"Other","donation_status": "offered"|"accepted"|"declined"|"withdrawn","extension_status": "pending"|"approved"|"declined"|"cancelled","loan_status": "awaiting_borrower"|"active"|"returned"|"cancelled"|"expired"|"lost"|"damaged"|"closed","membership_role": "owner"|"admin"|"member","membership_status": "pending"|"approved"|"rejected"|"paused"|"left","request_status": "pending"|"accepted"|"declined"|"cancelled"|"expired"|"closed","transfer_status": "pending"|"completed"|"cancelled"
+            "book_genre": "Fiction"|"Fantasy and Sci-Fi"|"Mystery and Thriller"|"Romance"|"Biography"|"History"|"Self-Help"|"Business"|"Children and Young Adult"|"Comics"|"Religion"|"Other","donation_status": "offered"|"accepted"|"declined"|"withdrawn","extension_status": "pending"|"approved"|"declined"|"cancelled","loan_status": "awaiting_borrower"|"active"|"returned"|"cancelled"|"expired"|"lost"|"damaged"|"closed","membership_role": "owner"|"admin"|"member","membership_status": "pending"|"approved"|"rejected"|"paused"|"left","notification_type": "join_asked"|"join_approved"|"join_rejected"|"admin_given"|"admin_removed"|"owner_given"|"request_new"|"request_reminder"|"request_accepted"|"request_declined"|"request_closed"|"request_expired"|"handover_to_confirm"|"handover_reminder"|"handover_confirmed"|"handover_refused"|"handover_expired"|"due_soon"|"due_today"|"overdue"|"extension_asked"|"extension_approved"|"extension_declined"|"return_said"|"return_confirmed"|"loan_lost"|"loan_damaged"|"loan_closed"|"book_back"|"keeper_change"|"offer_new"|"offer_accepted"|"offer_declined"|"meetup_changed"|"meetup_cancelled","request_status": "pending"|"accepted"|"declined"|"cancelled"|"expired"|"closed","transfer_status": "pending"|"completed"|"cancelled"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -492,7 +640,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "book_genre": ["Fiction", "Fantasy and Sci-Fi", "Mystery and Thriller", "Romance", "Biography", "History", "Self-Help", "Business", "Children and Young Adult", "Comics", "Religion", "Other"],"donation_status": ["offered", "accepted", "declined", "withdrawn"],"extension_status": ["pending", "approved", "declined", "cancelled"],"loan_status": ["awaiting_borrower", "active", "returned", "cancelled", "expired", "lost", "damaged", "closed"],"membership_role": ["owner", "admin", "member"],"membership_status": ["pending", "approved", "rejected", "paused", "left"],"request_status": ["pending", "accepted", "declined", "cancelled", "expired", "closed"],"transfer_status": ["pending", "completed", "cancelled"]
+            "book_genre": ["Fiction", "Fantasy and Sci-Fi", "Mystery and Thriller", "Romance", "Biography", "History", "Self-Help", "Business", "Children and Young Adult", "Comics", "Religion", "Other"],"donation_status": ["offered", "accepted", "declined", "withdrawn"],"extension_status": ["pending", "approved", "declined", "cancelled"],"loan_status": ["awaiting_borrower", "active", "returned", "cancelled", "expired", "lost", "damaged", "closed"],"membership_role": ["owner", "admin", "member"],"membership_status": ["pending", "approved", "rejected", "paused", "left"],"notification_type": ["join_asked", "join_approved", "join_rejected", "admin_given", "admin_removed", "owner_given", "request_new", "request_reminder", "request_accepted", "request_declined", "request_closed", "request_expired", "handover_to_confirm", "handover_reminder", "handover_confirmed", "handover_refused", "handover_expired", "due_soon", "due_today", "overdue", "extension_asked", "extension_approved", "extension_declined", "return_said", "return_confirmed", "loan_lost", "loan_damaged", "loan_closed", "book_back", "keeper_change", "offer_new", "offer_accepted", "offer_declined", "meetup_changed", "meetup_cancelled"],"request_status": ["pending", "accepted", "declined", "cancelled", "expired", "closed"],"transfer_status": ["pending", "completed", "cancelled"]
           }
         }
 } as const

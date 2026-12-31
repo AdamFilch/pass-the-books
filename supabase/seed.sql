@@ -167,3 +167,35 @@ from unnest(array['1', '2']) club;
 insert into public.book_alerts (club_id, book_id, profile_id)
 select ('00000000-0000-4000-c000-00000000000' || club)::uuid, pg_temp.id('d', club, 2), pg_temp.person(club, 'O')
 from unnest(array['1', '2']) club;
+
+insert into public.meetups (id, club_id, host_id, title, place, meets_on, meets_at, note)
+select
+  pg_temp.id('9', club, 1), ('00000000-0000-4000-c000-00000000000' || club)::uuid,
+  pg_temp.person(club, 'M'), 'Sunday book swap', 'Corner Cafe', current_date + 6, '10:30', 'Bring one to lend.'
+from unnest(array['1', '2']) club;
+
+insert into public.meetup_guests (club_id, meetup_id, profile_id)
+select ('00000000-0000-4000-c000-00000000000' || club)::uuid, pg_temp.id('9', club, 1), pg_temp.person(club, who)
+from unnest(array['1', '2']) club, unnest(array['O', 'A']) who;
+
+insert into public.club_notices (club_id, message, posted_by)
+select
+  ('00000000-0000-4000-c000-00000000000' || club)::uuid, 'The shelf is open again from Monday.',
+  pg_temp.person(club, 'A')
+from unnest(array['1', '2']) club;
+
+insert into public.notifications (
+  id, club_id, profile_id, type, title, body, actor_id, book_id, loan_id, meetup_id, read_at
+)
+select
+  pg_temp.id('8', club, n), ('00000000-0000-4000-c000-00000000000' || club)::uuid,
+  pg_temp.person(club, receiver), type::public.notification_type, title, body,
+  pg_temp.person(club, actor), pg_temp.id('d', club, book), pg_temp.id('e', club, loan),
+  pg_temp.id('9', club, meetup), case when was_read then now() end
+from unnest(array['1', '2']) club, (values
+  (1, 'M', 'request_new', 'New request', 'Someone asked for Pocket Comets.', 'A', 8, null::int, null::int, false),
+  (2, 'M', 'handover_to_confirm', 'Confirm the handover', 'Did you get The Paper Lantern?', 'O', 1, 1, null, false),
+  (3, 'A', 'due_soon', 'Due soon', 'Salt and Cinder is due in a few days.', null, 2, 2, null, true),
+  (4, 'O', 'meetup_changed', 'Meetup changed', 'Sunday book swap has a new time.', 'M', null, null, 1, false),
+  (5, 'P', 'admin_removed', 'Admin role removed', 'You are now a member.', 'O', null, null, null, false)
+) as x (n, receiver, type, title, body, actor, book, loan, meetup, was_read);
