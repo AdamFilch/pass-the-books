@@ -100,7 +100,7 @@ export function Field(props: Props) {
             accessibilityLabel={`${label}, ${shown}`}
             accessibilityHint={message}
             onPress={() => {
-              if (!picking && !value && Platform.OS === 'ios') onChange(pickedValue(type, current));
+              if (!picking && !value && Platform.OS === 'ios') onChange(pickedValue(type, new Date()));
               setPicking(!picking);
             }}
             className={`min-h-12 justify-center px-3.5 py-2 ${box} ${border}`}>

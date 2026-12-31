@@ -53,9 +53,10 @@ test.each([
   ['date', '2027-01-05'],
   ['time', '09:07'],
 ] as const)('opening an empty %s field on iPhone saves the value the picker shows', async (type, value) => {
-  jest.useFakeTimers({ now: new Date(2027, 0, 5, 9, 7) });
+  jest.useFakeTimers({ now: new Date(2027, 0, 4, 23, 50) });
   const onChange = jest.fn();
   await render(<Field label="When" type={type} value="" onChange={onChange} />);
+  jest.setSystemTime(new Date(2027, 0, 5, 9, 7));
   await fireEvent.press(screen.getByRole('button'));
   expect(onChange).toHaveBeenCalledWith(value);
   jest.useRealTimers();
