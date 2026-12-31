@@ -1,7 +1,8 @@
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { useEffect, useState } from 'react';
-import { AccessibilityInfo, Platform, Pressable } from 'react-native';
+import { AccessibilityInfo, Platform, Pressable, useWindowDimensions } from 'react-native';
 
+import { LARGE_TEXT } from '@/components/dock';
 import { Icon } from '@/components/icon';
 import { Box } from '@/components/ui/box';
 import { Input, InputField } from '@/components/ui/input';
@@ -11,9 +12,9 @@ import {
   SelectContent,
   SelectDragIndicator,
   SelectDragIndicatorWrapper,
-  SelectInput,
   SelectItem,
   SelectPortal,
+  SelectScrollView,
   SelectTrigger,
 } from '@/components/ui/select';
 import { Text } from '@/components/ui/text';
@@ -35,7 +36,7 @@ type Props = {
 const PRIMARY = '#1F4E3D';
 
 const box = 'rounded-[10px] border bg-surface';
-const inputText = 'text-base font-normal text-ink';
+const inputText = 'text-[16px] font-normal text-ink';
 
 const pad = (part: number) => String(part).padStart(2, '0');
 
@@ -48,6 +49,7 @@ export function pickedValue(type: 'date' | 'time', picked: Date) {
 export function Field(props: Props) {
   const { label, value, onChange, hint, error, placeholder } = props;
   const [picking, setPicking] = useState(false);
+  const { fontScale } = useWindowDimensions();
   const message = error || hint;
   const border = error ? 'border-danger' : 'border-line';
 
@@ -64,18 +66,22 @@ export function Field(props: Props) {
             accessibilityLabel={`${label}, ${selected?.label ?? placeholder ?? 'not chosen'}`}
             accessibilityHint={message}
             className={`min-h-12 justify-between pr-3 ${box} ${border}`}>
-            <SelectInput placeholder={placeholder} className={`flex-1 px-3.5 placeholder:text-sub ${inputText}`} />
+            <Text className={`flex-1 px-3.5 py-2 ${inputText} ${selected ? '' : 'text-sub'}`}>
+              {selected?.label ?? placeholder}
+            </Text>
             <Icon name="updown" size={16} className="text-sub" />
           </SelectTrigger>
           <SelectPortal useRNModal>
             <SelectBackdrop />
-            <SelectContent className="pb-safe-or-6">
+            <SelectContent className="max-h-[85%] pb-safe-or-6">
               <SelectDragIndicatorWrapper>
                 <SelectDragIndicator className="h-1 w-9 bg-icon-muted/40" />
               </SelectDragIndicatorWrapper>
-              {props.options.map((option) => (
-                <SelectItem key={option.value} label={option.label} value={option.value} className="min-h-11" />
-              ))}
+              <SelectScrollView className="grow-0">
+                {props.options.map((option) => (
+                  <SelectItem key={option.value} label={option.label} value={option.value} className="min-h-11" />
+                ))}
+              </SelectScrollView>
             </SelectContent>
           </SelectPortal>
         </Select>
@@ -92,7 +98,10 @@ export function Field(props: Props) {
             accessibilityRole="button"
             accessibilityLabel={`${label}, ${shown}`}
             accessibilityHint={message}
-            onPress={() => setPicking((open) => !open)}
+            onPress={() => {
+              if (!picking && !value && Platform.OS === 'ios') onChange(pickedValue(type, new Date()));
+              setPicking(!picking);
+            }}
             className={`min-h-12 justify-center px-3.5 py-2 ${box} ${border}`}>
             <Text className={`${inputText} ${value ? '' : 'text-sub'}`}>{shown}</Text>
           </Pressable>
@@ -101,7 +110,7 @@ export function Field(props: Props) {
               mode={type}
               accentColor={PRIMARY}
               value={value ? new Date(type === 'date' ? `${value}T00:00` : `2000-01-01T${value}`) : new Date()}
-              display={Platform.OS === 'ios' ? (type === 'date' ? 'inline' : 'spinner') : 'default'}
+              display={Platform.OS === 'ios' ? (type === 'date' && fontScale < LARGE_TEXT ? 'inline' : 'spinner') : 'default'}
               onValueChange={(_, picked) => {
                 if (Platform.OS !== 'ios') setPicking(false);
                 onChange(pickedValue(type, picked));

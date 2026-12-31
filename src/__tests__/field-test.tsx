@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen } from '@testing-library/react-native';
 import { AccessibilityInfo } from 'react-native';
 
 import { Field, pickedValue } from '@/components/field';
@@ -31,4 +31,39 @@ test.each([
 ] as const)('a %s field follows the writing rules', async (type, value, label) => {
   await render(<Field label="Date" type={type} value={value} onChange={() => {}} />);
   expect(screen.getByRole('button', { name: label })).toBeOnTheScreen();
+});
+
+test('a select follows a value that changes from outside', async () => {
+  const options = [
+    { value: 'fiction', label: 'Fiction' },
+    { value: 'history', label: 'History' },
+  ];
+  const field = (value: string) => (
+    <Field label="Genre" type="select" options={options} value={value} onChange={() => {}} />
+  );
+  const view = await render(field(''));
+  await view.rerender(field('history'));
+  expect(screen.getByText('History')).toBeOnTheScreen();
+  await view.rerender(field('fiction'));
+  expect(screen.getByText('Fiction')).toBeOnTheScreen();
+  expect(screen.queryByText('History')).toBeNull();
+});
+
+test.each([
+  ['date', '2027-01-05'],
+  ['time', '09:07'],
+] as const)('opening an empty %s field on iPhone saves the value the picker shows', async (type, value) => {
+  jest.useFakeTimers({ now: new Date(2027, 0, 5, 9, 7) });
+  const onChange = jest.fn();
+  await render(<Field label="When" type={type} value="" onChange={onChange} />);
+  await fireEvent.press(screen.getByRole('button'));
+  expect(onChange).toHaveBeenCalledWith(value);
+  jest.useRealTimers();
+});
+
+test('opening a filled date field keeps its value', async () => {
+  const onChange = jest.fn();
+  await render(<Field label="When" type="date" value="2026-12-30" onChange={onChange} />);
+  await fireEvent.press(screen.getByRole('button'));
+  expect(onChange).not.toHaveBeenCalled();
 });

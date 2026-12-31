@@ -24,6 +24,21 @@ import { Text } from '@/components/ui/text';
 
 const variants: NonNullable<ButtonProps['variant']>[] = ['primary', 'outline', 'danger-outline', 'danger', 'warm', 'tint'];
 
+const genres = [
+  'Fiction',
+  'Fantasy and Sci-Fi',
+  'Mystery and Thriller',
+  'Romance',
+  'Biography',
+  'History',
+  'Self-Help',
+  'Business',
+  'Children and Young Adult',
+  'Comics',
+  'Religion',
+  'Other',
+].map((name) => ({ value: name, label: name }));
+
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <Box className="mb-8 gap-3">
@@ -46,6 +61,7 @@ function Gallery() {
   const [note, setNote] = useState('');
   const [days, setDays] = useState('14');
   const [genre, setGenre] = useState('');
+  const [kind, setKind] = useState<'borrowed' | 'own'>('borrowed');
   const [date, setDate] = useState('');
   const [time, setTime] = useState('');
   const [broken, setBroken] = useState(false);
@@ -123,11 +139,7 @@ function Gallery() {
           value={genre}
           onChange={setGenre}
           placeholder="Choose a genre"
-          options={[
-            { value: 'fiction', label: 'Fiction' },
-            { value: 'history', label: 'History' },
-            { value: 'poetry', label: 'Poetry' },
-          ]}
+          options={genres}
         />
         <Field label="Date" type="date" value={date} onChange={setDate} />
         <Field label="Time" type="time" value={time} onChange={setTime} />
@@ -136,8 +148,8 @@ function Gallery() {
       <Section title="Segmented">
         <Segmented
           label="Kind"
-          value={genre === 'history' ? 'own' : 'borrowed'}
-          onChange={(value) => setGenre(value === 'own' ? 'history' : 'fiction')}
+          value={kind}
+          onChange={setKind}
           options={[
             { value: 'borrowed', label: 'Borrowed 2' },
             { value: 'own', label: 'My books 5' },

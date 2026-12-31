@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Box } from '@/components/ui/box';
 
-const LARGE_TEXT = 1.35;
+export const LARGE_TEXT = 1.35;
 
 export function Dock({ children }: { children: React.ReactNode }) {
   const { fontScale } = useWindowDimensions();
