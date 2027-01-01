@@ -115,3 +115,8 @@ test.each([
   expect(within(screen.getByRole('button')).queryByRole('image')).toBeNull();
   expect(screen.getByRole('image', hidden)).toBeOnTheScreen();
 });
+
+test('the text of a pill on a cover stops growing at 1.8 times', async () => {
+  await render(<Cover book={circe} onLoan />);
+  expect(screen.getByText('On loan')).toHaveProp('maxFontSizeMultiplier', 1.8);
+});

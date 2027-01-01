@@ -91,7 +91,7 @@ export function Cover({ book, width, even, onLoan, pill }: Props) {
       </Box>
       {shownPill ? (
         <Box className="absolute bottom-1.5 left-[5px]">
-          <Pill status={shownPill.status} label={shownPill.label} />
+          <Pill status={shownPill.status} label={shownPill.label} maxFontSizeMultiplier={1.8} />
         </Box>
       ) : null}
     </Box>

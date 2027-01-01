@@ -10,10 +10,12 @@ const statuses = {
 
 export type PillStatus = keyof typeof statuses;
 
-export function Pill({ status, label }: { status: PillStatus; label: string }) {
+type Props = { status: PillStatus; label: string; maxFontSizeMultiplier?: number };
+
+export function Pill({ status, label, maxFontSizeMultiplier }: Props) {
   return (
     <Box className={`self-start rounded-full px-2.5 py-1 ${statuses[status].box}`}>
-      <Text className={`type-pill ${statuses[status].text}`}>{label}</Text>
+      <Text maxFontSizeMultiplier={maxFontSizeMultiplier} className={`type-pill ${statuses[status].text}`}>{label}</Text>
     </Box>
   );
 }
