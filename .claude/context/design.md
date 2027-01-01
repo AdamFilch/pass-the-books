@@ -143,7 +143,7 @@ The mockup draws loading, empty and offline. The last four rows are additions.
 
 ## Accessibility
 
-- Text grows with the phone's text size. Layouts are checked at 1.35 times, as in the mockup, and nothing may be cut off at 2 times.
+- Text grows with the phone's text size. Layouts are checked at 1.35 times, as in the mockup, and nothing may be cut off at 2 times. The one exception is the caption under a shelf book: its two title lines and one cue line may end in an ellipsis.
 - Every icon button has a label. A cover reads as "Circe by Madeline Miller, on loan".
 - Decorative planks, spines and avatars are hidden from screen readers.
 - Stamps read as "Out 24 December" and "Back 7 January".
