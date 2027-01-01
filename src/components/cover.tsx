@@ -90,8 +90,8 @@ export function Cover({ book, width, even, onLoan, pill }: Props) {
         {onLoan && Platform.OS !== 'android' ? <Box testID="grey-overlay" style={[StyleSheet.absoluteFill, { backgroundColor: '#808080', mixBlendMode: 'saturation' }]} /> : null}
       </Box>
       {shownPill ? (
-        <Box className="absolute bottom-1.5 left-[5px]">
-          <Pill status={shownPill.status} label={shownPill.label} maxFontSizeMultiplier={1.8} />
+        <Box className="absolute bottom-1.5 left-[5px] right-[5px]">
+          <Pill status={shownPill.status} label={shownPill.label} onCover />
         </Box>
       ) : null}
     </Box>
