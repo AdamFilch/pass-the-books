@@ -84,11 +84,11 @@ D, F and A numbers come from [decisions.md](/.claude/context/decisions.md). P nu
 
 ## Acceptance Criteria
 
-- [ ] AC1: Each row type in the spec's table renders as described, including LOST, DAMAGED and CLOSED in red.
-- [ ] AC2: An empty card says "Nobody has borrowed this one yet. Someone has to be first."
-- [ ] AC3: A screen reader reads one row at a time: "Ana, out 3 October, back 17 October".
-- [ ] AC4: The new stamp lands once, and appears without movement when Reduce Motion is on.
-- [ ] AC5: Stars are buttons named "1 star" to "5 stars".
+- [x] AC1: Each row type in the spec's table renders as described, including LOST, DAMAGED and CLOSED in red.
+- [x] AC2: An empty card says "Nobody has borrowed this one yet. Someone has to be first."
+- [x] AC3: A screen reader reads one row at a time: "Ana, out 3 October, back 17 October".
+- [x] AC4: The new stamp lands once, and appears without movement when Reduce Motion is on.
+- [x] AC5: Stars are buttons named "1 star" to "5 stars".
 - [ ] AC6: `npm run lint`, `npm run typecheck`, `npm test` and `npm run build:check` pass, and the change is checked on an iPhone simulator and an Android emulator.
 
 ## Required Changes
@@ -102,4 +102,18 @@ D, F and A numbers come from [decisions.md](/.claude/context/decisions.md). P nu
 - Set the status there and in [features.md](/.claude/context/features.md) to Partial, or to Built once no ticket of that feature is left.
 
 ---
-*Status: READY — ticket [9]*
+*Status: PARTIAL — PR #22*
+
+## Implementation Status
+| AC | Status | Evidence / notes |
+|---|---|---|
+| AC1 | ✅ done | Every row type seen on the gallery on an iPhone 17 simulator; Jest covers each |
+| AC2 | ✅ done | Seen on the gallery's empty card; Jest covers it |
+| AC3 | ✅ done | One element per row with the full sentence in the simulator's accessibility tree. Not heard with a screen reader |
+| AC4 | ✅ done | Screen recordings show the stamp landing once, and staying still with Reduce Motion on |
+| AC5 | ✅ done | Buttons "1 star" to "5 stars" in the accessibility tree, each 52 by 52 |
+| AC6 | ⚠️ unverified | The four commands pass and the change was checked on an iPhone simulator. No Android SDK on this machine, so no emulator check |
+
+### Needs attention
+- Check the three gallery sections on Android: the look, the stamp font and tilt, the landing, and 2 times text size. Ticket [10] can carry this.
+- Turn on VoiceOver or TalkBack and check that the card reads row by row and the chosen star is announced as selected.
