@@ -1,4 +1,4 @@
-import { Pressable, useWindowDimensions } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions } from 'react-native';
 import Animated, { useReducedMotion } from 'react-native-reanimated';
 
 import { Cover, coverLabel, type CoverBook, type CoverPill } from '@/components/cover';
@@ -22,7 +22,7 @@ export function useCaptionHeight() {
   return { title: 34 * fontScale, total: 10 + 50 * fontScale };
 }
 
-const glow = { boxShadow: '0px 8px 30px 8px #c86b4a9e, 0px 0px 64px 18px #e9b94e80' };
+const glow = { borderRadius: 5, boxShadow: '0px 8px 30px 8px #c86b4a9e, 0px 0px 64px 18px #e9b94e80' };
 
 const pulse = {
   animationName: { from: { opacity: 0.6 }, to: { opacity: 1 } },
@@ -48,7 +48,7 @@ export function ShelfSpot({ book, cue, club, onLoan, borrowed, dimmed, glowing, 
           {glowing ? (
             <Animated.View
               testID="glow"
-              style={[{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, borderRadius: 5 }, glow, reduceMotion ? null : pulse]}
+              style={[StyleSheet.absoluteFill, glow, reduceMotion ? null : pulse]}
             />
           ) : null}
           <Cover book={book} onLoan={onLoan} pill={borrowed} />

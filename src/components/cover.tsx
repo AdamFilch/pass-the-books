@@ -40,7 +40,7 @@ export function Cover({ book, width, even, onLoan, pill }: Props) {
       accessible
       accessibilityRole="image"
       accessibilityLabel={coverLabel(book, onLoan, pill)}
-      onLayout={(event) => setMeasured(event.nativeEvent.layout.width)}
+      onLayout={width ? undefined : (event) => setMeasured(event.nativeEvent.layout.width)}
       style={{ width: width ?? '100%', aspectRatio: 100 / height }}>
       <Box
         testID="cover-art"

@@ -2,13 +2,12 @@ import { Pressable } from 'react-native';
 
 import { Cover, coverLabel, type CoverBook, type CoverPill } from '@/components/cover';
 import { Icon } from '@/components/icon';
+import { rowClassName } from '@/components/list-row';
 import { Pill } from '@/components/pill';
 import { Box } from '@/components/ui/box';
 import { Text } from '@/components/ui/text';
 
 type Props = { book: CoverBook; subtitle?: string; pill?: CoverPill; onPress?: () => void };
-
-const row = 'min-h-[52px] flex-row items-center gap-3 bg-surface px-4 py-2.5';
 
 export function BookRow({ book, subtitle, pill, onPress }: Props) {
   const label = [coverLabel(book), subtitle, pill?.label].filter(Boolean).join(', ');
@@ -27,11 +26,11 @@ export function BookRow({ book, subtitle, pill, onPress }: Props) {
   );
 
   return onPress ? (
-    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} className={`${row} active:opacity-60`}>
+    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} className={`${rowClassName} active:opacity-60`}>
       {content}
     </Pressable>
   ) : (
-    <Box accessible accessibilityLabel={label} className={row}>
+    <Box accessible accessibilityLabel={label} className={rowClassName}>
       {content}
     </Box>
   );
