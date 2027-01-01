@@ -59,7 +59,7 @@ D, F and A numbers come from [decisions.md](/.claude/context/decisions.md). P nu
 | # | Decision | Choice | Why | Decided by |
 |---|---|---|---|---|
 | D38 | UI library | Gluestack UI | See [decisions](/.claude/context/decisions.md) | User |
-| P1 | A gallery route for development | `src/app/gallery.tsx`, which shows nothing outside development. The last of [7], [8], [9] and [12] to merge deletes it | These parts have to be checked on a phone, and no screen uses them yet | Claude — straightforward |
+| P1 | A gallery route for development | `src/app/gallery.tsx`, which redirects to the home screen outside development. The last of [7], [8], [9] and [12] to merge deletes it | These parts have to be checked on a phone, and no screen uses them yet | Claude — straightforward |
 
 ## Overview
 
@@ -101,15 +101,15 @@ D, F and A numbers come from [decisions.md](/.claude/context/decisions.md). P nu
 
 ## Acceptance Criteria
 
-- [ ] AC1: Every component and variant in the list is on the gallery and matches the mockup.
+- [x] AC1: Every component and variant in the list is on the gallery and matches the mockup.
 - [ ] AC2: A sheet closes by swipe, backdrop, Close and the Android back button. It moves focus to itself and returns it.
 - [ ] AC3: A field's error replaces its hint and is read aloud.
-- [ ] AC4: A button that is loading cannot be tapped twice.
+- [x] AC4: A button that is loading cannot be tapped twice.
 - [ ] AC5: A toast is read aloud and leaves after 3.8 seconds.
-- [ ] AC6: Every touch target is at least 44 by 44, and every icon button has a label.
-- [ ] AC7: Nothing is cut off at 2 times text size, and dock buttons stack at large text.
-- [ ] AC8: With Reduce Motion on, the toast appears without movement.
-- [ ] AC9: The gallery cannot be opened in a release build.
+- [x] AC6: Every touch target is at least 44 by 44, and every icon button has a label.
+- [x] AC7: Nothing is cut off at 2 times text size, and dock buttons stack at large text.
+- [x] AC8: With Reduce Motion on, the toast appears without movement.
+- [x] AC9: The gallery cannot be opened in a release build.
 - [ ] AC10: `npm run lint`, `npm run typecheck`, `npm test` and `npm run build:check` pass, and the change is checked on an iPhone simulator and an Android emulator.
 
 ## Required Changes
@@ -122,4 +122,23 @@ D, F and A numbers come from [decisions.md](/.claude/context/decisions.md). P nu
 - Groundwork. No feature file changes.
 
 ---
-*Status: READY — ticket [7]*
+*Status: PARTIAL — PR #20*
+
+## Implementation Status
+| AC | Status | Evidence / notes |
+|---|---|---|
+| AC1 | ✅ done | Every listed component and variant seen on the gallery on an iPhone 17 simulator and compared with the mockup. Code review found that four font weights did not apply and the verifier found that a long title wrapped; both are fixed and were seen again on the simulator |
+| AC2 | ⚠️ unverified | Close, backdrop and swipe closed the sheet on the simulator. Android back and moving and returning focus are covered by Jest only |
+| AC3 | ⚠️ unverified | The error replaced the hint on the simulator, and Jest shows it is sent to the screen reader. Not heard with a screen reader |
+| AC4 | ✅ done | Three quick taps on a loading button counted one press. Jest covers the loading state |
+| AC5 | ⚠️ unverified | A screen recording shows the toast leaving about 3.8 seconds after it appeared, and Jest shows it is sent to the screen reader. Not heard with a screen reader |
+| AC6 | ✅ done | Every button, link, field, segment and row on the gallery measured at least 44 by 44, and every icon button has a label |
+| AC7 | ✅ done | At 2.14 times text size the genre list scrolls to all 12 genres, a long genre wraps, the date field opens as wheels that fit, a long title stays on one line and the dock buttons stack |
+| AC8 | ✅ done | With Reduce Motion on, a screen recording shows the toast appearing without the slide |
+| AC9 | ✅ done | In a `--no-dev --minify` bundle the gallery link opened the home screen |
+| AC10 | ⚠️ unverified | The four commands pass and the change was checked on an iPhone simulator. No Android SDK on this machine, so no emulator check |
+
+### Needs attention
+- Check the gallery on Android: the look, the Android back button on the sheet, the date and time pickers, a field low on the screen with the keyboard open, and 2 times text size. Ticket [10] can carry this, as it does for ticket [2].
+- Turn on VoiceOver or TalkBack on a real phone and check that the field error and toast are read, and that the sheet moves and returns focus.
+
