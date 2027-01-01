@@ -42,6 +42,16 @@
   --color-cloth-2: #34526A;
   --color-cloth-3: #5B4A7A;
 
+  --color-avatar-0: #F1DFB4;
+  --color-avatar-1: #F3D3C6;
+  --color-avatar-2: #CFE0D7;
+  --color-avatar-3: #D3DCE8;
+  --color-avatar-4: #E9D5E4;
+  --color-avatar-5: #DDE6C8;
+
+  --color-card-sub: #D5E4DC;
+  --color-card-line: #8FB3A2;
+
   --color-background: var(--color-canvas);
   --color-foreground: var(--color-ink);
   --color-card: var(--color-surface);

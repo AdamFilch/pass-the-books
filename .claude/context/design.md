@@ -34,6 +34,8 @@ Light theme only in version 1 (D43). Use the token names in code so a dark theme
 | `disabled` | `#EFEDE8` | Disabled button, with `sub` text |
 | `track` | `#ECE9E2` | Segmented control track, skeletons |
 | `icon-muted` | `#8E8E93` | Chevrons, switch when off |
+| `card-sub` | `#D5E4DC` | Secondary text on the library card |
+| `card-line` | `#8FB3A2` | Outline of a free spine on the library card |
 
 | Status pill | Background | Text | Words |
 |---|---|---|---|
@@ -47,6 +49,10 @@ In code a pill's background is the status name and its text is the name with `-f
 Measured contrast: `ink` on `canvas` 16.0, `sub` on `canvas` 5.6, white on `primary` 9.5, `pencil` on white 5.1, and all four pills 5.7 or more. `terracotta` with white is only 3.7, so it is for large bold letters and graphics.
 
 Cloth colours for plain bindings: `#1F4E3D`, `#8A4A33`, `#34526A`, `#5B4A7A`. In code they are `cloth-0` to `cloth-3`, in that order. A book stores the number of the one it uses.
+
+Soft colours for avatars: `#F1DFB4`, `#F3D3C6`, `#CFE0D7`, `#D3DCE8`, `#E9D5E4`, `#DDE6C8`. In code they are `avatar-0` to `avatar-5`.
+
+A borrowed book's spine on the library card is `warm`, `terracotta`, `tint` or `sand`, for `cloth-0` to `cloth-3`, because the cloth colours do not show on the green card.
 
 ## Type
 

@@ -10,6 +10,7 @@ const icons = {
   chevron: <Path d="m9 5 7 7-7 7" />,
   close: <Path d="m7 7 10 10M17 7 7 17" />,
   plus: <Path d="M12 5v14M5 12h14" />,
+  shelf: <Path d="M3 19h18M6 19V7h4v12M10 19V5h4v14M15 19l2-11 3 .6-2 10.4" />,
   updown: <Path d="m7.5 9 4.5-4.5L16.5 9M7.5 15l4.5 4.5 4.5-4.5" />,
   bell: (
     <>
