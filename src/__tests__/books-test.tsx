@@ -1,4 +1,5 @@
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen, within } from '@testing-library/react-native';
+import { Platform, StyleSheet } from 'react-native';
 
 import { Avatar } from '@/components/avatar';
 import { BookRow } from '@/components/book-row';
@@ -80,4 +81,37 @@ test('a member keeps the same avatar colour and is hidden from screen readers', 
   expect(screen.queryByTestId('avatar')).toBeNull();
   const [first, second] = screen.getAllByTestId('avatar', hidden);
   expect(first.props.className).toBe(second.props.className);
+});
+
+test('a blank one-pixel picture gives way to the binding', async () => {
+  await render(<Cover book={pictured} />);
+  await fireEvent(screen.getByTestId('cover-image'), 'load', { nativeEvent: { source: { width: 1, height: 1 } } });
+  expect(screen.getByText('Circe')).toBeOnTheScreen();
+  expect(screen.queryByTestId('cover-image')).toBeNull();
+});
+
+test.each([
+  ['ios', 1, undefined],
+  ['android', 0, [{ grayscale: 1 }]],
+] as const)('a cover on loan is greyed the %s way', async (os, overlays, filter) => {
+  const original = Platform.OS;
+  Platform.OS = os;
+  await render(<Cover book={circe} onLoan />);
+  expect(screen.queryAllByTestId('grey-overlay')).toHaveLength(overlays);
+  expect(screen.getByTestId('cover-art')).toHaveStyle({ filter });
+  Platform.OS = original;
+});
+
+test.each(['世界の終りとハードボイルド・ワンダーランド', 'Antidisestablishmentarianism'])('the title %s stays readable', async (title) => {
+  await render(<Cover book={{ ...circe, title }} width={100} />);
+  expect(StyleSheet.flatten(screen.getByText(title).props.style).fontSize).toBeGreaterThanOrEqual(8);
+});
+
+test.each([
+  ['a shelf spot', <ShelfSpot key="spot" book={circe} cue="@mira" onPress={jest.fn()} />],
+  ['a book row', <BookRow key="row" book={circe} onPress={jest.fn()} />],
+])('the cover inside %s is not a second stop for screen readers', async (_, element) => {
+  await render(element);
+  expect(within(screen.getByRole('button')).queryByRole('image')).toBeNull();
+  expect(screen.getByRole('image', hidden)).toBeOnTheScreen();
 });

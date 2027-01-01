@@ -44,7 +44,7 @@ export function ShelfSpot({ book, cue, club, onLoan, borrowed, dimmed, glowing, 
       onPress={onPress}
       className={`flex-1 active:opacity-60 ${dimmed ? 'opacity-25' : ''}`}>
       <Box className="justify-end" style={{ aspectRatio: 100 / 156 }}>
-        <Box>
+        <Box aria-hidden>
           {glowing ? (
             <Animated.View
               testID="glow"

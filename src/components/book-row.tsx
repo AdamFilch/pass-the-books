@@ -14,7 +14,9 @@ export function BookRow({ book, subtitle, pill, onPress }: Props) {
   const label = [coverLabel(book), subtitle, pill?.label].filter(Boolean).join(', ');
   const content = (
     <>
-      <Cover book={book} width={44} even />
+      <Box aria-hidden>
+        <Cover book={book} width={44} even />
+      </Box>
       <Box className="flex-1 gap-0.5">
         <Text className="type-h3 text-ink">{book.title}</Text>
         {subtitle ? <Text className="type-secondary text-sub">{subtitle}</Text> : null}
