@@ -152,7 +152,7 @@ export function Field(props: Props) {
 
   return (
     <Box className="gap-1.5">
-      <Text className="type-secondary font-medium!">{label}</Text>
+      <Text className="type-secondary !font-medium">{label}</Text>
       {control()}
       {message ? <Text className={`type-secondary ${error ? 'text-danger' : 'text-sub'}`}>{message}</Text> : null}
     </Box>
