@@ -3,6 +3,7 @@ import { useRef, useState } from 'react';
 import { Pressable, type View } from 'react-native';
 
 import { Button, type ButtonProps } from '@/components/button';
+import { CheckoutCard, type CardRow } from '@/components/checkout-card';
 import { Dock } from '@/components/dock';
 import { EmptyState } from '@/components/empty-state';
 import { Field } from '@/components/field';
@@ -16,6 +17,8 @@ import { Pill } from '@/components/pill';
 import { RootHeader } from '@/components/root-header';
 import { Segmented } from '@/components/segmented';
 import { Sheet } from '@/components/sheet';
+import { Stamp } from '@/components/stamp';
+import { Stars } from '@/components/stars';
 import { TextLink } from '@/components/text-link';
 import { useShowToast } from '@/components/toast';
 import { Box } from '@/components/ui/box';
@@ -47,6 +50,66 @@ function Section({ title, children }: { title: string; children: React.ReactNode
       </Text>
       {children}
     </Box>
+  );
+}
+
+const circe = { title: 'Circe', author: 'Madeline Miller', number: 11 };
+
+const loans: CardRow[] = [
+  { type: 'past', loanId: 'ana', name: 'Ana', out: '2026-10-03', back: '2026-10-17' },
+  { type: 'ended', loanId: 'sam', name: 'Sam', out: '2026-10-20', ending: 'lost' },
+  { type: 'ended', loanId: 'june', name: 'June', out: '2026-10-24', ending: 'damaged' },
+  { type: 'ended', loanId: 'gone', name: null, out: '2026-10-28', ending: 'closed' },
+  { type: 'past', loanId: 'theo', name: 'Theo', out: '2026-11-02', back: '2026-11-14' },
+];
+
+function CheckoutSections({ toast }: { toast: (text: string) => void }) {
+  const [landings, setLandings] = useState(0);
+  const [rating, setRating] = useState(0);
+  const ask = () => toast('Ask Mira');
+
+  return (
+    <>
+      <Section title="Stamp">
+        <Box className="flex-row flex-wrap gap-4">
+          <Stamp kind="out" loanId="ana" date="2026-12-24" />
+          <Stamp kind="back" loanId="ana" date="2027-01-07" />
+          <Stamp kind="ended" loanId="sam" ending="lost" />
+          <Stamp kind="ended" loanId="june" ending="damaged" />
+          <Stamp kind="ended" loanId="gone" ending="closed" />
+        </Box>
+      </Section>
+
+      <Section title="CheckoutCard">
+        <Button label="Land the stamps again" variant="outline" onPress={() => setLandings(landings + 1)} />
+        <CheckoutCard
+          key={`out-${landings}`}
+          compact
+          limit={4}
+          landing="out"
+          book={circe}
+          rows={[...loans, { type: 'current', loanId: 'omar', name: 'Omar', out: '2026-12-24', due: '2027-01-07' }]}
+        />
+        <CheckoutCard key={`back-${landings}`} compact limit={2} landing="back" book={circe} rows={loans} />
+        <CheckoutCard book={circe} rows={[...loans, { type: 'waiting', count: 2, lender: 'Mira', onAsk: ask }]} />
+        <CheckoutCard
+          book={circe}
+          rows={[
+            { type: 'current', loanId: 'leo', name: 'Leo', out: '2026-12-10', due: '2027-01-02' },
+            { type: 'current', loanId: 'omar', name: 'Omar', out: '2026-12-11', due: '2026-12-28', lateDays: 4 },
+            { type: 'handover', name: 'Sam' },
+            { type: 'request', name: 'Nadia', status: 'asked' },
+            { type: 'request', name: 'Nadia', status: 'accepted' },
+          ]}
+        />
+        <CheckoutCard book={circe} rows={[{ type: 'waiting', count: 0, lender: 'Mira', onAsk: ask }]} />
+      </Section>
+
+      <Section title="Stars">
+        <Stars value={4.5} />
+        <Stars value={rating} onChange={setRating} />
+      </Section>
+    </>
   );
 }
 
@@ -207,6 +270,8 @@ function Gallery() {
           <Block className="h-[52px]" />
         </Loading>
       </Section>
+
+      <CheckoutSections toast={toast} />
     </>
   );
 
