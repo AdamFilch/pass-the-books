@@ -29,7 +29,7 @@ type Props = {
   compact?: boolean;
 };
 
-const pencil = 'type-card-name text-[15px]! font-normal!';
+const pencil = 'type-card-name !text-[15px] !font-normal';
 const OUT_WIDTH = 70;
 const BACK_WIDTH = 88;
 
@@ -152,7 +152,7 @@ export function CheckoutCard({ book, rows, limit, landing, compact }: Props) {
         </Box>
       ) : null}
       {waiting ? (
-        <Box className="min-h-11 flex-row flex-wrap items-center justify-between gap-x-3 border-t border-line">
+        <Box className="min-h-11 flex-row flex-wrap content-center items-center justify-between gap-x-3 border-t border-line">
           <Text className={`${pencil} pr-1.5 text-pencil`}>{`${waiting.count || 'No one'} on the waiting list`}</Text>
           {waiting.onAsk ? <TextLink label={`Ask ${waiting.lender}`} onPress={waiting.onAsk} /> : null}
         </Box>

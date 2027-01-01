@@ -77,3 +77,10 @@ test('a loan that is not late yet shows its due date', async () => {
   await render(<CheckoutCard book={book} rows={[{ ...current, lateDays: -3 }]} />);
   expect(screen.getByLabelText('Theo, out 2 November, due 2 January')).toBeOnTheScreen();
 });
+
+test('pencil text keeps its 15 point size next to its colour', async () => {
+  await render(<CheckoutCard book={book} rows={[current, { type: 'waiting', count: 2, lender: 'Mira' }]} />);
+  for (const text of ['due 2 Jan', '2 on the waiting list']) {
+    expect(screen.getByText(text, { includeHiddenElements: true }).props.className).toContain('text-[15px]');
+  }
+});
