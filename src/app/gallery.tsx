@@ -2,11 +2,15 @@ import { Redirect } from 'expo-router';
 import { useRef, useState } from 'react';
 import { Pressable, type View } from 'react-native';
 
+import { Avatar } from '@/components/avatar';
+import { BookRow } from '@/components/book-row';
 import { Button, type ButtonProps } from '@/components/button';
+import { Cover, type CoverBook } from '@/components/cover';
 import { Dock } from '@/components/dock';
 import { EmptyState } from '@/components/empty-state';
 import { Field } from '@/components/field';
 import { IconButton } from '@/components/icon-button';
+import { LibraryCard } from '@/components/library-card';
 import { ListGroup } from '@/components/list-group';
 import { ListRow } from '@/components/list-row';
 import { Block, Loading } from '@/components/loading';
@@ -15,6 +19,8 @@ import { Note } from '@/components/note';
 import { Pill } from '@/components/pill';
 import { RootHeader } from '@/components/root-header';
 import { Segmented } from '@/components/segmented';
+import { Shelf } from '@/components/shelf';
+import { ShelfSpot } from '@/components/shelf-spot';
 import { Sheet } from '@/components/sheet';
 import { TextLink } from '@/components/text-link';
 import { useShowToast } from '@/components/toast';
@@ -38,6 +44,82 @@ const genres = [
   'Religion',
   'Other',
 ].map((name) => ({ value: name, label: name }));
+
+const book = (id: string, title: string, author: string, cloth: number, cover_url: string | null = null): CoverBook => ({
+  id,
+  title,
+  author,
+  cloth,
+  cover_url,
+});
+
+const circe = book('circe', 'Circe', 'Madeline Miller', 0, 'https://covers.openlibrary.org/b/isbn/9780316556347-M.jpg');
+const alchemist = book('alchemist', 'The Alchemist', 'Paulo Coelho', 1);
+const light = book('light', 'All the Light We Cannot See', 'Anthony Doerr', 2);
+const broken = book('broken', 'Americanah', 'Chimamanda Ngozi Adichie', 3, 'https://covers.openlibrary.org/b/id/0-M.jpg?default=false');
+
+const members = ['Mira', 'Theo', 'Ana', 'Sam', 'Leo', 'June', 'Omar', 'Nadia'];
+
+function Books({ toast }: { toast: (text: string) => void }) {
+  const open = (title: string) => () => toast(title);
+
+  return (
+    <>
+      <Section title="Cover">
+        <Box className="flex-row items-end gap-3.5">
+          <Cover book={circe} width={104} />
+          <Cover book={broken} width={104} />
+          <Cover book={circe} width={104} onLoan />
+        </Box>
+        <Box className="flex-row items-end gap-3.5">
+          <Cover book={alchemist} width={104} />
+          <Cover book={light} width={104} onLoan />
+          <Cover book={light} width={44} even />
+        </Box>
+      </Section>
+
+      <Section title="Shelf and ShelfSpot">
+        <Box>
+          <Shelf>
+            <ShelfSpot book={circe} cue="Back 2 Jan" onLoan onPress={open('Circe')} />
+            <ShelfSpot book={alchemist} cue="@mira" onPress={open('The Alchemist')} />
+            <ShelfSpot book={light} cue="PTS, @leo" club onPress={open('All the Light')} />
+          </Shelf>
+          <Shelf>
+            <ShelfSpot book={alchemist} cue="From Ana" borrowed={{ status: 'late', label: '4 days late' }} onPress={open('Borrowed')} />
+            <ShelfSpot book={broken} cue="@theo" glowing onPress={open('Americanah')} />
+            <ShelfSpot book={light} cue="Free to lend" dimmed onPress={open('All the Light')} />
+          </Shelf>
+          <Shelf>
+            <ShelfSpot book={circe} cue="2 asking" onPress={open('Circe')} />
+          </Shelf>
+        </Box>
+      </Section>
+
+      <Section title="BookRow">
+        <ListGroup>
+          <BookRow book={circe} subtitle="Madeline Miller" pill={{ status: 'available', label: 'Available' }} onPress={open('Circe')} />
+          <BookRow book={light} subtitle="Shelf A, row 1, book 2, on loan" onPress={open('All the Light')} />
+          <BookRow book={broken} subtitle="Chimamanda Ngozi Adichie" />
+        </ListGroup>
+      </Section>
+
+      <Section title="LibraryCard">
+        <LibraryCard club="Pass The Story" role="Member" name="Nadia Rahman" username="nadia" since="September" limit={3} out={[circe, alchemist]} />
+        <LibraryCard club="Pass The Story" role="Admin" name="Mira Santos" username="mira" limit={10} out={[circe, alchemist, light, broken]} />
+      </Section>
+
+      <Section title="Avatar">
+        <Box className="flex-row flex-wrap items-center gap-2">
+          {members.map((name) => (
+            <Avatar key={name} id={name} name={name} />
+          ))}
+          <Avatar id="Mira" name="Mira" size="xs" />
+        </Box>
+      </Section>
+    </>
+  );
+}
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -69,6 +151,8 @@ function Gallery() {
 
   const content = (
     <>
+      <Books toast={toast} />
+
       <Section title="Sheet and toast">
         <Button ref={openSheet} label="Open the sheet" onPress={() => setSheet(true)} />
         <Button label="Show a toast" variant="outline" onPress={() => toast('Request sent to Theo.')} />
