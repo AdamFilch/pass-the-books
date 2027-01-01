@@ -108,7 +108,7 @@ D, F and A numbers come from [decisions.md](/.claude/context/decisions.md). P nu
 - Groundwork. No feature file changes.
 
 ---
-*Status: PARTIAL — PR #PRNUM*
+*Status: PARTIAL — PR #21*
 
 ## Implementation Status
 | AC | Status | Evidence / notes |
