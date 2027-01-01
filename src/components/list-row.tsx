@@ -13,7 +13,7 @@ type Props = {
   onPress?: () => void;
 };
 
-const row = 'min-h-[52px] flex-row items-center gap-3 bg-surface px-4 py-2.5';
+export const rowClassName = 'min-h-[52px] flex-row items-center gap-3 bg-surface px-4 py-2.5';
 
 export function ListRow({ title, subtitle, trailing, chevron, danger, onPress }: Props) {
   const content = (
@@ -32,11 +32,11 @@ export function ListRow({ title, subtitle, trailing, chevron, danger, onPress }:
   );
 
   return onPress ? (
-    <Pressable accessibilityRole="button" onPress={onPress} className={`${row} active:opacity-60`}>
+    <Pressable accessibilityRole="button" onPress={onPress} className={`${rowClassName} active:opacity-60`}>
       {content}
     </Pressable>
   ) : (
-    <Box accessible className={row}>
+    <Box accessible className={rowClassName}>
       {content}
     </Box>
   );

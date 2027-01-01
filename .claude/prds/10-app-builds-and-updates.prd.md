@@ -86,6 +86,8 @@ D, F and A numbers come from [decisions.md](/.claude/context/decisions.md). P nu
 - [ ] AC4: No credential, key or `.env` file is committed.
 - [ ] AC5: `npm run lint`, `npm run typecheck`, `npm test` and `npm run build:check` pass, and the change is checked on an iPhone simulator and an Android emulator.
 - [ ] AC6: The Android checks left from [2] pass on a real build, not Expo Go: serif titles render in Source Serif 4, the app looks the same in light and dark, and nothing is cut off at 2 times text size.
+- [ ] AC7: The Android checks left from [7] pass on the gallery, on a real build: the look, the Android back button on the sheet, the date and time pickers, a field low on the screen with the keyboard open, and 2 times text size.
+- [ ] AC8: The Android checks left from [8] pass on the gallery, on a real build: Source Serif 4 on bindings and the library card, the grey cover on loan (also on Android 9 or older), one TalkBack stop for each book on a shelf spot and a book row, the search glow, 1.35 times text size, and pills on covers at 2 times text size, each on one line that shrinks to fit inside the cover.
 
 ## Required Changes
 
