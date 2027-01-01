@@ -67,10 +67,10 @@ function EntryRow({ row, landing }: { row: Exclude<CardRow, { type: 'waiting' }>
       sentence += row.ending;
       back = <Stamp kind="ended" loanId={row.loanId} ending={row.ending} landing={landing === 'back'} />;
     } else {
-      const overdue = row.lateDays ? late(row.lateDays) : null;
+      const overdue = row.lateDays && row.lateDays > 0 ? late(row.lateDays) : null;
       sentence += overdue ?? `due ${sentenceDate(row.due)}`;
       back = (
-        <Text className={`${pencil} ${overdue ? 'text-danger' : 'text-pencil'}`}>
+        <Text className={`${pencil} ${overdue ? 'text-danger' : 'text-pencil'} ${stacked ? 'pr-1.5' : ''}`}>
           {overdue ?? `due ${shortDate(row.due)}`}
         </Text>
       );
@@ -81,22 +81,24 @@ function EntryRow({ row, landing }: { row: Exclude<CardRow, { type: 'waiting' }>
     <Box
       accessible
       accessibilityLabel={sentence}
-      className={`min-h-11 justify-center gap-2 border-t border-line py-2 ${stacked ? 'flex-col' : 'flex-row items-center'}`}>
-      <Text className={`type-card-name ${pencilled ? 'text-pencil' : ''} ${stacked ? '' : 'flex-1'}`}>{name}</Text>
-      {pencilled ? (
-        <Box style={stacked ? undefined : { width: (OUT_WIDTH + BACK_WIDTH) * fontScale + 8 }}>{back}</Box>
-      ) : (
-        <Box className={`gap-2 ${stacked ? 'flex-row flex-wrap items-center' : 'flex-row'}`}>
-          <Box className="flex-row items-center gap-2">
-            {stacked ? <Text className="type-secondary text-sub">Out</Text> : null}
-            <Box style={outWidth}>{out}</Box>
+      className="min-h-11 justify-center border-t border-line py-2">
+      <Box aria-hidden className={`gap-2 ${stacked ? 'flex-col' : 'flex-row items-center'}`}>
+        <Text className={`type-card-name ${pencilled ? 'text-pencil' : ''} ${stacked ? '' : 'flex-1'}`}>{name}</Text>
+        {pencilled ? (
+          <Box style={stacked ? undefined : { width: (OUT_WIDTH + BACK_WIDTH) * fontScale + 8 }}>{back}</Box>
+        ) : (
+          <Box className={`gap-2 ${stacked ? 'flex-row flex-wrap items-center' : 'flex-row'}`}>
+            <Box className="flex-row items-center gap-2">
+              {stacked ? <Text className="type-secondary text-sub">Out</Text> : null}
+              <Box style={outWidth}>{out}</Box>
+            </Box>
+            <Box className="flex-row items-center gap-2">
+              {stacked && row.type !== 'current' ? <Text className="type-secondary text-sub">Back</Text> : null}
+              <Box style={backWidth}>{back}</Box>
+            </Box>
           </Box>
-          <Box className="flex-row items-center gap-2">
-            {stacked && row.type !== 'current' ? <Text className="type-secondary text-sub">Back</Text> : null}
-            <Box style={backWidth}>{back}</Box>
-          </Box>
-        </Box>
-      )}
+        )}
+      </Box>
     </Box>
   );
 }
@@ -151,7 +153,7 @@ export function CheckoutCard({ book, rows, limit, landing, compact }: Props) {
       ) : null}
       {waiting ? (
         <Box className="min-h-11 flex-row flex-wrap items-center justify-between gap-x-3 border-t border-line">
-          <Text className={`${pencil} text-pencil`}>{`${waiting.count || 'No one'} on the waiting list`}</Text>
+          <Text className={`${pencil} pr-1.5 text-pencil`}>{`${waiting.count || 'No one'} on the waiting list`}</Text>
           {waiting.onAsk ? <TextLink label={`Ask ${waiting.lender}`} onPress={waiting.onAsk} /> : null}
         </Box>
       ) : null}

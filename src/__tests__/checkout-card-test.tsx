@@ -61,6 +61,19 @@ test('an empty card says so', async () => {
 test('a compact, limited card keeps the last loans and drops the book heading', async () => {
   await render(<CheckoutCard book={book} rows={[past, current]} limit={1} compact />);
   expect(screen.queryByText('Circe')).toBeNull();
-  expect(screen.queryByText('Ana')).toBeNull();
-  expect(screen.getByText('Theo')).toBeOnTheScreen();
+  expect(screen.queryByText('Ana', { includeHiddenElements: true })).toBeNull();
+  expect(screen.getByText('Theo', { includeHiddenElements: true })).toBeOnTheScreen();
+});
+
+test('the stamps in a row are hidden from screen readers', async () => {
+  await render(<CheckoutCard book={book} rows={[past]} />);
+  for (const label of ['Out 3 October', 'Back 17 October']) {
+    expect(screen.queryByLabelText(label)).toBeNull();
+    expect(screen.getByLabelText(label, { includeHiddenElements: true })).toBeOnTheScreen();
+  }
+});
+
+test('a loan that is not late yet shows its due date', async () => {
+  await render(<CheckoutCard book={book} rows={[{ ...current, lateDays: -3 }]} />);
+  expect(screen.getByLabelText('Theo, out 2 November, due 2 January')).toBeOnTheScreen();
 });

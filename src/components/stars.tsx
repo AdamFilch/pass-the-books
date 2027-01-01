@@ -1,23 +1,23 @@
 import { Pressable } from 'react-native';
-import Svg, { Path } from 'react-native-svg';
+import { Path } from 'react-native-svg';
 
+import { StyledSvg } from '@/components/icon';
 import { Box } from '@/components/ui/box';
 
 const STAR = 'M12 2.600l2.900 6 6.500.9-4.700 4.600 1.100 6.500L12 17.500l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z';
-const TERRACOTTA = '#C86B4A';
 
 type Props = { value: number; size?: number; onChange?: (value: number) => void };
 
 function Star({ fill, size }: { fill: number; size: number }) {
   return (
     <Box style={{ width: size, height: size }}>
-      <Svg width={size} height={size} viewBox="0 0 24 24">
-        <Path d={STAR} fill="none" stroke={TERRACOTTA} strokeWidth={1.5} strokeLinejoin="round" />
-      </Svg>
+      <StyledSvg className="text-terracotta" width={size} height={size} viewBox="0 0 24 24">
+        <Path d={STAR} fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinejoin="round" />
+      </StyledSvg>
       <Box className="absolute left-0 top-0 overflow-hidden" style={{ width: size * fill }}>
-        <Svg width={size} height={size} viewBox="0 0 24 24">
-          <Path d={STAR} fill={TERRACOTTA} />
-        </Svg>
+        <StyledSvg className="text-terracotta" width={size} height={size} viewBox="0 0 24 24">
+          <Path d={STAR} fill="currentColor" />
+        </StyledSvg>
       </Box>
     </Box>
   );

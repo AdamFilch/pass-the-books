@@ -1,7 +1,7 @@
 import { styled } from 'nativewind';
 import Svg, { Circle, Path } from 'react-native-svg';
 
-const StyledSvg = styled(Svg, {
+export const StyledSvg = styled(Svg, {
   className: { target: 'style', nativeStyleMapping: { color: 'color' } },
 });
 
