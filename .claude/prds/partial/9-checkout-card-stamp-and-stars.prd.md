@@ -109,7 +109,7 @@ D, F and A numbers come from [decisions.md](/.claude/context/decisions.md). P nu
 |---|---|---|
 | AC1 | ✅ done | Every row type seen on the gallery on an iPhone 17 simulator; Jest covers each |
 | AC2 | ✅ done | Seen on the gallery's empty card; Jest covers it |
-| AC3 | ✅ done | One element per row with the full sentence in the simulator's accessibility tree. Not heard with a screen reader |
+| AC3 | ✅ done | One element per row with the full sentence in the simulator's accessibility tree. On Android this rests on the code and a Jest check that a row's stamps are hidden from screen readers. Not heard with a screen reader |
 | AC4 | ✅ done | Screen recordings show the stamp landing once, and staying still with Reduce Motion on |
 | AC5 | ✅ done | Buttons "1 star" to "5 stars" in the accessibility tree, each 52 by 52 |
 | AC6 | ⚠️ unverified | The four commands pass and the change was checked on an iPhone simulator. No Android SDK on this machine, so no emulator check |
