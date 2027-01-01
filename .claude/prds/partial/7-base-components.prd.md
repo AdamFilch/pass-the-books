@@ -140,5 +140,6 @@ D, F and A numbers come from [decisions.md](/.claude/context/decisions.md). P nu
 
 ### Needs attention
 - Check the gallery on Android: the look, the Android back button on the sheet, the date and time pickers, a field low on the screen with the keyboard open, and 2 times text size. Ticket [10] can carry this, as it does for ticket [2].
+- The Android check for ticket [8] was also deferred to ticket [10]: on the gallery, Source Serif 4 on bindings and the library card, the grey cover on loan (also on Android 9 or older), one TalkBack stop for each book on a shelf spot and a book row, the search glow and 1.35 times text size.
 - Turn on VoiceOver or TalkBack on a real phone and check that the field error and toast are read, and that the sheet moves and returns focus.
 
