@@ -122,5 +122,5 @@ D, F and A numbers come from [decisions.md](/.claude/context/decisions.md). P nu
 | AC7 | ⚠️ unverified | The four commands pass and the change was checked on an iPhone simulator. No Android SDK on this machine, so no emulator check |
 
 ### Needs attention
-- Check the gallery on Android: Source Serif 4 on bindings and the card, grey covers on loan, the search glow and 1.35 text size. Ticket [10] can carry this, as it does for tickets [2] and [7].
+- The Android check is deferred to ticket [10] and recorded with the Android follow-up in [7](7-base-components.prd.md): Source Serif 4 on bindings and the card, grey covers on loan (also on Android 9 or older), one TalkBack stop for each book, the search glow and 1.35 text size. Nothing has been run on Android.
 - Turn on VoiceOver or TalkBack and check the labels of a cover on loan and the library card, and that planks, spines and avatars are skipped.
