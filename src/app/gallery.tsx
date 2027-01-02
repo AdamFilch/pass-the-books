@@ -135,7 +135,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
-const circe = { title: 'Circe', author: 'Madeline Miller', number: 11 };
+const cardBook = { ...circe, number: 11 };
 
 const loans: CardRow[] = [
   { type: 'past', loanId: 'ana', name: 'Ana', out: '2026-10-03', back: '2026-10-17' },
@@ -169,13 +169,13 @@ function CheckoutSections({ toast }: { toast: (text: string) => void }) {
           compact
           limit={4}
           landing="out"
-          book={circe}
+          book={cardBook}
           rows={[...loans, { type: 'current', loanId: 'omar', name: 'Omar', out: '2026-12-24', due: '2027-01-07' }]}
         />
-        <CheckoutCard key={`back-${landings}`} compact limit={2} landing="back" book={circe} rows={loans} />
-        <CheckoutCard book={circe} rows={[...loans, { type: 'waiting', count: 2, lender: 'Mira', onAsk: ask }]} />
+        <CheckoutCard key={`back-${landings}`} compact limit={2} landing="back" book={cardBook} rows={loans} />
+        <CheckoutCard book={cardBook} rows={[...loans, { type: 'waiting', count: 2, lender: 'Mira', onAsk: ask }]} />
         <CheckoutCard
-          book={circe}
+          book={cardBook}
           rows={[
             { type: 'current', loanId: 'leo', name: 'Leo', out: '2026-12-10', due: '2027-01-02' },
             { type: 'current', loanId: 'omar', name: 'Omar', out: '2026-12-11', due: '2026-12-28', lateDays: 4 },
@@ -184,7 +184,7 @@ function CheckoutSections({ toast }: { toast: (text: string) => void }) {
             { type: 'request', name: 'Nadia', status: 'accepted' },
           ]}
         />
-        <CheckoutCard book={circe} rows={[{ type: 'waiting', count: 0, lender: 'Mira', onAsk: ask }]} />
+        <CheckoutCard book={cardBook} rows={[{ type: 'waiting', count: 0, lender: 'Mira', onAsk: ask }]} />
       </Section>
 
       <Section title="Stars">
