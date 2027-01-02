@@ -93,11 +93,23 @@ for ctx in code-review verifier; do
   esac
 done
 
-risky=$(grep -m 1 -E "$sensitive" <<<"$files" || true)
+database='^supabase/(migrations|tests)/'
+others=$(grep -vE "$database" <<<"$files" || true)
+risky=$(grep -m 1 -E "$sensitive" <<<"$others" || true)
 if [ -n "$risky" ]; then
   row "Sensitive files" Adam "merge by hand: $risky"
 else
   row "Sensitive files" "" "none changed"
+fi
+if grep -qE "$database" <<<"$files"; then
+  unsafe=$("$here/safe-migration.py" "$repo" "$sha" member_contacts --closed-by-default <<<"$files_json")
+  if [ -n "$unsafe" ]; then
+    more=$(($(wc -l <<<"$unsafe") - 1))
+    [ "$more" = 0 ] && more="" || more=" (and $more more)"
+    row "Database changes" Adam "merge by hand: $(head -n 1 <<<"$unsafe")$more"
+  else
+    row "Database changes" "" "only additions, with tests"
+  fi
 fi
 
 case "$(field .mergeStateStatus)" in
