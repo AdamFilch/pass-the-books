@@ -19,6 +19,7 @@ Every pull request goes through these checks. One required job, `gate`, passes o
 
 - Actions are pinned to commit hashes, scanner images are pinned to digests, and each job gets only the permissions it needs.
 - A pull request merges by itself once the gate, code review and verification pass. Changes to workflows, the database or security settings always wait for a person.
+- A comment on each pull request shows what it is waiting for. Checks that only a person can do are approved there with a tick box.
 - The merge rules have [their own tests](.github/automerge.test.sh).
 - Database access tests are already in the workflow. They start running when the Supabase project is added.
 
