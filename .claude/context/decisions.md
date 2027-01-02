@@ -70,6 +70,7 @@ Settled with Adam on 2026-12-24 in a question round. "Interpreted and confirmed"
 | D64 | Books that follow | A member's own books go with them. In the next club they pick which ones to share | User |
 | D65 | Leaving a club | Leaving and deleting are both blocked until every borrowed and lent book is back with its owner. Any book meant for the club is handed over first | User |
 | D66 | Owner leaving | Makes another member the owner first. If they are the only member, the club closes | User |
+| D67 | Verifier warnings | Adam approves them by ticking a box in the PR's "Merge status" comment. The PR then merges by itself under D49, unless D51 applies | User |
 
 Settled on 2026-12-26: D53 to D60. Settled on 2026-12-27: D61 to D66.
 
