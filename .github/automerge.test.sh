@@ -14,6 +14,7 @@ case "$1 $2" in
   *)
     case "$*" in
       *"-X POST"* | *"-X PATCH"* | */statuses/*) echo "$*" >>"$CASE/calls" ;;
+      */contents/*) path="${*##*/contents/}"; cat "$CASE/$(basename "${path%%\?*}")" ;;
       */comments*) cat "$CASE/comments.json" ;;
       */pulls/1) jq '{head: {sha: .headRefOid}}' "$CASE/pr.json" ;;
       *check-runs*) cat "$CASE/checks.json" ;;
@@ -150,12 +151,100 @@ pids+=("$!")
 group=sensitive
 groups+=("$group")
 (
-  for path in .github/workflows/ci.yml supabase/migrations/1.sql .gitleaks.toml .gitleaksignore .claude/settings.json .claude/hooks/a.sh; do
+  for path in .github/workflows/ci.yml supabase/config.toml supabase/seed.sql .gitleaks.toml .gitleaksignore .claude/settings.json .claude/hooks/a.sh; do
     setup; change files ".[0].filename = \"$path\""
     expect "$path needs a human" human
   done
   setup; change files '.[0] = {filename: "src/a.sh", previous_filename: ".github/automerge.sh"}'
   expect "sensitive file renamed away needs a human" human
+) >"$work/$group.log" 2>&1 &
+pids+=("$!")
+
+table='create table public.shelves (id uuid primary key, club_id uuid not null);
+alter table public.shelves enable row level security;
+grant select on public.shelves to authenticated;
+create policy shelves_read on public.shelves for select to authenticated using (club_id in (select private.my_clubs()));'
+func='create function public.tidy(p_id uuid) returns void language sql security definer set search_path = '"''"' as $$ delete from public.shelves where id = p_id; $$;
+grant execute on function public.tidy(uuid) to authenticated;'
+asserts="select throws_ok('select public.tidy(null)', '42501', null, 'public.shelves is refused');"
+migration() {
+  setup
+  printf '%s\n' "$2" >"$CASE/1.sql"
+  printf '%s\n' "${3-$asserts}" >"$CASE/a.test.sql"
+  echo '[{"filename": "supabase/migrations/1.sql", "status": "added", "deletions": 0}, {"filename": "supabase/tests/a.test.sql", "status": "added", "deletions": 0}]' >"$CASE/files.json"
+  change pr '.changedFiles = 2'
+  [ -z "${4:-}" ] || change files "$4"
+  expect "$1" "${5:-human}"
+}
+
+group=safe_migrations
+groups+=("$group")
+(
+  migration "a new table with rules merges" "$table" "$asserts" "" merged
+  migration "a new function with a refusal test merges" "$table $func" "$asserts" "" merged
+  migration "a new type, index and column merge" "create type public.mood as enum ('a;b'); create index loans_due on public.loans (due_on);
+    alter table public.books add column mood public.mood, add column pages integer not null default 0; -- drop table x;" "" "" merged
+  migration "a higher test plan count merges" "$table" "$asserts" '.[1] += {status: "modified", deletions: 1, patch: "@@ -1 +1 @@\n-select plan(3);\n+select plan(4);"}' merged
+) >"$work/$group.log" 2>&1 &
+pids+=("$!")
+
+group=unsafe_statements
+groups+=("$group")
+(
+  migration "dropping a table" "drop table public.books;"
+  migration "changing data" "delete from public.books;"
+  migration "changing a column" "alter table public.books alter column title drop not null;"
+  migration "dropping beside an added column" "alter table public.books add column a text, drop column title;"
+  migration "a required column without a default" "alter table public.books add column a text not null;"
+  migration "a view" "create view public.v as select 1;"
+  migration "a do block" 'do $$ begin end $$;'
+  migration "a trigger" "create trigger t before insert on public.books for each row execute function private.x();"
+  migration "a unique index on an existing table" "create unique index u on public.books (title);"
+  migration "a drop hidden after a string" "create type public.m as enum ('--'); drop table public.books;"
+  migration "a drop hidden in an index" 'create index i on public.books (a$$); drop table public.books; --$$);'
+) >"$work/$group.log" 2>&1 &
+pids+=("$!")
+
+group=unsafe_access
+groups+=("$group")
+(
+  migration "a table without row security" "create table public.shelves (id uuid);"
+  migration "a rule on an existing table" "create policy p on public.books for select to authenticated using (true);"
+  migration "a rule for everyone" "${table/to authenticated using/using}"
+  migration "a grant on an existing table" "grant select on public.books to authenticated;"
+  migration "a grant to signed-out users" "$table grant select on public.shelves to anon;"
+  migration "a grant to signed-out users beside members" "$table grant select on public.shelves to authenticated, anon;"
+  migration "broad permissions" "$table grant all on public.shelves to authenticated;"
+  migration "a protected table" "$table $func -- member_contacts"
+  migration "a protected table inside a function" "$table ${func/delete from public.shelves/delete from public.member_contacts}"
+) >"$work/$group.log" 2>&1 &
+pids+=("$!")
+
+group=unsafe_functions
+groups+=("$group")
+(
+  migration "replacing a function" "$table ${func/create function/create or replace function}"
+  migration "another version of an existing function" "create function public.read_notification(p_id text) returns void language sql as \$\$ select 1 \$\$;"
+  migration "a function that builds SQL" "$table ${func/delete from/execute}"
+  migration "a function that drops a table" "$table ${func/delete from/drop table}"
+  migration "a function that reads sign-in data" "$table ${func/public.shelves where/auth.users where}"
+  migration "a function without a test" "$table $func" "select ok(true, 'public.shelves and public.tidy');"
+  migration "a function whose test expects another error" "$table $func" "${asserts/42501/23505}"
+  migration "a table without a test" "$table" "select ok(true);"
+) >"$work/$group.log" 2>&1 &
+pids+=("$!")
+
+group=unsafe_files
+groups+=("$group")
+(
+  migration "an edited migration" "$table" "$asserts" '.[0].status = "modified"'
+  migration "a deleted migration" "$table" "$asserts" '.[0].status = "removed"'
+  migration "a migration renamed away" "$table" "$asserts" '.[0] = {filename: "src/a.sql", previous_filename: "supabase/migrations/1.sql", status: "renamed", deletions: 0}'
+  migration "a removed test line" "$table" "$asserts" '.[1] += {status: "modified", deletions: 1, patch: "@@ -1 +1 @@\n-select ok(true);"}'
+  migration "a removed line without a patch" "$table" "$asserts" '.[1] += {status: "modified", deletions: 1}'
+  migration "a changed test runner" "$table" "$asserts" '.[1].filename = "supabase/tests/races.sh"'
+  migration "a config change beside a safe migration" "$table" "$asserts" '.[1].filename = "supabase/config.toml"'
+  migration "a migration that can't be read stops the run" "$table" "$asserts" '.[0].filename = "supabase/migrations/gone.sql"' error
 ) >"$work/$group.log" 2>&1 &
 pids+=("$!")
 
