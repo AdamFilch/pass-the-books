@@ -11,6 +11,24 @@
 - **Where:** a new file, `supabase/tests/club_links.test.sql`. The `api-security` job already runs that folder.
 - **Existing violations:** the only one was `memberships.decided_by`, fixed in PR #10.
 
+### Screen-reader elements must not be nested
+
+- **Status:** approved by Adam on 2027-01-01
+- **From:** code review of PR #22, ticket [9]. The same bug was fixed on ticket [8] in `dd858a6`
+- **Bug class:** a screen-reader element inside another one gives TalkBack extra stops, which iPhone hides.
+- **Check:** a Jest test that renders the gallery and fails when an element with `accessible` true, or a `Pressable`, has a descendant that is also one and is not inside an `aria-hidden` box.
+- **Where:** `src/__tests__/nested-accessible-test.tsx`.
+- **Existing violations:** none on main, and none in a trial merge of PR #21 and PR #22.
+
+### The important mark goes in front of a class
+
+- **Status:** approved by Adam on 2027-01-01
+- **From:** fix-up and code review of PR #22, ticket [9]
+- **Bug class:** the installed `tailwind-merge` 1.14 does not understand a trailing `!`, so `text-[15px]!` is dropped when a text colour follows.
+- **Check:** ESLint `no-restricted-syntax` on every string and template, for `text-`, `font-`, `bg-`, `border-`, `fill-` and `stroke-` classes that end in `!`. The message says to write `!text-sm`.
+- **Where:** `eslint.config.js`. Remove the rule once `tailwind-merge` supports Tailwind 4.
+- **Existing violations:** 4 on main, in `field.tsx`, `icon-button.tsx`, `segmented.tsx` and `text-link.tsx`, fixed with the rule. PR #22 adds one in `checkout-card.tsx`, to fix once it merges.
+
 ## Decisions needed
 
 ### Names of people who ask to rejoin a club
@@ -77,3 +95,10 @@
 - **From:** code review of PR #19, ticket [6]
 - **Problem:** `notifications.meetup_id` and `actor_id` are not indexed, so deleting a meetup or a membership scans every notification.
 - **Fix:** add the indexes to `data-model.md` and in a migration if it matters by then.
+
+### The landing stamp always goes to the last loan on the card
+
+- **Status:** open, for ticket [28]
+- **From:** code review of PR #22, ticket [9]
+- **Problem:** `CheckoutCard` lands the stamp on the last loan shown. If a newer loan started before someone opens an older confirmation, the wrong stamp lands, or none does.
+- **Fix:** pass rows that end at the confirmed loan, or let `landing` name the loan.
