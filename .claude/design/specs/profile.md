@@ -46,7 +46,7 @@ Book page, meetup or member list ─► Another member ─► their books
  Leave club                         in danger
  Delete account                     in danger
 ```
-- The card shows one spine for each book the limit allows. A borrowed book takes a colour from its cover, and free spots are outlines.
+- The card shows one spine for each book the limit allows. A borrowed book's spine takes the colour [design.md](../../context/design.md#colour) gives for its cloth number, and free spots are outlines.
 - "Books out" counts active loans and handovers waiting for me, like the limit does.
 - "Since September" adds the year when it is not this year.
 - Sign out happens at once and stops notifications on this phone.

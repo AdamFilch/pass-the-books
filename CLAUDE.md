@@ -44,6 +44,7 @@ Read only the row that fits. Do not load the whole context folder. [.claude/cont
 
 - CI must pass on every PR. The `gate` job sums up all the others.
 - A PR merges by itself once `gate`, `code-review` and `verifier` all succeed on its latest commit.
+- The "Merge status" comment on each PR lists what is missing and who acts. When the verifier leaves only ⚠️ rows, it shows a box that Adam ticks to approve them. Agents never tick it.
 - A docs-only PR needs `gate` alone. Docs are `README.md`, `docs/`, `.claude/context/` and `.claude/prds/`. This file is not docs.
 - A PR that touches `.github/`, `supabase/`, gitleaks config, or Claude settings and hooks gets the `needs human` label. Adam merges it.
 - Keep a PR as a draft to stop it from merging.

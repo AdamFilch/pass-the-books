@@ -90,11 +90,11 @@ D, F and A numbers come from [decisions.md](/.claude/context/decisions.md). P nu
 
 ## Acceptance Criteria
 
-- [ ] AC1: A book without a picture, and one whose picture fails, show the plain binding in the stored cloth.
-- [ ] AC2: A shelf keeps three columns and two caption lines at 1.35 text size.
+- [x] AC1: A book without a picture, and one whose picture fails, show the plain binding in the stored cloth.
+- [x] AC2: A shelf keeps three columns and two caption lines at 1.35 text size.
 - [ ] AC3: A cover on loan is grey with an "On loan" pill, and reads as "Circe by Madeline Miller, on loan".
 - [ ] AC4: The library card reads as one element, and fits ten spines.
-- [ ] AC5: The same member always gets the same avatar colour.
+- [x] AC5: The same member always gets the same avatar colour.
 - [ ] AC6: Planks, spines and avatars are hidden from screen readers.
 - [ ] AC7: `npm run lint`, `npm run typecheck`, `npm test` and `npm run build:check` pass, and the change is checked on an iPhone simulator and an Android emulator.
 
@@ -108,4 +108,19 @@ D, F and A numbers come from [decisions.md](/.claude/context/decisions.md). P nu
 - Groundwork. No feature file changes.
 
 ---
-*Status: READY — ticket [8]*
+*Status: PARTIAL — PR #21*
+
+## Implementation Status
+| AC | Status | Evidence / notes |
+|---|---|---|
+| AC1 | ✅ done | On an iPhone 17 simulator a book without a picture and one whose picture returns 404 both showed the binding in the stored cloth. Jest covers both |
+| AC2 | ✅ done | At 1.35 text size on the iPhone simulator the shelf kept three columns, and captions kept two title lines and one cue line |
+| AC3 | ⚠️ unverified | The grey cover and "On loan" pill were seen on the simulator, and Jest checks the label. Not heard with a screen reader |
+| AC4 | ⚠️ unverified | Ten spines fit on the card on the simulator, and Jest checks the single label. Not heard with a screen reader |
+| AC5 | ✅ done | The colour is worked out from the member's id alone, and Jest checks that the same id gives the same colour |
+| AC6 | ⚠️ unverified | Jest shows planks, spines and avatars are left out of the accessibility tree. Not checked with a screen reader |
+| AC7 | ⚠️ unverified | The four commands pass and the change was checked on an iPhone simulator. No Android SDK on this machine, so no emulator check |
+
+### Needs attention
+- The Android check is deferred to ticket [10] and recorded with the Android follow-up in [7](7-base-components.prd.md): Source Serif 4 on bindings and the card, grey covers on loan (also on Android 9 or older), one TalkBack stop for each book, the search glow and 1.35 text size. Nothing has been run on Android.
+- Turn on VoiceOver or TalkBack and check the labels of a cover on loan and the library card, and that planks, spines and avatars are skipped.
